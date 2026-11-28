@@ -2167,9 +2167,11 @@ record or marked PROPOSED, NOT DECIDED.
    defined with its regulation), designation (the regime's label, e.g. a USML category, an ECCN, a CUI category),
    description (what it restricts); a note: one entry per regime, informative only, not replacing the marking the
    regime requires; the record may itself be controlled; privacy regimes (PII, PHI, PCI, FERPA, GDPR) out of scope. No
-   Annex (no single source to tabulate). To verify against primary sources before the ruling: the CFR parts (22 CFR
-   120-130, 15 CFR 730-774, 32 CFR 2002), Regulation (EU) 2021/821, the examples USML Category XIII and EAR99, and the
-   COAR URIs.
+   Annex (no single source to tabulate). Checked 2026-11-28 in the regulations' text (Cornell LII's e-CFR copy, EUR-Lex):
+   ITAR is 22 CFR chapter I, subchapter M (parts 120-130); the EAR are 15 CFR chapter VII, subchapter C (730.1); CUI is
+   32 CFR part 2002; Regulation (EU) 2021/821 sets up the Union dual-use regime; USML Category XIII is "Materials and
+   Miscellaneous Articles"; EAR99 designates items subject to the EAR not on the CCL (734.3(c)). COAR URIs as checked
+   2026-11-27.
    A15 adopted: the generated JSON Schema enforces the rules the notes state, in 0.10.0, without committee review (the
    rules are decided): structure gives exactly one of material-component and population (oneOf); computation › input
    gives at least one of computation-label and dataset (anyOf; both means a computation in that dataset's record);
@@ -2222,7 +2224,9 @@ record or marked PROPOSED, NOT DECIDED.
    dropped; record 6's frame sampling goes in selection, not description; record 1's rule › convention is Unknown
    (C12). With them, the updates from this round (access restricted, included-quantity, conditions as a list, Unknown
    formulas in records 5 and 6, dft-evaluation's Unknown task valid under P2). All items of the second assessment are
-   decided. Next: draft ruling 0087 and the reply to Matterstack for the human's approval; then the 0.10.0 PRs.
+   decided. Ruling 0087 drafted (docs/decisions/0087-matterstack-second-assessment.md), awaiting the human's approval
+   to commit on main; the reply to Matterstack drafted in the session scratchpad; then the 0.10.0 PRs listed in 0087's
+   consequences.
 7. [done, PR #140 merged 2026-11-22: §1.4 and the generated JSON Schema] Define, as a section of the standard, the
    serialization requirements that any format must
    satisfy (not a specific format). Provide example instances in examples/ in at least one
