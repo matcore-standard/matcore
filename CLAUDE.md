@@ -2125,6 +2125,104 @@ record or marked PROPOSED, NOT DECIDED.
    the current release); the JSON Schema regenerated; CLAUDE.md's list of changes since 0.8.0 filled in (it had been
    left "none yet" through PRs #150-#155) and the release step for the example. Judgment call: the rule is matched by
    "contains LicenseRef-", so a compound expression such as "MIT AND LicenseRef-x" also needs them.
+   Matterstack's second assessment, of 0.9.0 (MESSAGE_TO_MATCORE_AGENT_2.md and REPORT.md in the same folder; IDs P1-P4,
+   A15-A20, C11-C16; A16 withdrawn by Matterstack), reviewed with the human from 2026-11-28, item by item. Decided by
+   the human so far (PROPOSED for a ruling once all items are decided):
+   P1 adopted: 0086's answers given without a change to the standard become notes, in the next release (0.10.0): C1 on
+   matcore › dataset-version (a version is an immutable snapshot; rows appended after it belong to the next); C2 and C4
+   on computation, beside 0077's note (calculations whose settings follow one rule are one computation, the rule in the
+   method's settings or comment; runs differing only in the output requested are one computation, each output a
+   quantity entry; C2's wording after P3); C3 on task term Property calculation (any method whose goal is a property);
+   C6 on input role Source data (e.g. Wannier functions from a DFT computation); C7 on conditions (a value used only in
+   post-processing is a parameter of that procedure). C9 stays out (undecided, 0084).
+   P2 adopted (Matterstack's reading, with advice): §1.3's Unknown bullet says the value is given when the information
+   for a required string Property is not available to the record's author, never guessed; the author fills in what
+   the data's producers can supply before the record is published, so that Unknown remains only for what was not
+   recorded. Replaces the narrower reading in the 0.8.1 reply (A6, dft-evaluation), which was in neither §1.3 nor 0086.
+   P3 adopted, in the human's design (after an entry-level qualifier was proposed and declined in review): minimal
+   computation › conditions becomes repeatable, one entry per run (breaks 0.9.0 records giving conditions; no example
+   does); a computation groups runs only when they differ in imposed values alone (e.g. one MD at several
+   temperatures), each run's values stored in the dataset and listed as quantity entries; reverses the 0.8.1 reply's
+   "one computation per temperature" (C2). Each condition keeps 0035's repeatable entries with a qualifier and gains a
+   note: "Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry
+   for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a
+   range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final
+   values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum
+   are its own lowest and highest values, which need not occur at the same time as another condition's."
+   (chemical-potential: one entry per species). The conditions note: "Give one entry for each run. ..." in place of its
+   last sentence; the qualifier note keeps its definitions, "simulation" read as "run". The generated JSON Schema
+   enforces both consistency rules: each listed qualifier at most once (maxContains 1), and an entry without a
+   qualifier stands alone. PROPOSED, NOT DECIDED: the same JSON Schema rules for the other qualified values (fraction,
+   population's number-of-elements and number-of-sites).
+   P4 (C15) adopted in the human's terms (after a reader-relative reading and a note "whoever reads the record" were
+   discussed and set aside): access › right is an enum of MatCore's own terms, each mapped in its note to its COAR term
+   and URI (breaks 0.9.0 records giving access): "open" – Data can be freely obtained by anyone reading the record;
+   "embargoed" – Data is currently withheld from download but will automatically become open on a specified date
+   (useful for materials datasets tied to pending publications or patents); "restricted" – Data is hosted/obtainable,
+   but only by authorized groups (e.g., internal organization staff, consortium partners, or approved requesters);
+   "metadata-only" – Only the descriptive record is available; the underlying dataset cannot be obtained through the
+   system at all. Matterstack's staff-only data are restricted; the 0.8.1 reply's "metadata only access" is withdrawn.
+   access gains an optional, repeatable `handling-restriction` (named singular by the naming rule; the human first
+   proposed handling-control, then handling-restrictions): regime* (open terms ITAR, EAR, CUI, EU dual-use, each
+   defined with its regulation), designation (the regime's label, e.g. a USML category, an ECCN, a CUI category),
+   description (what it restricts); a note: one entry per regime, informative only, not replacing the marking the
+   regime requires; the record may itself be controlled; privacy regimes (PII, PHI, PCI, FERPA, GDPR) out of scope. No
+   Annex (no single source to tabulate). To verify against primary sources before the ruling: the CFR parts (22 CFR
+   120-130, 15 CFR 730-774, 32 CFR 2002), Regulation (EU) 2021/821, the examples USML Category XIII and EAR99, and the
+   COAR URIs.
+   A15 adopted: the generated JSON Schema enforces the rules the notes state, in 0.10.0, without committee review (the
+   rules are decided): structure gives exactly one of material-component and population (oneOf); computation › input
+   gives at least one of computation-label and dataset (anyOf; both means a computation in that dataset's record);
+   dft k-point-mesh never gives both number-of-points and rule (neither is allowed: an Irregular mesh); an optional
+   string Property never holds Unknown. Matterstack's oneOf for all three pairs is corrected for input and k-points.
+   A17 rejected (after a top-level quantity, then a top-level dataset-field naming its computation, were proposed and
+   declined in review: fields of a computation belong inside it): a field with scientific meaning goes in the
+   computation it describes (Matter-1's source_uri and source_structure_index in dft-evaluation, whose configurations
+   they describe; split in the training computation, explained by ml training-data › dataset-split); database keys
+   (id, timestamp) go in an x- member or prose; a split shipped for users, with no training computation in the record,
+   is described in the dataset description. Decided with it: computation › quantity (0086 A1) is renamed
+   `included-quantity`, description "A quantity the dataset includes for the configurations of this computation: a
+   result, e.g. an energy, or a property of a configuration, e.g. its number of atoms." (the human: a stored number of
+   atoms is not a result; `result` declined); breaks 0.9.0 records using quantity (Matterstack's). P1's and P3's notes
+   say included-quantity.
+   A18 adopted, named by the human `predicted-quantity` (target-variable and response declined): pim settings gains,
+   after model-type, an optional, repeatable string predicted-quantity, "A quantity the model gives for a
+   configuration.", examples Energy, Forces, Stress, Charges, Polarization, Born effective charges, Polarizability,
+   note "Give one entry for each quantity, energy and forces included."
+   A19 adopted: included-quantity › per gains the term "Structure" – One value for each structure, obtained from many
+   of its configurations, e.g. a gamma surface or a thermal conductivity (Matterstack's "Series" declined: per names
+   what a value belongs to, not how it was made).
+   A20 adopted: the dependency role "Container image" definition gains "When only the tag was kept, give the image
+   with its tag as its name, e.g. ghcr.io/org/image:2026-10-16, and omit the version." No dependency › description.
+   C11 answered: Unknown is a valid formula (§1.3 allows it in every required string); check_formula.py accepts it as a
+   whole formula; formula's note gains "`Unknown` when the composition is not available to the record's author
+   (§1.3)."; Matterstack's records 5 and 6 replace their invented compositions with Unknown.
+   C12 answered: §1.3's Unknown bullet gains "A Property that a note asks for in a given case, e.g. "Give it when
+   `type` is GW", counts as required in that case."; A15's no-Unknown check exempts optional strings whose note begins
+   "Give it when" or "Give it for", listed by a test. A partly known value is written in prose; Unknown is the whole
+   value.
+   C13 answered (0046 item 8): an MLIP trained in the record is used through three computations: training (PIM,
+   Training) → evaluation (PIM, Single point, input the training as Parameters) → MD (PS, input the evaluation as
+   Interaction model). pim training's note reworded: "Give it for a computation whose task is Training. The PIM
+   computation that evaluates the trained model names this one in `input` with the role Parameters, and computations
+   using its energies and forces name that evaluation as Interaction model; a model trained elsewhere is given as
+   software."
+   C14 answered: in-record training data gets a training-data entry without source, the input link naming the
+   computation; source's note (ml and pim copies) reworded: "For training data produced by a computation of the
+   record, omit `source`: the training computation names that computation in minimal `computation › input` with the
+   role Training data. The other members still describe the data as used."
+   C16 answered: a setting stored as a column is an included-quantity, the setting still described in the method's
+   settings; included-quantity's description becomes "A quantity the dataset includes for the configurations of this
+   computation: a result, e.g. an energy; a property of a configuration, e.g. its number of atoms; or a setting stored
+   with each result, e.g. the number of k-points."
+   Record review (decided by the human, for the reply): record 2's label-extraction stays a DP computation, since cell
+   dipole (P × V) and polarizability (ε₀V(ε∞ − 1)) are new values; energy, forces, stress, Born charges and polarization
+   move to the DFT computation, and the training names both as Training data (corrects Matterstack's acceptance of
+   dropping it); record 5's interface-energy calculation-parameter "bulk reference" repeats the input link and is
+   dropped; record 6's frame sampling goes in selection, not description; record 1's rule › convention is Unknown
+   (C12). With them, the updates from this round (access restricted, included-quantity, conditions as a list, Unknown
+   formulas in records 5 and 6, dft-evaluation's Unknown task valid under P2). All items of the second assessment are
+   decided. Next: draft ruling 0087 and the reply to Matterstack for the human's approval; then the 0.10.0 PRs.
 7. [done, PR #140 merged 2026-11-22: §1.4 and the generated JSON Schema] Define, as a section of the standard, the
    serialization requirements that any format must
    satisfy (not a specific format). Provide example instances in examples/ in at least one
