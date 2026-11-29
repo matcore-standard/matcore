@@ -747,6 +747,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../standard/05-mbpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Many-Body Perturbation Theory (MBPT) Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../standard/pim/" class="md-nav__link">
         
   
@@ -754,7 +781,7 @@
   <span class="md-ellipsis">
     
   
-    2.3 Particle Interaction Model (PIM) Metadata
+    2.4 Particle Interaction Model (PIM) Metadata
   
 
     
@@ -781,7 +808,7 @@
   <span class="md-ellipsis">
     
   
-    2.4 Particle Simulation (PS) Metadata
+    2.5 Particle Simulation (PS) Metadata
   
 
     
@@ -801,41 +828,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../standard/05-mbpt/" class="md-nav__link">
+      <a href="../standard/gc/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2.5 Many-Body Perturbation Theory (MBPT) Metadata
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../standard/06-ml/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.6 Machine Learning (ML) Metadata
+    2.6 Geometric Construction (GC) Metadata
   
 
     
@@ -882,14 +882,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../standard/08-derived/" class="md-nav__link">
+      <a href="../standard/06-ml/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2.8 Derived Property (DP) Metadata
+    2.8 Machine Learning (ML) Metadata
   
 
     
@@ -909,14 +909,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../standard/gc/" class="md-nav__link">
+      <a href="../standard/08-derived/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2.9 Geometric Construction (GC) Metadata
+    2.9 Derived Property (DP) Metadata
   
 
     
@@ -1094,12 +1094,14 @@
 <h2 id="scope">Scope</h2>
 <p>The MatCore standard is focused on CMS methods aimed at computing material properties from a microscopic perspective, as opposed to computational methods in which the material is a component (such as engineering finite element analysis). The MatCore standard is designed to be flexible so that it can be extended to any area of CMS and can accommodate future changes in the field. An initial focus is placed on major CMS methods most widely used at the time of the creation of the standard with the aim of adding other methods in the future. The initial methods to be supported are:</p>
 <ul>
-<li>Density functional theory</li>
-<li>Many-body perturbation theory (GW, BSE)</li>
-<li>Machine learning for materials</li>
-<li>Molecular dynamics</li>
-<li>Phase field</li>
-<li>Derived approaches involving a combination of other methods</li>
+<li>DFT: Density functional theory</li>
+<li>MBPT: Many-body perturbation theory (GW/BSE)</li>
+<li>PIM: Particle interaction models</li>
+<li>PS: Particle simulation (molecular dynamics, molecular statics, Monte Carlo and related methods)</li>
+<li>GC: Geometric construction of structures</li>
+<li>PF: Phase field</li>
+<li>ML: Machine learning</li>
+<li>DP: Derived properties from CMS calculations</li>
 </ul>
 <h2 id="standard">Standard</h2>
 <p>All methods share a common minimal set of metadata defined by the MatCore standard. The minimal MatCore metadata includes aspects of a dataset deemed important to report for data findability and reuse and are <em>universal</em> across all computational methods. In addition, each method has its own MatCore extension, e.g. MatCore-PS, MatCore-DFT, etc., that inherits from the minimal MatCore metadata and adds additional method-specific metadata.</p>
