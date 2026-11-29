@@ -1,0 +1,241 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-pf-nucleation-benchmark-8a",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Daniel Wheeler",
+        "identifier": [
+          {
+            "value": "https://orcid.org/0000-0002-2653-7418",
+            "scheme": "ORCID"
+          }
+        ],
+        "affiliation": [
+          {
+            "name": "NIST"
+          }
+        ]
+      }
+    ],
+    "title": "FiPy Implementation of BM 8a",
+    "creation-date": "2022-08-31",
+    "description": "Phase-field simulations of PFHub benchmark problem 8a, explicit nucleation from a single seed, solved with FiPy. The dataset holds time series of the solid fraction and the free energy for three runs, and snapshots of the phase field.",
+    "structure": [
+      {
+        "label": "nucleation-domain",
+        "description": "A nondimensional model of solidification from a seed in its undercooled liquid; it represents no particular material.",
+        "material-component": [
+          {
+            "formula": "Unknown",
+            "form": "Bulk"
+          }
+        ]
+      }
+    ],
+    "computation": [
+      {
+        "label": "nucleation",
+        "description": "Allen-Cahn evolution of a non-conserved phase field from a circular seed, in a periodic 2D domain, to time 100, with five Picard sweeps per step. The record also holds snapshots on grids of spacing about 0.2 and 0.8, whose runs the sources do not describe.",
+        "method-class": "Continuum",
+        "method": "PF",
+        "task": "Dynamics",
+        "structure-label": [
+          "nucleation-domain"
+        ],
+        "software": [
+          {
+            "name": "FiPy",
+            "role": "Simulation code",
+            "link": "https://github.com/usnistgov/fipy"
+          },
+          {
+            "name": "benchmark8a.py",
+            "role": "Script",
+            "link": "https://github.com/guyer/phasefieldbenchmark-8/tree/abffcd9ffc0452dd9c9310cc8ba2b8e713108ae2"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "time",
+            "description": "Simulation time",
+            "unit": "dimensionless",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "fraction",
+            "description": "Volume average of the phase field, the solid fraction",
+            "unit": "dimensionless",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "energy",
+            "description": "Total free energy of the domain",
+            "unit": "dimensionless",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "phi",
+            "description": "Phase field at each grid point of a snapshot, with its coordinates x and y",
+            "unit": "dimensionless",
+            "type": "Float"
+          }
+        ]
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Zenodo",
+        "doi": "https://doi.org/10.5281/zenodo.7319845",
+        "link": "https://zenodo.org/records/7319845"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "pf": {
+    "settings": [
+      {
+        "computation-label": [
+          "nucleation"
+        ],
+        "physical-phenomenon": [
+          "Homogeneous nucleation (single seed)"
+        ],
+        "problem-specification": {
+          "governing-equation": [
+            {
+              "type": [
+                "AC"
+              ],
+              "evolved-variable": "phi",
+              "free-energy-density-term": [
+                "f_total"
+              ]
+            }
+          ],
+          "free-energy-density": [
+            {
+              "name": "f_total",
+              "contribution": [
+                "Interfacial",
+                "Chemical"
+              ],
+              "description": "Non-dimensionalized Ginzburg-Landau",
+              "expression": "0.5 * (nabla phi)^2 + g(phi) - delta_f * p(phi)",
+              "unit": "dimensionless"
+            }
+          ]
+        },
+        "domain": {
+          "dimensionality": "2D",
+          "coordinate-system": "Cartesian",
+          "domain-size": {
+            "value": [
+              100.0,
+              100.0
+            ],
+            "unit": "dimensionless"
+          },
+          "boundary-condition": [
+            {
+              "type": "Periodic"
+            }
+          ],
+          "initial-condition": [
+            "phi(r) = 0.5 * [1 - tanh((r - r_0) / sqrt(2))] where r = sqrt(x^2 + y^2)"
+          ]
+        },
+        "numerical-method": [
+          {
+            "spatial-discretization": "FVM",
+            "spatial-accuracy-order": 2,
+            "mesh-type": "Regular",
+            "temporal-discretization": "Backward Euler",
+            "temporal-accuracy-order": 1,
+            "grid-spacing": [
+              {
+                "name": "dx",
+                "value": 0.4,
+                "unit": "dimensionless"
+              },
+              {
+                "name": "dy",
+                "value": 0.4,
+                "unit": "dimensionless"
+              }
+            ],
+            "time-step-size": [
+              {
+                "name": "dt",
+                "value": 0.01,
+                "unit": "dimensionless"
+              }
+            ],
+            "solver": [
+              "Picard",
+              "FiPy Default Linear Solver"
+            ]
+          }
+        ],
+        "variables": {
+          "model-parameter": [
+            {
+              "name": "delta_f",
+              "value": 0.04714045,
+              "type": "float",
+              "unit": "dimensionless",
+              "description": "Non-dimensional nucleation driving force, 1/(15*sqrt(2))"
+            },
+            {
+              "name": "r_0",
+              "value": [
+                4.95,
+                5.0,
+                5.05
+              ],
+              "type": "float",
+              "unit": "dimensionless",
+              "description": "Initial seed radius, r_0 = factor * r* with critical radius r* = 5; the benchmark's three runs use factor 0.99, 1.00 and 1.01. Which file holds which run is not stated."
+            }
+          ],
+          "field-variable": [
+            {
+              "name": "phi",
+              "type": "Scalar",
+              "unit": "dimensionless",
+              "description": "Non-conserved phase field variable (0=liquid, 1=solid)"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

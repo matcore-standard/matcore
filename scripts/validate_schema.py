@@ -113,6 +113,13 @@ for key in SECTIONS:
         example_errors += [f'examples/{ex["file"]}: {"/".join([key, *map(str, e.absolute_path)])}: {e.message}'
                            for e in check.iter_errors(doc[key])]
 example_errors += formula_example_errors()  # 0034
+# Whole-record examples in the package follow the standard here, checks beyond the JSON Schema included (0089 item 6).
+from matcore.validate import conformance
+now = {k: yaml.safe_load((ROOT/f'schema/{k}.yaml').read_text())['properties'] for k in SECTIONS}
+for f in sorted((ROOT/'src/matcore/examples').glob('*.json')):
+    example_errors += [f'{f.relative_to(ROOT)}: {x.severity} {x.pointer or "/"}: {x.message} ({x.rule})'
+                       for x in conformance(json.loads(f.read_text(encoding='utf-8')), record, now, SCHEMES)
+                       if x.severity != 'info']
 for e in example_errors: print(f"ERROR {e}")
 errors += len(example_errors)
 print(f"ok    examples: {len(example_errors)} structural errors" if not example_errors else f"FAIL  examples: {len(example_errors)} structural errors")

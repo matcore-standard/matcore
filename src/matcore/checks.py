@@ -12,7 +12,6 @@ from collections import Counter, defaultdict
 from . import gnu_units
 from .formula import component_errors
 from .identifiers import identifier_errors
-from .releases import load, sections
 
 
 def nodes(props, obj, path):
@@ -187,13 +186,13 @@ def gnu_findings(found):
     return out
 
 
-def check(record, version):
+def check(record, sections, schemes):
     """Return the findings of the checks a JSON Schema cannot make, as (path, severity, rule, message).
 
-    record (dict): the record; version (str): the bundled release it names.
+    record (dict): the record; sections (dict): each section's top-level properties, by key; schemes (dict): the
+    Annex I scheme table.
     """
-    found = [n for key, props in sections(version).items() if isinstance(record.get(key), dict)
+    found = [n for key, props in sections.items() if isinstance(record.get(key), dict)
              for n in nodes(props, record[key], (key,))]
-    schemes = load(version, 'identifier-schemes')['schemes']
     return (label_findings(found) + formula_findings(found) + identifier_findings(found, schemes)
             + term_findings(found) + qualifier_findings(found) + unknown_findings(found) + gnu_findings(found))
