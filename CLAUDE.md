@@ -2285,6 +2285,18 @@ record or marked PROPOSED, NOT DECIDED.
    tests/test_pim_ml_0087.py (new), two pim member lists in test_computations updated; 06-ml, pim and the JSON Schema
    regenerated; examples unchanged (judgment call: predicted-quantity is optional, and examples/pim.json's source
    gives no list); rendering checked in the browser.
+   [in progress, branch json-schema-0087, committed, awaiting the human's push] 0087 item 11: scripts/build_json_schema.py (PAIRS: structure
+   oneOf material-component/population, input anyOf computation-label/dataset, k-point-mesh not both number-of-points
+   and rule; an optional string not Unknown unless conditional(), a note beginning "Give it when"/"Give it for"; on
+   each repeated condition in conditions, each listed qualifier at most once (contains, minContains 0, maxContains 1)
+   and an unqualified entry alone (if contains, then maxItems 1)); tests/test_json_schema_0087.py (new, listing the 22
+   conditional optional strings); the JSON Schema regenerated (about 2,200 lines longer). Judgment call:
+   chemical-potential is exempt from the qualifier rules, which hold per species and cannot be grouped in a JSON
+   Schema; left to the step 9 validator. Found, not changed: 13 required strings already refuse Unknown by pattern or
+   enum (dates, versions, labels, checksums, a variable name, and access › right's closed list, the one where §1.3's
+   Unknown and the schema disagree). Decided by the human 2026-11-29: §1.4's sentence on what the JSON Schema checks
+   adds "and the rules some notes state, e.g. that a structure gives its material components or a population, not
+   both."
 7. [done, PR #140 merged 2026-11-22: §1.4 and the generated JSON Schema] Define, as a section of the standard, the
    serialization requirements that any format must
    satisfy (not a specific format). Provide example instances in examples/ in at least one

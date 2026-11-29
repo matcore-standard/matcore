@@ -9,11 +9,16 @@ unit the schema does not fix takes any symbol, dimensionless or an x-gnu: expres
 JSON member `type` and its value has that type (0044 item 3); it has a unit when that type is float or int and none
 when it is string or bool (0084 item 1). A license whose identifier contains LicenseRef- gives a name and
 a link (0086 item 14). A record may add members named with the prefix x- at any
-level (0079). Open terms, references by label and formula grammar are left to other checks.
+level (0079). The rules the notes state are enforced: a structure gives material components or a population, an input
+a computation label or a dataset or both, a k-point mesh not both a count and a rule; an optional string holds
+Unknown only where a note asks for it in a given case; each listed qualifier of a condition occurs at most once, and
+an entry without a qualifier stands alone (0087 item 11). Open terms, references by label, formula grammar and the
+qualifier rules of a chemical potential, which hold per species, are left to other checks.
 
 Usage: build_json_schema.py writes docs/standard/matcore.schema.json; scripts/build_docs.py calls write().
 """
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -27,6 +32,32 @@ EXTENSION = {'^x-': {}}  # a Property a record adds, of any value (0079)
 # A license outside the SPDX list is read through its name and the text it links to (license's note; 0086 item 14).
 LICENSE_REF = {'if': {'properties': {'identifier': {'pattern': 'LicenseRef-'}}, 'required': ['identifier']},
                'then': {'required': ['name', 'link']}}
+# Containers whose notes require one member or the other (0086 items 2, 3 and 11; 0087 item 11).
+PAIRS = {'structure': {'oneOf': [{'required': ['material-component']}, {'required': ['population']}]},
+         'input': {'anyOf': [{'required': ['computation-label']}, {'required': ['dataset']}]},
+         'k-point-mesh': {'not': {'required': ['number-of-points', 'rule']}}}
+NOT_UNKNOWN = {'not': {'const': 'Unknown'}}  # an optional Property whose information is missing is omitted (§1.3)
+
+
+def conditional(p):
+    """Return whether a note asks for a property in a given case, so that it counts as required there (§1.3).
+
+    p (dict): a property.
+    """
+    return any(re.match(r'Note( \d+)?: Give it (when|for) ', n) for n in p.get('notes') or [])
+
+
+def qualifier_rules(p):
+    """Return the rules for the entries of a qualified condition: each listed qualifier at most once, and an entry
+    without a qualifier alone (0087 item 2).
+
+    p (dict): a repeatable condition with a `qualifier` subproperty.
+    """
+    terms = next(q for q in p['subproperties'] if q['name'] == 'qualifier')['values']['terms']
+    once = [{'contains': {'required': ['qualifier'], 'properties': {'qualifier': {'const': t}}},
+             'minContains': 0, 'maxContains': 1} for t in terms]
+    alone = {'if': {'contains': {'not': {'required': ['qualifier']}}}, 'then': {'maxItems': 1}}
+    return once + [alone]
 
 
 def nested(t):
@@ -81,8 +112,16 @@ def property_schema(p, container, siblings, units):
         s = unit_schema(next((q for q in siblings if q['name'] == 'value'), None), container, units)
     else:
         s = leaf_schema(p)
+    if p.get('type') == 'string' and not p['required'] and not conditional(p):
+        s = s | NOT_UNKNOWN
     s = {'description': p['description']} | s if p.get('description') else s
-    return {'type': 'array', 'items': s, 'minItems': 1} if p['repeatable'] else s
+    if not p['repeatable']:
+        return s
+    array = {'type': 'array', 'items': s, 'minItems': 1}
+    qualified = any(q['name'] == 'qualifier' for q in p.get('subproperties') or [])
+    if container == 'conditions' and qualified and p['name'] != 'chemical-potential':
+        array['allOf'] = qualifier_rules(p)
+    return array
 
 
 def section_schema(props, units, name=''):
@@ -106,7 +145,7 @@ def section_schema(props, units, name=''):
                       for t in JSON_TYPES]  # a string or bool is not measured, so it has no unit (0084 item 1)
     if name == 'license':
         s['allOf'] = [LICENSE_REF]
-    return s
+    return s | PAIRS.get(name, {})
 
 
 def build():
