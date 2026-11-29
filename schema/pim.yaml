@@ -58,6 +58,18 @@ properties:
     - >-
       Note: Give the functional form. The specific parameterization, e.g. an OpenKIM model, NIST IPR record,
       or a published potential file, is identified in the computation's software (role Interaction model).
+  - name: predicted-quantity
+    required: false
+    description: A quantity the model gives for a configuration.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values:
+      examples: [Energy, Forces, Stress, Charges, Polarization, Born effective charges, Polarizability]
+    repeatable: true
+    notes:
+    - 'Note: Give one entry for each quantity, energy and forces included.'
   - name: architecture-parameter
     required: false
     description: A fixed variable that defines the architecture of the interatomic model.
@@ -310,8 +322,9 @@ properties:
     repeatable: false
     notes:
     - >-
-      Note: Give it for a computation whose task is Training. A computation that uses the trained model names this
-      one in `input` with the role Parameters; a model trained elsewhere is given as software.
+      Note: Give it for a computation whose task is Training. The PIM computation that evaluates the trained model
+      names this one in `input` with the role Parameters, and computations using its energies and forces name that
+      evaluation as Interaction model; a model trained elsewhere is given as software.
     subproperties:
     - name: training-data
       required: false
@@ -354,9 +367,9 @@ properties:
         values:
           note: >-
             A MatCore ID, web address, DOI, citation, or other description of where the data was
-            obtained. Training data produced by a computation of the record is not given here: the
-            training computation names it in minimal `computation › input` with the role Training
-            data.
+            obtained. For training data produced by a computation of the record, omit `source`: the
+            training computation names that computation in minimal `computation › input` with the role
+            Training data. The other members still describe the data as used.
         repeatable: false
       - name: size
         required: false

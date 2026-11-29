@@ -335,7 +335,7 @@ def test_pim_holds_the_model_properties_moved_from_md():
     assert (s['required'], s['repeatable']) == (True, True)
     assert [(c['name'], c['required'], c['repeatable']) for c in s['subproperties']] == [
         ('computation-label', True, True), ('theory-level', True, False), ('model-type', True, False),
-        ('architecture-parameter', False, True), ('particle-style', True, True), ('bonding-type', True, False),
+        ('predicted-quantity', False, True), ('architecture-parameter', False, True), ('particle-style', True, True), ('bonding-type', True, False),
         ('charge-interaction', False, True), ('magnetic-interaction', False, True), ('training', False, False)]
     assert [c['name'] for c in sub(s, 'charge-interaction')['subproperties']] == [
         'charge-origin', 'charge-style', 'charge-variability', 'electrostatic-summation', 'electric-dipole',
@@ -1497,8 +1497,8 @@ def test_pim_training_describes_an_mlip_fit_as_ml_describes_a_model_fit():
     training-method and model-performance as ML, worded for an interatomic model; the trained potential is then used
     through input role Parameters (0086 item 9)."""
     settings = top('pim', 'settings')
-    assert [s['name'] for s in settings['subproperties']][:4] == [
-        'computation-label', 'theory-level', 'model-type', 'architecture-parameter']
+    assert [s['name'] for s in settings['subproperties']][:5] == [
+        'computation-label', 'theory-level', 'model-type', 'predicted-quantity', 'architecture-parameter']  # 0087
     assert [s['name'] for s in settings['subproperties']][-1] == 'training'
     t = sub(settings, 'training')
     assert (t['required'], t['repeatable'], t['type']) == (False, False, None)

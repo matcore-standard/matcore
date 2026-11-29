@@ -59,6 +59,21 @@ Note: Give the functional form. The specific parameterization, e.g. an OpenKIM m
 
 </details>
 
+<details class="note mc-property" id="pim.settings.predicted-quantity" markdown="1">
+<summary><span class="mc-name">predicted-quantity</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
+
+A quantity the model gives for a configuration.
+
+| Required | Repeatable | Type | Extent | Kind | Rec. unit |
+|---|---|---|---|---|---|
+| no | yes | string | [] | inapplicable | — |
+
+Examples: `Energy`, `Forces`, `Stress`, `Charges`, `Polarization`, `Born effective charges`, `Polarizability`.
+
+Note: Give one entry for each quantity, energy and forces included.
+
+</details>
+
 <details class="note mc-property" id="pim.settings.architecture-parameter" markdown="1">
 <summary><span class="mc-name">architecture-parameter</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
 
@@ -353,7 +368,7 @@ How the interatomic model was fitted to data.
 |---|---|
 | no | no |
 
-Note: Give it for a computation whose task is Training. A computation that uses the trained model names this one in `input` with the role Parameters; a model trained elsewhere is given as software.
+Note: Give it for a computation whose task is Training. The PIM computation that evaluates the trained model names this one in `input` with the role Parameters, and computations using its energies and forces name that evaluation as Interaction model; a model trained elsewhere is given as software.
 
 <details class="note mc-property" id="pim.settings.training.training-data" markdown="1">
 <summary><span class="mc-name">training-data</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
@@ -397,7 +412,7 @@ Location from which the training data was obtained.
 |---|---|---|---|---|---|
 | no | no | string | [] | inapplicable | — |
 
-**Clarifications:** A MatCore ID, web address, DOI, citation, or other description of where the data was obtained. Training data produced by a computation of the record is not given here: the training computation names it in minimal `computation › input` with the role Training data.
+**Clarifications:** A MatCore ID, web address, DOI, citation, or other description of where the data was obtained. For training data produced by a computation of the record, omit `source`: the training computation names that computation in minimal `computation › input` with the role Training data. The other members still describe the data as used.
 
 </details>
 

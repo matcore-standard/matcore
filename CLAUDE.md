@@ -326,6 +326,9 @@ record or marked PROPOSED, NOT DECIDED.
      calculation, input role Source data and post-processing values; the Container image role says what to give when
      only the tag was kept. From 0088: §1.2 defines the words for a dataset's parts (PR #157), and the method sections
      are numbered in method-class order, 2.2 DFT, 2.3 MBPT, 2.4 PIM, 2.5 PS, 2.6 GC, 2.7 PF, 2.8 ML, 2.9 DP (PR #158).
+     From 0087 items 8-10 (branch pim-ml-0087): pim gains predicted-quantity; pim training's note gives the chain
+     training, evaluation (Parameters), use (Interaction model); training-data › source is omitted for data produced
+     in the record, the other members still describing it.
    - Changes to the standard from 0.8.0 to 0.9.0 (released in 0.9.0, its entry in releases.yaml summarizing them; the website changes of PRs #148
      and #149 are not changes to the standard, 0085), all from 0086: minimal gains computation quantity (with per and
      normalized-by) and selection, structure population and orientation-relationship, material-component orientation
@@ -2276,6 +2279,12 @@ record or marked PROPOSED, NOT DECIDED.
    Decided by the human 2026-11-29 (found in this PR): `conditions` keeps its name though now repeatable, a mass noun
    like `settings` (an exception to 0084's singular-name rule, listed in tests/test_schema.py's MASS_NOUNS); renaming
    it `condition` would break 0.9.0 records giving conditions a second way.
+   [in progress, branch pim-ml-0087, committed, awaiting the human's push] 0087 items 8-10: schema/pim.yaml (predicted-quantity after
+   model-type: optional, repeatable string, the ruling's description, examples and note; training's note on the
+   training, evaluation and MD chain); schema/ml.yaml and pim.yaml (training-data › source's note, kept identical);
+   tests/test_pim_ml_0087.py (new), two pim member lists in test_computations updated; 06-ml, pim and the JSON Schema
+   regenerated; examples unchanged (judgment call: predicted-quantity is optional, and examples/pim.json's source
+   gives no list); rendering checked in the browser.
 7. [done, PR #140 merged 2026-11-22: §1.4 and the generated JSON Schema] Define, as a section of the standard, the
    serialization requirements that any format must
    satisfy (not a specific format). Provide example instances in examples/ in at least one
