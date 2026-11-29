@@ -1,0 +1,142 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-gc-cu-nb-interface",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Ellad B. Tadmor",
+        "identifier": [
+          {
+            "value": "https://orcid.org/0000-0003-3311-6299",
+            "scheme": "ORCID"
+          }
+        ],
+        "affiliation": [
+          {
+            "name": "University of Minnesota"
+          }
+        ]
+      }
+    ],
+    "title": "Cu/Nb interface in the Kurdjumov-Sachs orientation relationship (illustrative)",
+    "creation-date": "2026-11-29",
+    "description": "An illustrative record, not taken from a published dataset: a Cu/Nb bilayer built by geometric construction, showing how a record gives each side's orientation at an interface and the rules of the construction. The dataset would hold the constructed structure.",
+    "structure": [
+      {
+        "label": "cu-nb-ks",
+        "description": "Cu and Nb layers joined at a planar interface.",
+        "orientation-relationship": "Kurdjumov-Sachs",
+        "material-component": [
+          {
+            "formula": "Cu",
+            "form": "Slab",
+            "role": "Layer",
+            "phase": [
+              "Single crystal"
+            ],
+            "orientation": {
+              "plane": [
+                1,
+                1,
+                1
+              ],
+              "direction": [
+                1,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "formula": "Nb",
+            "form": "Slab",
+            "role": "Layer",
+            "phase": [
+              "Single crystal"
+            ],
+            "orientation": {
+              "plane": [
+                1,
+                1,
+                0
+              ],
+              "direction": [
+                1,
+                -1,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "computation": [
+      {
+        "label": "ks-interface-build",
+        "method-class": "Atomistic",
+        "method": "GC",
+        "task": "Structure generation",
+        "structure-label": [
+          "cu-nb-ks"
+        ],
+        "software": [
+          {
+            "name": "build_interface.py",
+            "role": "Script",
+            "description": "Illustrative: the script that applies the construction rules"
+          }
+        ]
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "gc": {
+    "settings": [
+      {
+        "computation-label": [
+          "ks-interface-build"
+        ],
+        "procedure": "Cu(111) and Nb(110) slabs joined in the Kurdjumov-Sachs orientation relationship; the lateral mismatch is shared equally between the two slabs.",
+        "construction-parameter": [
+          {
+            "name": "layer thickness",
+            "type": "float",
+            "value": 6.0,
+            "unit": "nm"
+          },
+          {
+            "name": "strain tolerance",
+            "type": "float",
+            "value": 0.02,
+            "unit": "dimensionless"
+          }
+        ]
+      }
+    ]
+  }
+}
