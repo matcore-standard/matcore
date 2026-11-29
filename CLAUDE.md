@@ -313,11 +313,13 @@ record or marked PROPOSED, NOT DECIDED.
      release, although no conformant record breaks apart from a LicenseRef without name or link), its entry in
      releases.yaml and examples/minimal.json naming 0.9.0; released. Next: the reply to Matterstack, citing 0.9.0
      (drafted 2026-11-27 for 0.8.0/0.9.0; the human forwards it).
-   - 0.10.0: release commit on main (entry in releases.yaml, examples/minimal.json naming 0.10.0), committed; the human
-     tags it v0.10.0 and pushes main and the tag, then CI deploys 0.10.0 as latest. Next: notice to Matterstack that v0.10.0 is
-     tagged, with the answers to its P3 (a conditions entry per distinct set of imposed values) and A17 (source_uri
-     belongs to the generating computation) from 0087's amendment; and the open point on access › right refusing
-     Unknown (PR #160).
+   - 0.10.0 released 2026-11-29 (tag v0.10.0 on e6a8a23; rulings 0087 and 0088, PRs #157-#160; Minor (Breaking)), its
+     entry in releases.yaml and examples/minimal.json naming 0.10.0. A first tag on e72f4fa, the commit before the
+     release, was refused by CI's release check; the human moved it to e6a8a23 and the release run succeeded. The
+     site's `latest` is 0.10.0 (checked in gh-pages versions.json and on the live page); the 0.10.0 pages and JSON
+     Schema answer at matcore-standard.github.io/matcore/0.10.0/. Next: the notice to Matterstack (P3, A17, the tag),
+     drafted in the session scratchpad, which the human forwards; the open point on access › right refusing Unknown
+     (PR #160).
    - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: none yet.
    - Changes to the standard from 0.9.0 to 0.10.0 (released in 0.10.0, its entry in releases.yaml summarizing them;
      0087 and 0088, PRs #157-#160): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
