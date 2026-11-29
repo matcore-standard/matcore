@@ -1,0 +1,202 @@
+"""The checks a JSON Schema cannot make: labels, formulas, identifiers, open terms, a chemical potential's qualifiers,
+Unknown values and x-gnu: units (decision 0089 item 3, amended 2026-11-29)."""
+import copy
+import json
+import os
+import shutil
+import stat
+import sys
+from pathlib import Path
+
+import pytest
+
+from matcore import validate
+from matcore import gnu_units
+
+ROOT = Path(__file__).resolve().parents[1]
+RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8'))
+
+
+def record():
+    """Return a fresh copy of the minimal example, a conforming record."""
+    return copy.deepcopy(RECORD)
+
+
+def found(r, rule_word):
+    """Return the findings of a record whose rule mentions a word, as (pointer, severity) pairs.
+
+    r (dict): the record; rule_word (str): a word of the rules wanted.
+    """
+    return {(f.pointer, f.severity) for f in validate(r) if rule_word in f.rule}
+
+
+def test_a_label_must_name_a_structure_or_computation_of_the_record():
+    """A link that names nothing cannot be followed by a reader or a viewer's graph (0046, 0062)."""
+    r = record()
+    r['minimal']['computation'][0]['structure-label'][1] = 'si-surface'
+    r['minimal']['computation'][0]['input'] = [{'computation-label': 'relaxation', 'role': 'Initial configuration'},
+                                               {'computation-label': 'pbe', 'dataset': 'https://doi.org/10.1234/x',
+                                                'role': 'Source data'}]
+    r['dft'] = {'settings': [{'computation-label': ['dft-single-points', 'dft-elsewhere']}]}
+    assert found(r, 'label') == {('/minimal/computation/0/structure-label/1', 'error'),
+                                 ('/minimal/computation/0/input/0/computation-label', 'error'),
+                                 ('/dft/settings/0/computation-label/1', 'error')}
+
+
+def test_labels_are_unique_among_structures_and_computations():
+    """A label names one thing, so a reference is never ambiguous (computation › label's note)."""
+    r = record()
+    r['minimal']['structure'][1]['label'] = 'dft-single-points'
+    assert found(r, 'label') == {('/minimal/structure/1/label', 'error'),
+                                 ('/minimal/computation/0/label', 'error'),
+                                 ('/minimal/computation/0/structure-label/1', 'error')}  # si-slab is gone
+
+
+def test_a_formula_is_checked_with_its_variables():
+    """A count in braces needs its variable, and a misspelled element is no element (0034)."""
+    r = record()
+    r['minimal']['structure'][0]['material-component'][0]['formula'] = 'Si{x}Ge{1-x}'
+    r['minimal']['structure'][1]['material-component'][0]['formula'] = 'Sx'
+    assert found(r, 'formula') == {('/minimal/structure/0/material-component/0/formula', 'error'),
+                                   ('/minimal/structure/1/material-component/0/formula', 'error')}
+
+
+def test_an_identifier_passes_its_schemes_check_digit():
+    """An ORCID with a wrong last digit matches the pattern but names nobody (Annex I)."""
+    r = record()
+    r['minimal']['creator'][0]['identifier'] = [{'value': 'https://orcid.org/0000-0003-3311-6299', 'scheme': 'ORCID'}]
+    r['minimal']['creator'][1]['identifier'] = [{'value': 'https://orcid.org/0000-0003-3311-6298', 'scheme': 'ORCID'}]
+    assert found(r, 'Annex I') == {('/minimal/creator/1/identifier/0/value', 'error')}
+
+
+def test_an_unlisted_term_is_user_specified_and_a_near_miss_a_possible_typo():
+    """Open vocabularies accept any value, but a misspelled term splits a search in two (0013)."""
+    r = record()
+    r['minimal']['computation'][0]['task'] = 'Singel point'
+    r['minimal']['structure'][0]['material-component'][0]['form'] = 'Quantum dot'
+    r['minimal']['structure'][1]['material-component'][0]['phase'] = ['single crystal']
+    findings = {f.pointer: f for f in validate(r) if 'terms' in f.rule}
+    assert findings['/minimal/computation/0/task'].severity == 'warning'
+    assert "'Single point'" in findings['/minimal/computation/0/task'].message
+    assert findings['/minimal/structure/1/material-component/0/phase/0'].severity == 'warning'
+    assert findings['/minimal/structure/0/material-component/0/form'].severity == 'info'
+    assert len(findings) == 3
+
+
+def test_terms_that_depend_on_a_sibling_use_its_case():
+    """method's terms depend on method-class (0013 depends-on): PS is a term of Atomistic, not of Electronic."""
+    r = record()
+    r['minimal']['computation'][0]['method'] = 'PS'
+    assert found(r, 'terms') == {('/minimal/computation/0/method', 'info')}
+    r['minimal']['computation'][0]['method-class'] = 'Atomistic'
+    assert found(r, 'terms') == set()
+
+
+def mu(species, qualifier=None):
+    """Return a chemical-potential entry.
+
+    species (str): its species; qualifier (str | None): its qualifier, if any.
+    """
+    return {'value': -1.0, 'unit': 'eV', 'species': species} | ({'qualifier': qualifier} if qualifier else {})
+
+
+@pytest.mark.parametrize('entries, bad', [
+    ([mu('Cu'), mu('Ni')], set()),
+    ([mu('Cu', 'Initial'), mu('Cu', 'Final'), mu('Ni')], set()),
+    ([mu('Cu'), mu('Cu')], {1}),
+    ([mu('Cu', 'Initial'), mu('Ni'), mu('Cu', 'Initial')], {2}),
+    ([mu('Cu'), mu('Cu', 'Final')], {1}),
+])
+def test_a_chemical_potentials_qualifiers_hold_per_species(entries, bad):
+    """Each species' entries combine as any condition's do; a JSON Schema cannot group them (0087 items 2, 11)."""
+    r = record()
+    r['minimal']['computation'][0]['conditions'] = [{'type': {'thermodynamic-state': 'Equilibrium'},
+                                                     'chemical-potential': entries}]
+    base = '/minimal/computation/0/conditions/0/chemical-potential'
+    assert found(r, 'qualifier') == {(f'{base}/{i}', 'error') for i in bad}
+
+
+def test_each_unknown_value_is_counted():
+    """A validator counts what a record leaves unknown, so its author knows what to ask (§1.3, 0087 item 6)."""
+    r = record()
+    r['minimal']['description'] = 'Unknown'
+    r['minimal']['structure'][0]['material-component'][0]['formula'] = 'Unknown'
+    assert found(r, 'Unknown') == {('/minimal/description', 'info'),
+                                   ('/minimal/structure/0/material-component/0/formula', 'info')}
+    assert not [f for f in validate(r) if f.severity != 'info']
+
+
+FAKE = '''#!/usr/bin/env python3
+import sys
+args = sys.argv[1:]
+if args == ['--version']:
+    print('GNU Units version {version}')
+elif args[0] == '--terse':
+    print('1' if args[1] in ('furlong/fortnight', 'm/s') else 'Unknown unit ' + repr(args[1]))
+'''
+
+
+@pytest.fixture
+def gnu(tmp_path, monkeypatch):
+    """Put a stand-in for GNU Units on PATH as `gunits`; return a function that sets its version.
+
+    tmp_path (Path): pytest's temporary folder; monkeypatch: pytest's monkeypatch fixture.
+    """
+    def install(version='2.23'):
+        program = tmp_path / 'gunits'
+        program.write_text(FAKE.format(version=version))
+        program.chmod(program.stat().st_mode | stat.S_IEXEC)
+        gnu_units.find.cache_clear()
+    monkeypatch.setenv('PATH', f'{tmp_path}{os.pathsep}{Path(sys.executable).parent}')  # python3 for the stand-in
+    gnu_units.find.cache_clear()
+    yield install
+    gnu_units.find.cache_clear()
+
+
+def unit_record(unit):
+    """Return the minimal example with one included quantity in a unit.
+
+    unit (str): the unit.
+    """
+    r = record()
+    r['minimal']['computation'][0]['included-quantity'] = [{'name': 'speed', 'unit': unit}]
+    return r
+
+
+UNIT = '/minimal/computation/0/included-quantity/0/unit'
+
+
+def test_an_x_gnu_unit_is_unchecked_without_gnu_units(gnu):
+    """Nothing from GNU Units is bundled (GPL-3.0-or-later), so without the program the unit is only noted."""
+    assert found(unit_record('x-gnu:furlong/fortnight'), 'GNU') == {(UNIT, 'info')}
+
+
+def test_gnu_units_accepts_or_rejects_an_x_gnu_unit(gnu):
+    """Where GNU Units is installed, an expression it cannot read is an error (0089 amendment item 2)."""
+    gnu()
+    assert found(unit_record('x-gnu:furlong/fortnight'), 'GNU') == set()
+    rejected = [f for f in validate(unit_record('x-gnu:furlongs/fortnite')) if 'GNU' in f.rule]
+    assert [(f.pointer, f.severity) for f in rejected] == [(UNIT, 'error')]
+    assert 'Unknown unit' in rejected[0].message
+
+
+def test_a_gnu_units_version_other_than_annex_us_is_noted(gnu):
+    """Annex U Rule 4 pins GNU Units 2.23; another version may define a unit differently."""
+    gnu('2.25')
+    assert found(unit_record('x-gnu:m/s'), 'GNU') == {(UNIT, 'info')}
+
+
+def test_another_program_named_units_is_not_gnu_units(gnu, tmp_path):
+    """macOS ships a different `units`; its answers are not GNU Units' (0089 amendment item 2)."""
+    other = tmp_path / 'units'
+    other.write_text('#!/usr/bin/env python3\nprint("Darwin units")\n')
+    other.chmod(other.stat().st_mode | stat.S_IEXEC)
+    gnu_units.find.cache_clear()
+    assert gnu_units.find() is None
+
+
+@pytest.mark.skipif(not any(shutil.which(n) for n in ('gunits', 'units')) or gnu_units.find() is None,
+                    reason='GNU Units is not installed')
+def test_the_installed_gnu_units_reads_a_unit_and_refuses_nonsense():
+    """With the real program, a known unit converts to itself and a made-up one does not."""
+    assert gnu_units.errors('furlong/fortnight') == [] and gnu_units.errors('blorgs') != []

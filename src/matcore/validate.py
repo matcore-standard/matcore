@@ -1,4 +1,5 @@
-"""Validate a MatCore record against the JSON Schema of the standard version it names (decision 0089 item 3).
+"""Validate a MatCore record against the standard version it names: its JSON Schema, then the checks a JSON Schema
+cannot make (decision 0089 item 3; matcore.checks).
 
 Each problem is a Finding: where it is (a JSON pointer), how serious it is, which rule it breaks and what is wrong.
 """
@@ -6,7 +7,8 @@ from dataclasses import asdict, dataclass
 
 from jsonschema import Draft202012Validator
 
-from .schemas import load_schema, supported_versions
+from .checks import check
+from .releases import load_schema, supported_versions
 
 VERSION = '/minimal/matcore/standard-version'
 
@@ -55,6 +57,8 @@ def validate(record):
     validator = Draft202012Validator(load_schema(version), format_checker=Draft202012Validator.FORMAT_CHECKER)
     errors = sorted(validator.iter_errors(record), key=lambda e: (list(map(str, e.absolute_path)), e.message))
     findings = [Finding(pointer(e.absolute_path), 'error', f'JSON Schema: {e.validator}', e.message) for e in errors]
+    findings += sorted((Finding(pointer(path), severity, rule, message)
+                        for path, severity, rule, message in check(record, version)), key=lambda f: f.pointer)
     if version != supported[-1]:
         findings.append(Finding(VERSION, 'warning', 'minimal › matcore › standard-version',
                                 f'The record follows {version}; the current version is {supported[-1]}.'))
