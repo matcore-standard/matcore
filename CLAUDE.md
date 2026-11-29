@@ -2260,7 +2260,7 @@ record or marked PROPOSED, NOT DECIDED.
    source_structure_index (a generated structure's file and position) are included quantities of the generating
    computation, not of the DFT computation that took the structure; item 12 reads "produced it". Matterstack asks for
    notice when v0.10.0 is tagged. The amendment is committed on main (af192a8).
-   [in progress, branch minimal-0087, committed, awaiting the human's push] 0087 items 1-7 with the amendment: schema/minimal.yaml (by script:
+   [done, PR #157 merged 2026-11-29] 0087 items 1-7 with the amendment: schema/minimal.yaml (by script:
    the notes of item 1; conditions repeatable with the amended note and the C7 sentence; a note on each of the 17
    repeated conditions, chemical-potential's per species, stress's numbered Note 3; "the run" in their qualifier
    notes; included-quantity; per Structure; access › right's four terms with COAR mappings, embargo-date's note "Give
