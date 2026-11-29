@@ -174,6 +174,8 @@ validates the examples in CI (status step 7).
   of committee decisions), never per change.
 - A release commit also updates examples/minimal.json's standard-version and standard-link to the new version; a test
   fails otherwise (0086 item 15).
+- A release commit also copies docs/standard/matcore.schema.json to src/matcore/schemas/X.Y.Z.json, the package's
+  copy of that version's JSON Schema; tests/test_package.py fails otherwise (0089 item 3).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -2393,6 +2395,16 @@ record or marked PROPOSED, NOT DECIDED.
    Ruling 0089 (docs/decisions/0089-tools-and-database.md) drafted from (a)-(f), adding: one viewer on the site,
    outside the versioned pages, updated with each package release; esbuild from pinned npm dependencies, built in CI;
    about eight whole-record examples in the package. Ruling committed on main. Next: step 9.1, the validator and package.
+   Step 9.1 in three PRs: (1) the package and JSON Schema validation, (2) the checks a JSON Schema cannot make, with
+   the shared code moved from scripts/ into the package, (3) publishing to PyPI (a CI workflow; the human registers
+   the project on PyPI). [in progress, branch matcore-validator, committed, awaiting the human's push] (1): pyproject.toml gains
+   [build-system] (uv_build, as uv's own template), [project.scripts] matcore and version 0.1.0, the root project
+   being the package (matcore-db joins later as a workspace member); src/matcore/ (validate() returning Findings of
+   pointer, severity, rule, message; schemas/ holding 0.8.0, 0.9.0 and 0.10.0 copied unchanged from their tags;
+   cli.py with `matcore validate [--json] FILE...`, exit 1 on an error, a file that is not JSON an error; __main__);
+   tests/test_package.py (new); .github/workflows/ci.yml runs `uv run pytest -q` after validate_schema.py, with a
+   test in tests/test_ci.py (found: CI ran no tests until now); uv.lock (the project becomes editable). The built
+   wheel holds only the package, checked by installing it apart and validating examples/minimal.json.
 
 ## Working rules (apply in every session)
 - Session practice (how the work proceeds, not decisions about the standard; 0004 item 49):
