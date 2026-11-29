@@ -76,6 +76,9 @@ properties:
       dataset's new version is described by a new record with the same id, its dataset-version raised by
       1. Admin update and Metadata update events keep the version. When provenance is given,
       dataset-version is 1 more than the number of Version update events.
+    - >-
+      Note: A version is an immutable snapshot of the dataset. Data appended after a version is released belong to
+      the next version.
   - name: record-author
     required: true
     description: >-
@@ -533,7 +536,7 @@ properties:
           is a mixture of substances: the groups' counts are their mole fractions and sum to 1 (e.g.
           `(H2O)0.9(C2H6O)0.1`). Elements may appear in any order. A molecule is written with its molecular
           formula (e.g. `H2O2`, not `HO`). Separate phases, e.g. a film on a substrate, are separate material
-          components.
+          components. `Unknown` when the composition is not available to the record's author (§1.3).
       repeatable: false
     - name: variable
       required: false
@@ -1002,6 +1005,11 @@ properties:
     another computation and adds nothing a reader needs, e.g. a relaxation that fixes the cell for later single
     points, may be left out or mentioned in the description of the computation it prepares.
   - >-
+    Note: Calculations whose settings follow one rule, e.g. a k-point mesh set by a spacing, are one computation;
+    the rule is given in the method's settings, e.g. dft `k-point-mesh › rule`, or in prose, e.g. dft `comment`.
+    Runs that differ only in the output requested are one computation, each output an `included-quantity` entry.
+    Runs that differ only in imposed values are one computation, with one `conditions` entry for each set of values.
+  - >-
     Note: A simulation run in stages, e.g. heating, equilibration and a quench, is described as one computation
     for each stage whose method, settings or conditions differ and whose data the dataset contains or depends
     on. Each stage names the stage it continues from in `input` with the role Initial configuration, which
@@ -1118,6 +1126,9 @@ properties:
     - >-
       Note: Give the term for the results the computation is meant to provide; the procedure is given in the
       method's section, e.g. ps `algorithm`.
+    - >-
+      Note: A computation of any method whose goal is a property, e.g. a DFT computation of a band gap or of Born
+      effective charges, has the task Property calculation.
   - name: structure-label
     required: false
     description: The label of a structure modeled by this computation.
@@ -1188,7 +1199,7 @@ properties:
           - "Starting point" – An electronic ground state, density or wavefunction this computation starts from, e.g. the DFT ground state of a GW calculation
           - "Training data" – Data a model is fitted to
           - "Parameters" – Values used as parameters of this computation's model, e.g. a free energy or elastic constants in a phase field model
-          - "Source data" – Results from which this computation obtains a property
+          - "Source data" – Results from which this computation obtains a property, e.g. the results of a DFT computation from which Wannier functions are obtained
           - "Guidance" – A model whose outputs steer this computation's sampling or generation, e.g. classifier guidance or an active-learning acquisition function
       repeatable: false
   - name: conditions
@@ -1202,14 +1213,20 @@ properties:
     kind: null
     recommended-unit: null
     values: null
-    repeatable: false
+    repeatable: true
     notes:
     - >-
-      Note: The conditions below, other than type and description, are given as appropriate to the simulation.
-      Each is imposed on the simulation as an external constraint. A quantity computed from the simulation,
-      e.g. a heat flux measured under an imposed temperature gradient or the temperature of a microcanonical
-      run, is a result, not a condition, and is not given here. A condition that varies is given as several
-      entries, each with a qualifier; the description explains how it varies.
+      Note: The conditions below, other than type and description, are given as appropriate to the simulation. Each
+      is imposed on the simulation as an external constraint. A quantity computed from the simulation, e.g. a heat
+      flux measured under an imposed temperature gradient or the temperature of a microcanonical run, is a result,
+      not a condition, and is not given here. A value used only in post-processing, e.g. a temperature for transport
+      coefficients, is a parameter of that procedure, e.g. a derived `calculation-parameter`, not a condition. Give
+      one entry for each distinct set of imposed values used in the computation; runs with the same values, e.g. the
+      same settings applied to many structures, share one entry. A computation groups runs with different imposed
+      values only when they differ in nothing else, e.g. one molecular dynamics simulation at several temperatures;
+      each run's values are then stored in the dataset and listed as `included-quantity` entries, so that each
+      result can be matched to its entry. Within an entry, a condition that varies during the run is given as
+      several entries, each with a qualifier; the description explains how it varies.
     subproperties:
     - name: type
       required: true
@@ -1305,6 +1322,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1327,7 +1352,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1343,6 +1368,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1374,7 +1407,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1388,6 +1421,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1419,7 +1460,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1433,6 +1474,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1464,7 +1513,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1478,6 +1527,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1512,7 +1569,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1528,6 +1585,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1565,7 +1630,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1596,6 +1661,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1627,7 +1700,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1650,6 +1723,13 @@ properties:
         Note 2: The adopted sign convention is for tensile normal stresses to be positive, and compressive
         normal stresses to be negative. This implies that for a material subjected to a positive pressure
         <i>p</i>, the stress tensor components are [-<i>p</i>, -<i>p</i>, -<i>p</i>, 0, 0, 0].
+      - >-
+        Note 3: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1687,7 +1767,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1705,6 +1785,13 @@ properties:
       notes:
       - >-
         Note: Requires cell-reference, which defines the basis of the tensor components.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1734,7 +1821,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1753,6 +1840,13 @@ properties:
       notes:
       - >-
         Note: Requires cell-reference, which defines the basis of the tensor components.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1791,7 +1885,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1810,6 +1904,13 @@ properties:
       notes:
       - >-
         Note: Give heat-flux or temperature-gradient, whichever the simulation imposes; the other is a result.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1845,7 +1946,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1864,6 +1965,13 @@ properties:
       notes:
       - >-
         Note: Give heat-flux or temperature-gradient, whichever the simulation imposes; the other is a result.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1899,7 +2007,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1917,6 +2025,13 @@ properties:
       notes:
       - >-
         Note: Requires cell, which defines the basis of the vector components.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -1952,7 +2067,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -1970,6 +2085,13 @@ properties:
       notes:
       - >-
         Note: Requires cell, which defines the basis of the vector components.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -2005,7 +2127,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -2024,6 +2146,13 @@ properties:
       notes:
       - >-
         Note: Requires cell, which defines the basis of the vector components.
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -2059,7 +2188,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -2075,6 +2204,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one
+        entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and
+        Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start
+        of the run and Final values at the end, so together they describe the starting and ending states; each
+        condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time
+        as another condition's.
       subproperties:
       - name: value
         required: true
@@ -2120,7 +2257,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -2136,6 +2273,14 @@ properties:
       recommended-unit: null
       values: null
       repeatable: true
+      notes:
+      - >-
+        Note: Give one entry for each species when the value holds throughout the run. When it varies, give one
+        entry for each species and qualifier that applies, each at most once, e.g. Initial and Final for a ramp,
+        Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at
+        the start of the run and Final values at the end, so together they describe the starting and ending states;
+        each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same
+        time as another condition's.
       subproperties:
       - name: value
         required: true
@@ -2198,7 +2343,7 @@ properties:
         values:
           terms: [Average, Final, Initial, Maximum, Minimum]
           note: >-
-            Without a qualifier, the value holds throughout the simulation and across the system, and the entry
+            Without a qualifier, the value holds throughout the run and across the system, and the entry
             is the only one for the species. Otherwise give one entry for each qualifier that applies, e.g.
             Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and
             Maximum are taken component by component.
@@ -2365,7 +2510,7 @@ properties:
           terms: [Compiler, Container image, FFT library, Interpreter, Library, Linear algebra library, MPI library]
           note: |-
             - "Compiler" – Translates source code into an executable, e.g. GCC or the Intel oneAPI compilers
-            - "Container image" – The image the software ran in, e.g. a Docker or Apptainer image; give its digest (sha256:…) as its version, not a tag such as latest
+            - "Container image" – The image the software ran in, e.g. a Docker or Apptainer image; give its digest (sha256:…) as its version, not a tag such as latest. When only the tag was kept, give the image with its tag as its name, e.g. ghcr.io/org/image:2026-10-16, and omit the version.
             - "FFT library" – Computes fast Fourier transforms, e.g. FFTW
             - "Interpreter" – Runs a script, e.g. Python
             - "Library" – Any other library the software calls, e.g. LibXC or ASE
@@ -2483,9 +2628,12 @@ properties:
           values:
             pattern: '[0-9a-f]+'
           repeatable: false
-  - name: quantity
+  - name: included-quantity
     required: false
-    description: A quantity the dataset holds from this computation.
+    description: >-
+      A quantity the dataset includes for the configurations of this computation: a result, e.g. an energy; a
+      property of a configuration, e.g. its number of atoms; or a setting stored with each result, e.g. the number
+      of k-points.
     type: null
     extent: null
     kind: null
@@ -2556,10 +2704,11 @@ properties:
       kind: inapplicable
       recommended-unit: null
       values:
-        terms: [Atom, Configuration]
+        terms: [Atom, Configuration, Structure]
         note: |-
           - "Atom" – One value for each atom of a configuration, e.g. forces
           - "Configuration" – One value for each configuration, e.g. a total energy or a stress
+          - "Structure" – One value for each structure, obtained from many of its configurations, e.g. a gamma surface or a thermal conductivity
       repeatable: false
     - name: normalized-by
       required: false
@@ -3096,22 +3245,24 @@ properties:
   subproperties:
   - name: right
     required: true
-    description: The access right to the data, a term of the COAR Access Rights vocabulary, version 1.1.
+    description: >-
+      Who can obtain the data. Each term corresponds to a term of the COAR Access Rights vocabulary, version 1.1,
+      named with its address.
     type: string
     extent: []
     kind: inapplicable
     recommended-unit: null
     values:
-      enum: [open access, embargoed access, restricted access, metadata only access]
+      enum: [open, embargoed, restricted, metadata-only]
       note: |-
-        - "open access" – Available to anyone, free and permanently (http://purl.org/coar/access_right/c_abf2)
-        - "embargoed access" – Metadata only until a set date, then open access (http://purl.org/coar/access_right/c_f1cf)
-        - "restricted access" – Available with a restriction, e.g. a login, a request to the authors, or membership of a community (http://purl.org/coar/access_right/c_16ec)
-        - "metadata only access" – Only the metadata are available; the data are not (http://purl.org/coar/access_right/c_14cb)
+        - "open" – Data can be freely obtained by anyone reading the record (COAR open access, http://purl.org/coar/access_right/c_abf2)
+        - "embargoed" – Data is currently withheld from download but will automatically become open on a specified date (useful for materials datasets tied to pending publications or patents) (COAR embargoed access, http://purl.org/coar/access_right/c_f1cf)
+        - "restricted" – Data is hosted/obtainable, but only by authorized groups (e.g., internal organization staff, consortium partners, or approved requesters) (COAR restricted access, http://purl.org/coar/access_right/c_16ec)
+        - "metadata-only" – Only the descriptive record is available; the underlying dataset cannot be obtained through the system at all (COAR metadata only access, http://purl.org/coar/access_right/c_14cb)
     repeatable: false
   - name: embargo-date
     required: false
-    description: The date on which embargoed data become open access.
+    description: The date on which embargoed data become open.
     type: string
     extent: []
     kind: inapplicable
@@ -3120,4 +3271,56 @@ properties:
       format: date
     repeatable: false
     notes:
-    - 'Note: Give it for embargoed access.'
+    - 'Note: Give it when `right` is embargoed.'
+  - name: handling-restriction
+    required: false
+    description: A legal or regulatory control on who may handle the data and how.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: true
+    notes:
+    - >-
+      Note: Give one entry for each regime that applies. An entry is informative: it does not replace the marking
+      the regime requires, and the record may itself be subject to the same control. Regimes that protect personal,
+      health or financial data are outside its scope.
+    subproperties:
+    - name: regime
+      required: true
+      description: The regulation that imposes the restriction.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [ITAR, EAR, CUI, EU dual-use]
+        note: |-
+          - "ITAR" – United States International Traffic in Arms Regulations, 22 CFR chapter I, subchapter M
+          - "EAR" – United States Export Administration Regulations, 15 CFR chapter VII, subchapter C
+          - "CUI" – United States Controlled Unclassified Information, 32 CFR part 2002
+          - "EU dual-use" – The Union regime for the control of exports of dual-use items, Regulation (EU) 2021/821
+      repeatable: false
+    - name: designation
+      required: false
+      description: >-
+        The regime's own label for the data, e.g. a United States Munitions List category, an export control
+        classification number or a CUI category.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        examples: [USML Category XIII, EAR99]
+      repeatable: false
+    - name: description
+      required: false
+      description: What the restriction requires.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        examples: [US persons only]
+      repeatable: false

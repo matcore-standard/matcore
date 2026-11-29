@@ -313,7 +313,18 @@ record or marked PROPOSED, NOT DECIDED.
      release, although no conformant record breaks apart from a LicenseRef without name or link), its entry in
      releases.yaml and examples/minimal.json naming 0.9.0; released. Next: the reply to Matterstack, citing 0.9.0
      (drafted 2026-11-27 for 0.8.0/0.9.0; the human forwards it).
-   - Changes to the standard since 0.9.0, for the next release's entry in releases.yaml: none yet.
+   - Changes to the standard since 0.9.0, for the next release's entry in releases.yaml (0087; from the minimal PR,
+     branch minimal-0087): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
+     repeated condition noting how its qualified entries combine and its qualifier saying "the run" (breaks 0.9.0
+     records giving conditions); computation › quantity is renamed included-quantity, covering results, properties of
+     a configuration and stored settings (breaks 0.9.0 records using it), and per gains Structure; access › right takes
+     the terms open, embargoed, restricted and metadata-only, each mapped to its COAR term (breaks 0.9.0 records giving
+     access), and access gains handling-restriction (regime ITAR, EAR, CUI or EU dual-use; designation; description);
+     §1.3's Unknown is for information not available to the record's author, never guessed, and a Property a note asks
+     for in a given case counts as required there; Unknown is a valid formula; notes give 0086's answers on
+     dataset-version (snapshots), computation (one rule, one computation; outputs and imposed values), task Property
+     calculation, input role Source data and post-processing values; the Container image role says what to give when
+     only the tag was kept.
    - Changes to the standard from 0.8.0 to 0.9.0 (released in 0.9.0, its entry in releases.yaml summarizing them; the website changes of PRs #148
      and #149 are not changes to the standard, 0085), all from 0086: minimal gains computation quantity (with per and
      normalized-by) and selection, structure population and orientation-relationship, material-component orientation
@@ -2241,7 +2252,21 @@ record or marked PROPOSED, NOT DECIDED.
    amendment gives; (2) A17, a stored field belongs to the computation that produced its value: source_uri and
    source_structure_index (a generated structure's file and position) are included quantities of the generating
    computation, not of the DFT computation that took the structure; item 12 reads "produced it". Matterstack asks for
-   notice when v0.10.0 is tagged. The amendment awaits the human's approval to commit on main.
+   notice when v0.10.0 is tagged. The amendment is committed on main (af192a8).
+   [in progress, branch minimal-0087, committed, awaiting the human's push] 0087 items 1-7 with the amendment: schema/minimal.yaml (by script:
+   the notes of item 1; conditions repeatable with the amended note and the C7 sentence; a note on each of the 17
+   repeated conditions, chemical-potential's per species, stress's numbered Note 3; "the run" in their qualifier
+   notes; included-quantity; per Structure; access › right's four terms with COAR mappings, embargo-date's note "Give
+   it when `right` is embargoed."; handling-restriction; formula's Unknown sentence; the Container image sentence);
+   docs/standard/index.md (§1.3's Unknown bullet); scripts/check_formula.py (Unknown parses as a whole formula with
+   no terms); tests/test_minimal_0087.py (new), old tests in test_computations, test_properties and test_schema
+   updated to the new text; 02-minimal, index and the JSON Schema regenerated; no example uses the changed
+   Properties; rendering checked in the browser. Judgment calls: C2's rule "in prose, e.g. dft `comment`" (only dft
+   has comment); the wording of the C1, C3, C6 and C7 notes; access › right's description; the regime definitions'
+   wording; designation's examples limited to the two checked labels (USML Category XIII, EAR99).
+   Decided by the human 2026-11-29 (found in this PR): `conditions` keeps its name though now repeatable, a mass noun
+   like `settings` (an exception to 0084's singular-name rule, listed in tests/test_schema.py's MASS_NOUNS); renaming
+   it `condition` would break 0.9.0 records giving conditions a second way.
 7. [done, PR #140 merged 2026-11-22: §1.4 and the generated JSON Schema] Define, as a section of the standard, the
    serialization requirements that any format must
    satisfy (not a specific format). Provide example instances in examples/ in at least one

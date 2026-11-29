@@ -896,6 +896,7 @@ def test_varying_conditions_are_qualified_entries(name):
     q = sub(c, 'qualifier')
     note = QUALIFIER_NOTE.replace('the only one for the condition', 'the only one for the species') \
         if name == 'chemical-potential' else QUALIFIER_NOTE  # 0042
+    note = note.replace('throughout the simulation', 'throughout the run')  # 0087 item 2
     assert (q['required'], q['values']['terms'], q['values']['note']) == (False, list(QUALIFIERS), note)
     if not unit:
         assert datum(c)['description'] == 'The value of the property.'
@@ -909,12 +910,13 @@ def test_varying_conditions_note_and_description():
     assert description.startswith('Explanatory text clarifying the simulation type, and how any condition varies')
     assert description.endswith('For a condition that varies, it states how, e.g. the shape of a ramp or the '
                                 'region a value applies to.')
-    assert sc['notes'][0].endswith('A condition that varies is given as several entries, each with a qualifier; '
-                                   'the description explains how it varies.')
+    assert ' '.join(sc['notes'][0].split()).endswith('a condition that varies during the run is given as several '
+                                                     'entries, each with a qualifier; the description explains how '
+                                                     'it varies.')  # 0087 item 2
     assert 'representative value' not in sc['notes'][0]
     assert 'constant throughout' not in sub(sc, 'strain-rate')['description']
     assert not {'spatially-varying', 'time-varying'} & {s['name'] for s in sc['subproperties']}
-    assert not sc['repeatable']
+    assert sc['repeatable']  # 0087 item 2
     assert not sub(sc, 'cell-periodicity')['repeatable']
 
 
@@ -974,8 +976,7 @@ IMPOSED_DEFINITIONS = {
 SC_NOTE = ('Note: The conditions below, other than type and description, are given as appropriate to the simulation. '
            'Each is imposed on the simulation as an external constraint. A quantity computed from the simulation, e.g. '
            'a heat flux measured under an imposed temperature gradient or the temperature of a microcanonical run, is '
-           'a result, not a condition, and is not given here. A condition that varies is given as several entries, '
-           'each with a qualifier; the description explains how it varies.')
+           'a result, not a condition, and is not given here.')
 HEAT_NOTE = 'Note: Give heat-flux or temperature-gradient, whichever the simulation imposes; the other is a result.'
 BASIS_NOTES = {
     'stress': 'Note 1: Requires cell, which defines the basis of the tensor components.',
@@ -991,9 +992,9 @@ def test_simulation_conditions_are_defined_as_imposed():
     got = {'conditions': sc['description']} | {
         s['name']: s['description'] for s in sc['subproperties'] if s['name'] in IMPOSED_DEFINITIONS}
     assert got == IMPOSED_DEFINITIONS
-    assert sc['notes'] == [SC_NOTE]
+    assert ' '.join(sc['notes'][0].split()).startswith(SC_NOTE)
     for name in ('heat-flux', 'temperature-gradient'):
-        assert sub(sc, name)['notes'] == [HEAT_NOTE], name
+        assert sub(sc, name)['notes'][0] == HEAT_NOTE, name
     for name, note in BASIS_NOTES.items():
         assert sub(sc, name)['notes'][0] == note, name
     assert 'supercell' not in datum(sub(sc, 'cell'))['values']['note']
@@ -1014,7 +1015,7 @@ def test_applied_fields_are_vectors_in_the_cell_basis(name, vector):
     note = datum(c)['values']['note']
     assert note.startswith(f'The components of the {vector}. ')
     assert 'where e<sub>1</sub> is in the direction of a' in note
-    assert c['notes'] == ['Note: Requires cell, which defines the basis of the vector components.']
+    assert c['notes'][0] == 'Note: Requires cell, which defines the basis of the vector components.'
 
 
 def test_electrode_potential_names_its_reference():
@@ -1248,9 +1249,8 @@ def test_a_record_says_whether_its_data_can_be_obtained():
     names = [p['name'] for p in yaml.safe_load(open(ROOT / 'schema/minimal.yaml'))['properties']]
     assert names[-1] == 'access'
     a = minimal('access')
-    assert [(x['name'], x['required']) for x in a['subproperties']] == [('right', True), ('embargo-date', False)]
+    assert [(x['name'], x['required']) for x in a['subproperties']][:2] == [('right', True), ('embargo-date', False)]
     r = sub(a, 'right')['values']
-    assert r['enum'] == ['open access', 'embargoed access', 'restricted access', 'metadata only access']
     for uri in ('c_abf2', 'c_f1cf', 'c_16ec', 'c_14cb'):
         assert f'http://purl.org/coar/access_right/{uri}' in r['note']
     assert sub(a, 'embargo-date')['values']['format'] == 'date'
@@ -1260,5 +1260,5 @@ def test_preamble_reserves_unknown_for_unrecorded_information():
     """Records back-filled from old tables meet required values nobody wrote down; one reserved value lets a reader
     and a validator count them (0086 item 8)."""
     text = (ROOT / 'docs/standard/index.md').read_text()
-    assert ('When the information for a required string Property was not recorded, the reserved value `Unknown` is '
-            'given.') in text
+    assert 'the reserved value `Unknown` is given' in text  # reworded by 0087 item 6
+    assert 'A validator can then count what a record leaves unknown.' in text

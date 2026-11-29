@@ -69,7 +69,12 @@ class Parser:
             self.fail(f'unclosed {what}')
 
     def parse(self):
-        """Return the formula's terms, a list of (item, count); an item is a symbol (str) or a list of terms."""
+        """Return the formula's terms, a list of (item, count); an item is a symbol (str) or a list of terms.
+
+        The reserved value Unknown (§1.3) is a whole formula with no terms (decision 0087 item 6).
+        """
+        if self.s == 'Unknown':
+            return []
         if not self.s:
             raise FormulaError('empty formula')
         terms = self.formula()
