@@ -1172,6 +1172,7 @@
 </table>
 <p>Minimum: 1.</p>
 <p>Note: The first version is 1. Each provenance event of type Version update starts a new version: the dataset's new version is described by a new record with the same id, its dataset-version raised by 1. Admin update and Metadata update events keep the version. When provenance is given, dataset-version is 1 more than the number of Version update events.</p>
+<p>Note: A version is an immutable snapshot of the dataset. Data appended after a version is released belong to the next version.</p>
 </details>
 <details class="note mc-property" id="minimal.matcore.record-author">
 <summary><span class="mc-name">record-author<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
@@ -2120,7 +2121,7 @@
 </tbody>
 </table>
 <p>Pattern: <code>[A-Za-z0-9.(){}+-]+</code>. Examples: <code>Si</code>, <code>SiO2</code>, <code>H2O2</code>, <code>Si0.7Ge0.3</code>, <code>Si{x}Ge{1-x}</code>, <code>(H2O)0.9(C2H6O)0.1</code>, <code>Ja0.8Jb0.2</code>.</p>
-<p><strong>Clarifications:</strong> A formula is a sequence of terms. A term is an element symbol, a user-defined species or a group in parentheses, each followed by an optional count. An element symbol is one of the 118 symbols of the IUPAC Periodic Table of the Elements (listed with atomic numbers 1 to 118 in the <a href="https://www.ciaaw.org/atomic-weights.htm">Standard Atomic Weights</a> table of the IUPAC Commission on Isotopic Abundances and Atomic Weights). A user-defined species, for particles that are not chemical elements (e.g. in a Lennard-Jones model), is <code>J</code> followed by lowercase letters (e.g. <code>Ja</code>, <code>Jlj</code>); no element symbol begins with J. A count is a positive number, whole or decimal (e.g. <code>H2O</code>, <code>Si0.7Ge0.3</code>), or an expression in braces (e.g. <code>Si{x}Ge{1-x}</code>). A count of 1 is omitted. An expression contains at least one variable, given in <code>variable</code>, and is linear in its variables; it is built from numbers, one-letter variables, <code>+</code>, <code>-</code>, implied multiplication and parentheses (e.g. <code>1-x</code>, <code>3x</code>, <code>2(1-x)</code>). A variable is used only when the composition varies, so a fixed composition is written with its numbers (e.g. <code>Si0.3Ge0.7</code>). A formula that is a sequence of two or more groups is a mixture of substances: the groups' counts are their mole fractions and sum to 1 (e.g. <code>(H2O)0.9(C2H6O)0.1</code>). Elements may appear in any order. A molecule is written with its molecular formula (e.g. <code>H2O2</code>, not <code>HO</code>). Separate phases, e.g. a film on a substrate, are separate material components.</p>
+<p><strong>Clarifications:</strong> A formula is a sequence of terms. A term is an element symbol, a user-defined species or a group in parentheses, each followed by an optional count. An element symbol is one of the 118 symbols of the IUPAC Periodic Table of the Elements (listed with atomic numbers 1 to 118 in the <a href="https://www.ciaaw.org/atomic-weights.htm">Standard Atomic Weights</a> table of the IUPAC Commission on Isotopic Abundances and Atomic Weights). A user-defined species, for particles that are not chemical elements (e.g. in a Lennard-Jones model), is <code>J</code> followed by lowercase letters (e.g. <code>Ja</code>, <code>Jlj</code>); no element symbol begins with J. A count is a positive number, whole or decimal (e.g. <code>H2O</code>, <code>Si0.7Ge0.3</code>), or an expression in braces (e.g. <code>Si{x}Ge{1-x}</code>). A count of 1 is omitted. An expression contains at least one variable, given in <code>variable</code>, and is linear in its variables; it is built from numbers, one-letter variables, <code>+</code>, <code>-</code>, implied multiplication and parentheses (e.g. <code>1-x</code>, <code>3x</code>, <code>2(1-x)</code>). A variable is used only when the composition varies, so a fixed composition is written with its numbers (e.g. <code>Si0.3Ge0.7</code>). A formula that is a sequence of two or more groups is a mixture of substances: the groups' counts are their mole fractions and sum to 1 (e.g. <code>(H2O)0.9(C2H6O)0.1</code>). Elements may appear in any order. A molecule is written with its molecular formula (e.g. <code>H2O2</code>, not <code>HO</code>). Separate phases, e.g. a film on a substrate, are separate material components. <code>Unknown</code> when the composition is not available to the record's author (§1.3).</p>
 </details>
 <details class="note mc-property" id="minimal.structure.material-component.variable">
 <summary><span class="mc-name">variable</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
@@ -3030,6 +3031,7 @@
 </tbody>
 </table>
 <p>Note: The record explains the dataset; it does not retrace the workflow that produced it (§1.2). Give a computation for calculations whose results are in the dataset, or whose method or settings a reader needs in order to understand the data. Steps that serve one purpose with one method are one computation, e.g. the post-processing steps that give phonon modes and then a Raman spectrum (method DP). A step that only prepares another computation and adds nothing a reader needs, e.g. a relaxation that fixes the cell for later single points, may be left out or mentioned in the description of the computation it prepares.</p>
+<p>Note: Calculations whose settings follow one rule, e.g. a k-point mesh set by a spacing, are one computation; the rule is given in the method's settings, e.g. dft <code>k-point-mesh › rule</code>, or in prose, e.g. dft <code>comment</code>. Runs that differ only in the output requested are one computation, each output an <code>included-quantity</code> entry. Runs that differ only in imposed values are one computation, with one <code>conditions</code> entry for each set of values.</p>
 <p>Note: A simulation run in stages, e.g. heating, equilibration and a quench, is described as one computation for each stage whose method, settings or conditions differ and whose data the dataset contains or depends on. Each stage names the stage it continues from in <code>input</code> with the role Initial configuration, which carries over the final state of that stage, e.g. positions, velocities and the cell. These links give the order of the stages; the order of the entries in the record does not. A condition that changes within one stage, e.g. a temperature ramp, is given in that stage's <code>conditions</code> as entries with a qualifier. The full protocol, with its control flow and complete inputs, belongs to the provenance record of a workflow manager (§1.2).</p>
 <details class="note mc-property" id="minimal.computation.label">
 <summary><span class="mc-name">label<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
@@ -3206,6 +3208,7 @@
 <li>"Property calculation" – A property obtained from given configurations or from the results of another computation, e.g. phonons, spectra, or a prediction by a trained model</li>
 </ul>
 <p>Note: Give the term for the results the computation is meant to provide; the procedure is given in the method's section, e.g. ps <code>algorithm</code>.</p>
+<p>Note: A computation of any method whose goal is a property, e.g. a DFT computation of a band gap or of Born effective charges, has the task Property calculation.</p>
 </details>
 <details class="note mc-property" id="minimal.computation.structure-label">
 <summary><span class="mc-name">structure-label</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
@@ -3340,13 +3343,13 @@
 <li>"Starting point" – An electronic ground state, density or wavefunction this computation starts from, e.g. the DFT ground state of a GW calculation</li>
 <li>"Training data" – Data a model is fitted to</li>
 <li>"Parameters" – Values used as parameters of this computation's model, e.g. a free energy or elastic constants in a phase field model</li>
-<li>"Source data" – Results from which this computation obtains a property</li>
+<li>"Source data" – Results from which this computation obtains a property, e.g. the results of a DFT computation from which Wannier functions are obtained</li>
 <li>"Guidance" – A model whose outputs steer this computation's sampling or generation, e.g. classifier guidance or an active-learning acquisition function</li>
 </ul>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions">
-<summary><span class="mc-name">conditions</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
+<summary><span class="mc-name">conditions</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
 <p>The conditions imposed on the simulated system during the computation, e.g. by a thermostat, a barostat, a loading device or a fixed simulation cell. Omitted when no condition is imposed, e.g. for a single point or a training computation.</p>
 <table>
 <thead>
@@ -3358,11 +3361,11 @@
 <tbody>
 <tr>
 <td>no</td>
-<td>no</td>
+<td>yes</td>
 </tr>
 </tbody>
 </table>
-<p>Note: The conditions below, other than type and description, are given as appropriate to the simulation. Each is imposed on the simulation as an external constraint. A quantity computed from the simulation, e.g. a heat flux measured under an imposed temperature gradient or the temperature of a microcanonical run, is a result, not a condition, and is not given here. A condition that varies is given as several entries, each with a qualifier; the description explains how it varies.</p>
+<p>Note: The conditions below, other than type and description, are given as appropriate to the simulation. Each is imposed on the simulation as an external constraint. A quantity computed from the simulation, e.g. a heat flux measured under an imposed temperature gradient or the temperature of a microcanonical run, is a result, not a condition, and is not given here. A value used only in post-processing, e.g. a temperature for transport coefficients, is a parameter of that procedure, e.g. a derived <code>calculation-parameter</code>, not a condition. Give one entry for each distinct set of imposed values used in the computation; runs with the same values, e.g. the same settings applied to many structures, share one entry. A computation groups runs with different imposed values only when they differ in nothing else, e.g. one molecular dynamics simulation at several temperatures; each run's values are then stored in the dataset and listed as <code>included-quantity</code> entries, so that each result can be matched to its entry. Within an entry, a condition that varies during the run is given as several entries, each with a qualifier; the description explains how it varies.</p>
 <details class="note mc-property" id="minimal.computation.conditions.type">
 <summary><span class="mc-name">type<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The nature of the simulation being performed.</p>
@@ -3558,6 +3561,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.number-of-particles.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property.</p>
@@ -3611,7 +3615,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.net-charge">
@@ -3631,6 +3635,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.net-charge.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -3710,7 +3715,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.volume">
@@ -3730,6 +3735,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.volume.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -3809,7 +3815,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.mass-density">
@@ -3829,6 +3835,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.mass-density.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -3908,7 +3915,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.cell">
@@ -3928,6 +3935,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.cell.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4007,7 +4015,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.cell-reference">
@@ -4027,6 +4035,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.cell-reference.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4106,7 +4115,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.cell-periodicity">
@@ -4153,6 +4162,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.temperature.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4232,7 +4242,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.stress">
@@ -4254,6 +4264,7 @@
 </table>
 <p>Note 1: Requires cell, which defines the basis of the tensor components.</p>
 <p>Note 2: The adopted sign convention is for tensile normal stresses to be positive, and compressive normal stresses to be negative. This implies that for a material subjected to a positive pressure <i>p</i>, the stress tensor components are [-<i>p</i>, -<i>p</i>, -<i>p</i>, 0, 0, 0].</p>
+<p>Note 3: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.stress.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4333,7 +4344,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.strain">
@@ -4354,6 +4365,7 @@
 </tbody>
 </table>
 <p>Note: Requires cell-reference, which defines the basis of the tensor components.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.strain.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property.</p>
@@ -4407,7 +4419,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.strain-rate">
@@ -4428,6 +4440,7 @@
 </tbody>
 </table>
 <p>Note: Requires cell-reference, which defines the basis of the tensor components.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.strain-rate.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4507,7 +4520,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.heat-flux">
@@ -4528,6 +4541,7 @@
 </tbody>
 </table>
 <p>Note: Give heat-flux or temperature-gradient, whichever the simulation imposes; the other is a result.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.heat-flux.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4607,7 +4621,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.temperature-gradient">
@@ -4628,6 +4642,7 @@
 </tbody>
 </table>
 <p>Note: Give heat-flux or temperature-gradient, whichever the simulation imposes; the other is a result.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.temperature-gradient.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4707,7 +4722,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.electric-field">
@@ -4728,6 +4743,7 @@
 </tbody>
 </table>
 <p>Note: Requires cell, which defines the basis of the vector components.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.electric-field.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4807,7 +4823,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.magnetic-field">
@@ -4828,6 +4844,7 @@
 </tbody>
 </table>
 <p>Note: Requires cell, which defines the basis of the vector components.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.magnetic-field.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -4907,7 +4924,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.body-force">
@@ -4928,6 +4945,7 @@
 </tbody>
 </table>
 <p>Note: Requires cell, which defines the basis of the vector components.</p>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.body-force.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -5007,7 +5025,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.electrode-potential">
@@ -5027,6 +5045,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry without a qualifier when the value holds throughout the run. When it varies, give one entry for each qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.electrode-potential.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -5139,7 +5158,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the condition. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 <details class="note mc-property" id="minimal.computation.conditions.chemical-potential">
@@ -5159,6 +5178,7 @@
 </tr>
 </tbody>
 </table>
+<p>Note: Give one entry for each species when the value holds throughout the run. When it varies, give one entry for each species and qualifier that applies, each at most once, e.g. Initial and Final for a ramp, Minimum and Maximum for a range, Average for a mean. Initial values of different conditions are all taken at the start of the run and Final values at the end, so together they describe the starting and ending states; each condition's Minimum and Maximum are its own lowest and highest values, which need not occur at the same time as another condition's.</p>
 <details class="note mc-property" id="minimal.computation.conditions.chemical-potential.value">
 <summary><span class="mc-name">value<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The value of the property, in the unit given by <code>unit</code>.</p>
@@ -5292,7 +5312,7 @@
 </tbody>
 </table>
 <p>Recommended: <code>Average</code>, <code>Final</code>, <code>Initial</code>, <code>Maximum</code>, <code>Minimum</code>. Other values are allowed.</p>
-<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the simulation and across the system, and the entry is the only one for the species. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
+<p><strong>Clarifications:</strong> Without a qualifier, the value holds throughout the run and across the system, and the entry is the only one for the species. Otherwise give one entry for each qualifier that applies, e.g. Initial and Final for a ramp, Minimum and Maximum for a range. For a vector or tensor, Minimum and Maximum are taken component by component.</p>
 </details>
 </details>
 </details>
@@ -5656,7 +5676,7 @@
 <p><strong>Clarifications:</strong></p>
 <ul>
 <li>"Compiler" – Translates source code into an executable, e.g. GCC or the Intel oneAPI compilers</li>
-<li>"Container image" – The image the software ran in, e.g. a Docker or Apptainer image; give its digest (sha256:…) as its version, not a tag such as latest</li>
+<li>"Container image" – The image the software ran in, e.g. a Docker or Apptainer image; give its digest (sha256:…) as its version, not a tag such as latest. When only the tag was kept, give the image with its tag as its name, e.g. ghcr.io/org/image:2026-10-16, and omit the version.</li>
 <li>"FFT library" – Computes fast Fourier transforms, e.g. FFTW</li>
 <li>"Interpreter" – Runs a script, e.g. Python</li>
 <li>"Library" – Any other library the software calls, e.g. LibXC or ASE</li>
@@ -5916,9 +5936,9 @@
 </details>
 </details>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity">
-<summary><span class="mc-name">quantity</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
-<p>A quantity the dataset holds from this computation.</p>
+<details class="note mc-property" id="minimal.computation.included-quantity">
+<summary><span class="mc-name">included-quantity</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
+<p>A quantity the dataset includes for the configurations of this computation: a result, e.g. an energy; a property of a configuration, e.g. its number of atoms; or a setting stored with each result, e.g. the number of k-points.</p>
 <table>
 <thead>
 <tr>
@@ -5934,7 +5954,7 @@
 </tbody>
 </table>
 <p>Note: Give one entry for each quantity stored, e.g. each column of a table. It describes the quantity; its values are in the dataset (§1.2).</p>
-<details class="note mc-property" id="minimal.computation.quantity.name">
+<details class="note mc-property" id="minimal.computation.included-quantity.name">
 <summary><span class="mc-name">name<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The name of the quantity as stored in the dataset.</p>
 <table>
@@ -5961,7 +5981,7 @@
 </table>
 <p>Examples: <code>polarization</code>, <code>gap_fundamental_ev</code>.</p>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.description">
+<details class="note mc-property" id="minimal.computation.included-quantity.description">
 <summary><span class="mc-name">description</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>What the quantity is.</p>
 <table>
@@ -5987,7 +6007,7 @@
 </tbody>
 </table>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.unit">
+<details class="note mc-property" id="minimal.computation.included-quantity.unit">
 <summary><span class="mc-name">unit</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The unit in which the quantity is stored.</p>
 <table>
@@ -6015,7 +6035,7 @@
 <p><strong>Clarifications:</strong> A symbol from the MatCore Unit Table (Annex U), or the reserved symbol <code>dimensionless</code>.</p>
 <p>Note: Give it for a numerical quantity; omit it for a string or boolean one.</p>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.extent">
+<details class="note mc-property" id="minimal.computation.included-quantity.extent">
 <summary><span class="mc-name">extent</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The shape of one value, in the notation of §1.3.</p>
 <table>
@@ -6042,7 +6062,7 @@
 </table>
 <p>Examples: <code>[3]</code>, <code>[3,3]</code>.</p>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.type">
+<details class="note mc-property" id="minimal.computation.included-quantity.type">
 <summary><span class="mc-name">type</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>The data type of the stored values.</p>
 <table>
@@ -6069,7 +6089,7 @@
 </table>
 <p>Recommended: <code>Float</code>, <code>Integer</code>, <code>Complex</code>, <code>String</code>, <code>Boolean</code>. Other values are allowed.</p>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.per">
+<details class="note mc-property" id="minimal.computation.included-quantity.per">
 <summary><span class="mc-name">per</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>What each value belongs to.</p>
 <table>
@@ -6094,14 +6114,15 @@
 </tr>
 </tbody>
 </table>
-<p>Recommended: <code>Atom</code>, <code>Configuration</code>. Other values are allowed.</p>
+<p>Recommended: <code>Atom</code>, <code>Configuration</code>, <code>Structure</code>. Other values are allowed.</p>
 <p><strong>Clarifications:</strong></p>
 <ul>
 <li>"Atom" – One value for each atom of a configuration, e.g. forces</li>
 <li>"Configuration" – One value for each configuration, e.g. a total energy or a stress</li>
+<li>"Structure" – One value for each structure, obtained from many of its configurations, e.g. a gamma surface or a thermal conductivity</li>
 </ul>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.normalized-by">
+<details class="note mc-property" id="minimal.computation.included-quantity.normalized-by">
 <summary><span class="mc-name">normalized-by</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>What each value is divided by.</p>
 <table>
@@ -6135,7 +6156,7 @@
 </ul>
 <p>Note: Omit it for a value not divided by anything. The unit is that of the undivided quantity, e.g. eV for a total energy divided by the number of atoms.</p>
 </details>
-<details class="note mc-property" id="minimal.computation.quantity.convention">
+<details class="note mc-property" id="minimal.computation.included-quantity.convention">
 <summary><span class="mc-name">convention</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
 <p>Conventions the values follow, e.g. their sign, ordering or normalization.</p>
 <table>
@@ -7251,7 +7272,7 @@
 <p>Note: The license says what may be done with the data; access says whether they can be obtained. A dataset may have a license and still be closed.</p>
 <details class="note mc-property" id="minimal.access.right">
 <summary><span class="mc-name">right<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
-<p>The access right to the data, a term of the COAR Access Rights vocabulary, version 1.1.</p>
+<p>Who can obtain the data. Each term corresponds to a term of the COAR Access Rights vocabulary, version 1.1, named with its address.</p>
 <table>
 <thead>
 <tr>
@@ -7274,18 +7295,18 @@
 </tr>
 </tbody>
 </table>
-<p>One of <code>open access</code>, <code>embargoed access</code>, <code>restricted access</code>, <code>metadata only access</code>.</p>
+<p>One of <code>open</code>, <code>embargoed</code>, <code>restricted</code>, <code>metadata-only</code>.</p>
 <p><strong>Clarifications:</strong></p>
 <ul>
-<li>"open access" – Available to anyone, free and permanently (http://purl.org/coar/access_right/c_abf2)</li>
-<li>"embargoed access" – Metadata only until a set date, then open access (http://purl.org/coar/access_right/c_f1cf)</li>
-<li>"restricted access" – Available with a restriction, e.g. a login, a request to the authors, or membership of a community (http://purl.org/coar/access_right/c_16ec)</li>
-<li>"metadata only access" – Only the metadata are available; the data are not (http://purl.org/coar/access_right/c_14cb)</li>
+<li>"open" – Data can be freely obtained by anyone reading the record (COAR open access, http://purl.org/coar/access_right/c_abf2)</li>
+<li>"embargoed" – Data is currently withheld from download but will automatically become open on a specified date (useful for materials datasets tied to pending publications or patents) (COAR embargoed access, http://purl.org/coar/access_right/c_f1cf)</li>
+<li>"restricted" – Data is hosted/obtainable, but only by authorized groups (e.g., internal organization staff, consortium partners, or approved requesters) (COAR restricted access, http://purl.org/coar/access_right/c_16ec)</li>
+<li>"metadata-only" – Only the descriptive record is available; the underlying dataset cannot be obtained through the system at all (COAR metadata only access, http://purl.org/coar/access_right/c_14cb)</li>
 </ul>
 </details>
 <details class="note mc-property" id="minimal.access.embargo-date">
 <summary><span class="mc-name">embargo-date</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
-<p>The date on which embargoed data become open access.</p>
+<p>The date on which embargoed data become open.</p>
 <table>
 <thead>
 <tr>
@@ -7309,7 +7330,114 @@
 </tbody>
 </table>
 <p>Format: <code>date</code> (JSON Schema 2020-12).</p>
-<p>Note: Give it for embargoed access.</p>
+<p>Note: Give it when <code>right</code> is embargoed.</p>
+</details>
+<details class="note mc-property" id="minimal.access.handling-restriction">
+<summary><span class="mc-name">handling-restriction</span><span class="mc-icon mc-i-rep" title="repeatable: may appear more than once" aria-label="repeatable: may appear more than once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></svg></span></summary>
+<p>A legal or regulatory control on who may handle the data and how.</p>
+<table>
+<thead>
+<tr>
+<th>Required</th>
+<th>Repeatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Note: Give one entry for each regime that applies. An entry is informative: it does not replace the marking the regime requires, and the record may itself be subject to the same control. Regimes that protect personal, health or financial data are outside its scope.</p>
+<details class="note mc-property" id="minimal.access.handling-restriction.regime">
+<summary><span class="mc-name">regime<span class="mc-star" title="required" aria-label="required">*</span></span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
+<p>The regulation that imposes the restriction.</p>
+<table>
+<thead>
+<tr>
+<th>Required</th>
+<th>Repeatable</th>
+<th>Type</th>
+<th>Extent</th>
+<th>Kind</th>
+<th>Rec. unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>yes</td>
+<td>no</td>
+<td>string</td>
+<td>[]</td>
+<td>inapplicable</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Recommended: <code>ITAR</code>, <code>EAR</code>, <code>CUI</code>, <code>EU dual-use</code>. Other values are allowed.</p>
+<p><strong>Clarifications:</strong></p>
+<ul>
+<li>"ITAR" – United States International Traffic in Arms Regulations, 22 CFR chapter I, subchapter M</li>
+<li>"EAR" – United States Export Administration Regulations, 15 CFR chapter VII, subchapter C</li>
+<li>"CUI" – United States Controlled Unclassified Information, 32 CFR part 2002</li>
+<li>"EU dual-use" – The Union regime for the control of exports of dual-use items, Regulation (EU) 2021/821</li>
+</ul>
+</details>
+<details class="note mc-property" id="minimal.access.handling-restriction.designation">
+<summary><span class="mc-name">designation</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
+<p>The regime's own label for the data, e.g. a United States Munitions List category, an export control classification number or a CUI category.</p>
+<table>
+<thead>
+<tr>
+<th>Required</th>
+<th>Repeatable</th>
+<th>Type</th>
+<th>Extent</th>
+<th>Kind</th>
+<th>Rec. unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no</td>
+<td>no</td>
+<td>string</td>
+<td>[]</td>
+<td>inapplicable</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Examples: <code>USML Category XIII</code>, <code>EAR99</code>.</p>
+</details>
+<details class="note mc-property" id="minimal.access.handling-restriction.description">
+<summary><span class="mc-name">description</span><span class="mc-icon mc-i-once" title="appears at most once" aria-label="appears at most once"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 12c0-1-.26-1.96-.7-2.8l1.46-1.46A7.93 7.93 0 0 1 20 12c0 1.39-.36 2.68-1 3.82l-1.5-1.5c.32-.72.5-1.49.5-2.32M2.39 1.73 1.11 3 5.5 7.37C4.55 8.68 4 10.27 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-1.17.34-2.26.92-3.19l8.27 8.27c-.93.58-2.02.92-3.19.92v-3l-4 4 4 4v-3c1.73 0 3.32-.55 4.63-1.5l4.21 4.23 1.27-1.27zM12 6v2.8l.1.1L16 5l-4-4v3c-1.38 0-2.68.36-3.82 1l1.5 1.5c.72-.32 1.5-.5 2.32-.5"/></svg></span></summary>
+<p>What the restriction requires.</p>
+<table>
+<thead>
+<tr>
+<th>Required</th>
+<th>Repeatable</th>
+<th>Type</th>
+<th>Extent</th>
+<th>Kind</th>
+<th>Rec. unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no</td>
+<td>no</td>
+<td>string</td>
+<td>[]</td>
+<td>inapplicable</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Examples: <code>US persons only</code>.</p>
+</details>
 </details>
 </details>
 <h2 id="example-minimal-matcore-metadata">Example: Minimal MatCore Metadata</h2>

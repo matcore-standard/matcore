@@ -747,178 +747,420 @@
         "minItems": 1
        },
        "conditions": {
-        "description": "The conditions imposed on the simulated system during the computation, e.g. by a thermostat, a barostat, a loading device or a fixed simulation cell. Omitted when no condition is imposed, e.g. for a single point or a training computation.",
-        "type": "object",
-        "properties": {
-         "type": {
-          "description": "The nature of the simulation being performed.",
-          "type": "object",
-          "properties": {
-           "thermodynamic-state": {
-            "description": "Whether the simulated system is at equilibrium, in a steady state, or evolving in time.",
-            "type": "string"
-           },
-           "system-openness": {
-            "description": "What the system exchanges with its surroundings.",
-            "type": "string"
-           },
-           "time-dependence": {
-            "description": "How the imposed conditions change during the simulation.",
-            "type": "string"
-           },
-           "spatial-uniformity": {
-            "description": "How the imposed conditions vary across the system.",
-            "type": "string"
-           }
-          },
-          "required": [
-           "thermodynamic-state"
-          ],
-          "patternProperties": {
-           "^x-": {}
-          },
-          "additionalProperties": false
-         },
-         "description": {
-          "description": "Explanatory text clarifying the simulation type, and how any condition varies in space or time, e.g. a temperature ramp, a thermostat applied to part of the system, or a composition set by chemical potentials. For a condition that varies, it states how, e.g. the shape of a ramp or the region a value applies to.",
-          "type": "string"
-         },
-         "number-of-particles": {
-          "type": "array",
-          "items": {
-           "description": "The number of particles (atoms or other discrete entities) in the simulated system, as imposed by the simulation.",
+        "type": "array",
+        "items": {
+         "description": "The conditions imposed on the simulated system during the computation, e.g. by a thermostat, a barostat, a loading device or a fixed simulation cell. Omitted when no condition is imposed, e.g. for a single point or a training computation.",
+         "type": "object",
+         "properties": {
+          "type": {
+           "description": "The nature of the simulation being performed.",
            "type": "object",
            "properties": {
-            "value": {
-             "description": "The value of the property.",
-             "type": "integer"
+            "thermodynamic-state": {
+             "description": "Whether the simulated system is at equilibrium, in a steady state, or evolving in time.",
+             "type": "string"
             },
-            "qualifier": {
-             "description": "What the value represents.",
+            "system-openness": {
+             "description": "What the system exchanges with its surroundings.",
+             "type": "string"
+            },
+            "time-dependence": {
+             "description": "How the imposed conditions change during the simulation.",
+             "type": "string"
+            },
+            "spatial-uniformity": {
+             "description": "How the imposed conditions vary across the system.",
              "type": "string"
             }
            },
            "required": [
-            "value"
+            "thermodynamic-state"
            ],
            "patternProperties": {
             "^x-": {}
            },
            "additionalProperties": false
           },
-          "minItems": 1
-         },
-         "net-charge": {
-          "type": "array",
-          "items": {
-           "description": "The net electric charge of the simulated system, as imposed by the simulation, e.g. by fixing the number of electrons of a charged defect or an ion, or the charge of an electrode.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "number"
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "C",
-              "e"
-             ]
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+          "description": {
+           "description": "Explanatory text clarifying the simulation type, and how any condition varies in space or time, e.g. a temperature ramp, a thermostat applied to part of the system, or a composition set by chemical potentials. For a condition that varies, it states how, e.g. the shape of a ramp or the region a value applies to.",
+           "type": "string"
           },
-          "minItems": 1
-         },
-         "volume": {
-          "type": "array",
-          "items": {
-           "description": "The volume of the simulated system, as imposed by the simulation.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "number"
+          "number-of-particles": {
+           "type": "array",
+           "items": {
+            "description": "The number of particles (atoms or other discrete entities) in the simulated system, as imposed by the simulation.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property.",
+              "type": "integer"
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "angstrom^3",
-              "bohr^3",
-              "m^3",
-              "nm^3"
-             ]
+            "required": [
+             "value"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+           "minItems": 1
           },
-          "minItems": 1
-         },
-         "mass-density": {
-          "type": "array",
-          "items": {
-           "description": "The mass density of the simulated system, as imposed by the simulation.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "number"
+          "net-charge": {
+           "type": "array",
+           "items": {
+            "description": "The net electric charge of the simulated system, as imposed by the simulation, e.g. by fixing the number of electrons of a charged defect or an ion, or the charge of an electrode.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "number"
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "C",
+               "e"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "g/cm^3",
-              "kg/m^3"
-             ]
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+           "minItems": 1
           },
-          "minItems": 1
-         },
-         "cell": {
-          "type": "array",
-          "items": {
-           "description": "The simulation cell, as imposed by the simulation.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
+          "volume": {
+           "type": "array",
+           "items": {
+            "description": "The volume of the simulated system, as imposed by the simulation.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "number"
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "angstrom^3",
+               "bohr^3",
+               "m^3",
+               "nm^3"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "mass-density": {
+           "type": "array",
+           "items": {
+            "description": "The mass density of the simulated system, as imposed by the simulation.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "number"
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "g/cm^3",
+               "kg/m^3"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "cell": {
+           "type": "array",
+           "items": {
+            "description": "The simulation cell, as imposed by the simulation.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 3,
+               "maxItems": 3
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "angstrom",
+               "bohr",
+               "m",
+               "nm",
+               "um"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "cell-reference": {
+           "type": "array",
+           "items": {
+            "description": "The simulation cell in the reference configuration, relative to which strain and strain rate are defined.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 3,
+               "maxItems": 3
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "angstrom",
+               "bohr",
+               "m",
+               "nm",
+               "um"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "cell-periodicity": {
+           "description": "Whether periodic boundary conditions are applied along each cell vector, for both cell and cell-reference.",
+           "type": "array",
+           "items": {
+            "type": "boolean"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "temperature": {
+           "type": "array",
+           "items": {
+            "description": "The temperature imposed on the simulated system, e.g. by a thermostat or a heat bath in thermal contact with it.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "number"
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "K"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "stress": {
+           "type": "array",
+           "items": {
+            "description": "The stress, normal and shear components, imposed on the simulated system, e.g. by a barostat or an external loading device.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 6,
+              "maxItems": 6
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "GPa",
+               "Pa",
+               "bar",
+               "eV/angstrom^3",
+               "kbar"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "strain": {
+           "type": "array",
+           "items": {
+            "description": "The strain imposed on the simulation cell relative to cell-reference, as the Lagrangian strain tensor.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property.",
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 6,
+              "maxItems": 6
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "strain-rate": {
+           "type": "array",
+           "items": {
+            "description": "The strain rate imposed on the simulation cell relative to cell-reference, as the time derivative of the Lagrangian strain tensor.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 6,
+              "maxItems": 6
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "1/ps",
+               "1/s"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "heat-flux": {
+           "type": "array",
+           "items": {
+            "description": "The heat flux imposed on the simulated system, the thermal energy per unit area per unit time driven through it, e.g. by exchanging energy between a heat source and a heat sink.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
               "type": "array",
               "items": {
                "type": "number"
@@ -926,45 +1168,36 @@
               "minItems": 3,
               "maxItems": 3
              },
-             "minItems": 3,
-             "maxItems": 3
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "W/m^2"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "angstrom",
-              "bohr",
-              "m",
-              "nm",
-              "um"
-             ]
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+           "minItems": 1
           },
-          "minItems": 1
-         },
-         "cell-reference": {
-          "type": "array",
-          "items": {
-           "description": "The simulation cell in the reference configuration, relative to which strain and strain rate are defined.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
+          "temperature-gradient": {
+           "type": "array",
+           "items": {
+            "description": "The temperature gradient imposed on the simulated system, e.g. by thermostatting two regions at different temperatures.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
               "type": "array",
               "items": {
                "type": "number"
@@ -972,462 +1205,233 @@
               "minItems": 3,
               "maxItems": 3
              },
-             "minItems": 3,
-             "maxItems": 3
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "K/angstrom",
+               "K/m"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "angstrom",
-              "bohr",
-              "m",
-              "nm",
-              "um"
-             ]
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+           "minItems": 1
           },
-          "minItems": 1
-         },
-         "cell-periodicity": {
-          "description": "Whether periodic boundary conditions are applied along each cell vector, for both cell and cell-reference.",
-          "type": "array",
-          "items": {
-           "type": "boolean"
-          },
-          "minItems": 3,
-          "maxItems": 3
-         },
-         "temperature": {
-          "type": "array",
-          "items": {
-           "description": "The temperature imposed on the simulated system, e.g. by a thermostat or a heat bath in thermal contact with it.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "number"
+          "electric-field": {
+           "type": "array",
+           "items": {
+            "description": "The electric field imposed on the simulated system, e.g. a uniform applied field.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "V/angstrom",
+               "V/m"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "K"
-             ]
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+           "minItems": 1
           },
-          "minItems": 1
-         },
-         "stress": {
-          "type": "array",
-          "items": {
-           "description": "The stress, normal and shear components, imposed on the simulated system, e.g. by a barostat or an external loading device.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
+          "magnetic-field": {
+           "type": "array",
+           "items": {
+            "description": "The magnetic field imposed on the simulated system, given as the magnetic flux density <i>B</i>.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "T"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "body-force": {
+           "type": "array",
+           "items": {
+            "description": "The body force per unit mass imposed on the simulated system, e.g. gravity or a constant force driving a flow.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "m/s^2"
+              ]
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "unit"
+            ],
+            "patternProperties": {
+             "^x-": {}
+            },
+            "additionalProperties": false
+           },
+           "minItems": 1
+          },
+          "electrode-potential": {
+           "type": "array",
+           "items": {
+            "description": "The potential of the working electrode imposed on the simulated system, e.g. by a potentiostat in a constant-potential simulation, relative to the reference given in `reference`.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
               "type": "number"
              },
-             "minItems": 6,
-             "maxItems": 6
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "V"
+              ]
+             },
+             "reference": {
+              "description": "The reference against which the potential is given.",
+              "type": "string"
+             },
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "GPa",
-              "Pa",
-              "bar",
-              "eV/angstrom^3",
-              "kbar"
-             ]
+            "required": [
+             "value",
+             "unit",
+             "reference"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
+           "minItems": 1
           },
-          "minItems": 1
-         },
-         "strain": {
-          "type": "array",
-          "items": {
-           "description": "The strain imposed on the simulation cell relative to cell-reference, as the Lagrangian strain tensor.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property.",
-             "type": "array",
-             "items": {
+          "chemical-potential": {
+           "type": "array",
+           "items": {
+            "description": "The chemical potential of a species imposed on the simulated system by a reservoir, e.g. in a grand-canonical or semi-grand-canonical simulation.",
+            "type": "object",
+            "properties": {
+             "value": {
+              "description": "The value of the property, in the unit given by `unit`.",
               "type": "number"
              },
-             "minItems": 6,
-             "maxItems": 6
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         },
-         "strain-rate": {
-          "type": "array",
-          "items": {
-           "description": "The strain rate imposed on the simulation cell relative to cell-reference, as the time derivative of the Lagrangian strain tensor.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
-              "type": "number"
+             "unit": {
+              "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
+              "enum": [
+               "J",
+               "Ry",
+               "eV",
+               "hartree",
+               "meV"
+              ]
              },
-             "minItems": 6,
-             "maxItems": 6
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "1/ps",
-              "1/s"
-             ]
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         },
-         "heat-flux": {
-          "type": "array",
-          "items": {
-           "description": "The heat flux imposed on the simulated system, the thermal energy per unit area per unit time driven through it, e.g. by exchanging energy between a heat source and a heat sink.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
-              "type": "number"
+             "species": {
+              "description": "The species whose chemical potential is given, as an element symbol, a user-defined species or a group of a material component's formula.",
+              "type": "string"
              },
-             "minItems": 3,
-             "maxItems": 3
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "W/m^2"
-             ]
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         },
-         "temperature-gradient": {
-          "type": "array",
-          "items": {
-           "description": "The temperature gradient imposed on the simulated system, e.g. by thermostatting two regions at different temperatures.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
-              "type": "number"
+             "relative-to": {
+              "description": "A second species, when the value is the difference between the chemical potentials of species and of this one.",
+              "type": "string"
              },
-             "minItems": 3,
-             "maxItems": 3
+             "qualifier": {
+              "description": "What the value represents.",
+              "type": "string"
+             }
             },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "K/angstrom",
-              "K/m"
-             ]
+            "required": [
+             "value",
+             "unit",
+             "species"
+            ],
+            "patternProperties": {
+             "^x-": {}
             },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
+            "additionalProperties": false
            },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
+           "minItems": 1
+          }
          },
-         "electric-field": {
-          "type": "array",
-          "items": {
-           "description": "The electric field imposed on the simulated system, e.g. a uniform applied field.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
-              "type": "number"
-             },
-             "minItems": 3,
-             "maxItems": 3
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "V/angstrom",
-              "V/m"
-             ]
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
+         "required": [
+          "type"
+         ],
+         "patternProperties": {
+          "^x-": {}
          },
-         "magnetic-field": {
-          "type": "array",
-          "items": {
-           "description": "The magnetic field imposed on the simulated system, given as the magnetic flux density <i>B</i>.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
-              "type": "number"
-             },
-             "minItems": 3,
-             "maxItems": 3
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "T"
-             ]
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         },
-         "body-force": {
-          "type": "array",
-          "items": {
-           "description": "The body force per unit mass imposed on the simulated system, e.g. gravity or a constant force driving a flow.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "array",
-             "items": {
-              "type": "number"
-             },
-             "minItems": 3,
-             "maxItems": 3
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "m/s^2"
-             ]
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         },
-         "electrode-potential": {
-          "type": "array",
-          "items": {
-           "description": "The potential of the working electrode imposed on the simulated system, e.g. by a potentiostat in a constant-potential simulation, relative to the reference given in `reference`.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "number"
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "V"
-             ]
-            },
-            "reference": {
-             "description": "The reference against which the potential is given.",
-             "type": "string"
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit",
-            "reference"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         },
-         "chemical-potential": {
-          "type": "array",
-          "items": {
-           "description": "The chemical potential of a species imposed on the simulated system by a reservoir, e.g. in a grand-canonical or semi-grand-canonical simulation.",
-           "type": "object",
-           "properties": {
-            "value": {
-             "description": "The value of the property, in the unit given by `unit`.",
-             "type": "number"
-            },
-            "unit": {
-             "description": "The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.",
-             "enum": [
-              "J",
-              "Ry",
-              "eV",
-              "hartree",
-              "meV"
-             ]
-            },
-            "species": {
-             "description": "The species whose chemical potential is given, as an element symbol, a user-defined species or a group of a material component's formula.",
-             "type": "string"
-            },
-            "relative-to": {
-             "description": "A second species, when the value is the difference between the chemical potentials of species and of this one.",
-             "type": "string"
-            },
-            "qualifier": {
-             "description": "What the value represents.",
-             "type": "string"
-            }
-           },
-           "required": [
-            "value",
-            "unit",
-            "species"
-           ],
-           "patternProperties": {
-            "^x-": {}
-           },
-           "additionalProperties": false
-          },
-          "minItems": 1
-         }
+         "additionalProperties": false
         },
-        "required": [
-         "type"
-        ],
-        "patternProperties": {
-         "^x-": {}
-        },
-        "additionalProperties": false
+        "minItems": 1
        },
        "software": {
         "type": "array",
@@ -1597,10 +1601,10 @@
         },
         "minItems": 1
        },
-       "quantity": {
+       "included-quantity": {
         "type": "array",
         "items": {
-         "description": "A quantity the dataset holds from this computation.",
+         "description": "A quantity the dataset includes for the configurations of this computation: a result, e.g. an energy; a property of a configuration, e.g. its number of atoms; or a setting stored with each result, e.g. the number of k-points.",
          "type": "object",
          "properties": {
           "name": {
@@ -2127,19 +2131,48 @@
      "type": "object",
      "properties": {
       "right": {
-       "description": "The access right to the data, a term of the COAR Access Rights vocabulary, version 1.1.",
+       "description": "Who can obtain the data. Each term corresponds to a term of the COAR Access Rights vocabulary, version 1.1, named with its address.",
        "type": "string",
        "enum": [
-        "open access",
-        "embargoed access",
-        "restricted access",
-        "metadata only access"
+        "open",
+        "embargoed",
+        "restricted",
+        "metadata-only"
        ]
       },
       "embargo-date": {
-       "description": "The date on which embargoed data become open access.",
+       "description": "The date on which embargoed data become open.",
        "type": "string",
        "format": "date"
+      },
+      "handling-restriction": {
+       "type": "array",
+       "items": {
+        "description": "A legal or regulatory control on who may handle the data and how.",
+        "type": "object",
+        "properties": {
+         "regime": {
+          "description": "The regulation that imposes the restriction.",
+          "type": "string"
+         },
+         "designation": {
+          "description": "The regime's own label for the data, e.g. a United States Munitions List category, an export control classification number or a CUI category.",
+          "type": "string"
+         },
+         "description": {
+          "description": "What the restriction requires.",
+          "type": "string"
+         }
+        },
+        "required": [
+         "regime"
+        ],
+        "patternProperties": {
+         "^x-": {}
+        },
+        "additionalProperties": false
+       },
+       "minItems": 1
       }
      },
      "required": [
