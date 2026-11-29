@@ -313,8 +313,14 @@ record or marked PROPOSED, NOT DECIDED.
      release, although no conformant record breaks apart from a LicenseRef without name or link), its entry in
      releases.yaml and examples/minimal.json naming 0.9.0; released. Next: the reply to Matterstack, citing 0.9.0
      (drafted 2026-11-27 for 0.8.0/0.9.0; the human forwards it).
-   - Changes to the standard since 0.9.0, for the next release's entry in releases.yaml (0087; from the minimal PR,
-     branch minimal-0087): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
+   - 0.10.0: release commit on main (entry in releases.yaml, examples/minimal.json naming 0.10.0), committed; the human
+     tags it v0.10.0 and pushes main and the tag, then CI deploys 0.10.0 as latest. Next: notice to Matterstack that v0.10.0 is
+     tagged, with the answers to its P3 (a conditions entry per distinct set of imposed values) and A17 (source_uri
+     belongs to the generating computation) from 0087's amendment; and the open point on access › right refusing
+     Unknown (PR #160).
+   - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: none yet.
+   - Changes to the standard from 0.9.0 to 0.10.0 (released in 0.10.0, its entry in releases.yaml summarizing them;
+     0087 and 0088, PRs #157-#160): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
      repeated condition noting how its qualified entries combine and its qualifier saying "the run" (breaks 0.9.0
      records giving conditions); computation › quantity is renamed included-quantity, covering results, properties of
      a configuration and stored settings (breaks 0.9.0 records using it), and per gains Structure; access › right takes

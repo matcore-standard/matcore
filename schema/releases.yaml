@@ -3,6 +3,20 @@
 # page from this file. A release adds an entry here in one commit on main, then tags that commit vX.Y.Z.
 # description: one item per line of the history table's cell.
 releases:
+  - version: 0.10.0
+    date: 2026-11-29
+    change_type: Minor (Breaking)
+    sections: Across document
+    description:
+      - "- Conditions are a list, one entry for each distinct set of imposed values, so one computation can cover runs at several temperatures; each condition says how its qualified entries combine"
+      - "- A computation's stored quantities are included quantities: results, properties of a configuration or settings stored with each result; a value may belong to a structure"
+      - "- Access rights are open, embargoed, restricted or metadata-only, each mapped to its COAR term; a record can name a handling restriction (ITAR, EAR, CUI, EU dual-use)"
+      - "- Unknown is for information not available to the record's author, never guessed, and is a valid formula; a Property a note asks for in a given case counts as required"
+      - "- Notes on dataset versions, on which calculations form one computation, on property calculations, source data and post-processing values, and on a container image known only by its tag"
+      - "- PIM names the quantities a model gives; how a trained interatomic model is used, and how training data produced in the record is described"
+      - "- The method sections are numbered in method-class order (DFT, MBPT, PIM, PS, GC, PF, ML, DP), and §1.2 defines dataset, record, structure, configuration, calculation and computation"
+      - "- The JSON Schema enforces the rules the notes state: the either-or pairs, Unknown only where a value is required, and how qualified entries combine"
+    approved_by: E. B. Tadmor
   - version: 0.9.0
     date: 2026-11-27
     change_type: Minor (Breaking)
