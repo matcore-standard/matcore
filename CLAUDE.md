@@ -202,7 +202,7 @@ validates the examples in CI (status step 7).
   DECIDED.
 - Navigation follows docs/decisions/0008 (decided): left menu, collapsed to Home · About · Standard ·
   Contact; Standard ▸ Browse Standard (numbered as on matcore.org: 1. Preamble, 1.1–1.3; 2. Schema,
-  2.1–2.8 (pim inserted as 2.3 by 0046); Annex U; Annex I (0014)) and Revision History; no tabs; no right-hand TOC (page
+  2.1–2.9, in method-class order by 0088: minimal, DFT, MBPT, PIM, PS, GC, PF, ML, DP; Annex U; Annex I (0014)) and Revision History; no tabs; no right-hand TOC (page
   headings in the left menu, toc_depth 2); logo before "MatCore" in the menu title. Menu labels are set in mkdocs.yml `nav`.
   Browse Standard opens the Preamble (docs/standard/index.md), which overrides/partials/nav-item.html
   (a one-line change to the theme's template; re-apply on theme upgrades) also lists as "1. Preamble".
@@ -523,6 +523,14 @@ record or marked PROPOSED, NOT DECIDED.
      regenerated; rendering checked in the browser (derived type, dft wavefunction-representation and
      calculation-physics).
    PROPOSED, NOT DECIDED: "Expand all", a tree that follows scrolling, a dark scheme (0007 item 14).
+   Section order and terms by 0088 (ruling 2026-11-29, the human's request; the method-class order recommended over the
+   human's first order DFT, MBPT, PIM, PS, ML, GC, PF, DP): the method sections are numbered 2.2 DFT, 2.3 MBPT, 2.4 PIM,
+   2.5 PS, 2.6 GC, 2.7 PF, 2.8 ML, 2.9 DP in titles, menu, §1.2, §1.4's keys, About › Scope (rewritten to §1.2's
+   methods) and Leadership; page files and addresses unchanged; past Revision History entries left as written. §1.2
+   gains a paragraph defining dataset, record, structure, configuration, calculation (also called a run) and
+   computation, with a worked example (100 alloy structures at 300 K and 600 K: one computation, two conditions
+   entries); the notes keep "run". Two changes: the order in its own PR; the paragraph in the minimal PR of 0087
+   (branch minimal-0087, rebased on the ruling). No record breaks; both in 0.10.0. Ruling committed on main.
    Requested by the human 2026-11-23: the Revision History's descriptions were too long; each release's row starts
    closed and opens and closes as a whole (a box opening inside the description cell was tried and rejected); the
    left-menu logo is reduced to the size of the "MatCore" lettering. [done, PR #148 merged
