@@ -241,6 +241,17 @@ validates the examples in CI (status step 7).
   the deposit's single author as creator, the paper's other authors as contributors; licence GPL-3.0-only as the
   existing minimal example gives it, the deposit saying only "GNU General Public License v3.0"). PROPOSED, NOT
   DECIDED: the unit 1/cm (wavenumber) in Annex U.
+- 0089 step 3, the viewer, planned 2026-11-29 as one pull request with one commit per part: viewer/ (index.html,
+  style.css, JS modules, package.json and lock file; CodeMirror 6 with JSON and lint, Cytoscape.js with dagre,
+  jsonc-parser for pointer positions, esbuild) built into src/matcore/viewer/static/; the graph from the record
+  (dataset, structures, computations, settings blocks, outside datasets; input roles, structure-label,
+  computation-label edges; click to the JSON; badges for findings); the editor with findings in place and listed,
+  validation on load and on Evaluate, a parse error at its line and column; upload, examples menu, download;
+  `matcore view [FILE]`, a stdlib server on 127.0.0.1 with /api/examples, /api/example/NAME and /api/validate; one
+  validator interface in the page, the local backend now and Pyodide in the site's PR; Python endpoint tests and
+  node --test tests of the graph and pointer mapping; CI builds the bundle and runs them. Decided by the human: the
+  human installs Node.js (not installed on this Mac), then the session installs the npm packages; the built bundle is
+  committed and CI checks it is current (0089's second amendment, awaiting the human's approval to commit on main).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

@@ -141,3 +141,9 @@ Two points came up in planning the checks a JSON Schema cannot make:
    - The validator looks for the program as `gunits`, then `units`, and uses it only if its `--version` names GNU Units. macOS ships a different `units`.
    - When found, it checks each `x-gnu:` expression with it and reports an expression GNU Units rejects as an error. An installed version other than 2.23, the one Annex U Rule 4 pins, is noted.
    - Otherwise, and always in the browser, each `x-gnu:` unit is reported as unchecked (info).
+
+## Second amendment (2026-11-29, before the viewer's pull request)
+**The viewer's built JavaScript is committed** (amends item 4's "The build runs in CI").
+- esbuild bundles `viewer/` into `src/matcore/viewer/static/`, and the bundle is committed, as the generated pages of the site are.
+- CI rebuilds it from the pinned lock file and fails if the committed copy is stale.
+- The Python package therefore builds and installs without Node.js, and a wheel never depends on what CI built.
