@@ -201,8 +201,8 @@ validates the examples in CI (status step 7).
   Materials Cloud 10.24435/materialscloud:8f-d7; (4) Si GAP training; (5) amorphous-metal MD quench; (6) GW; (7)
   Raman; (8) phase field; (9) WyFormer generation; (10) GC interface (illustrative); 4-9 from the per-section
   examples' sources. A record follows its source's input files, notes disagreements in its descriptions, omits what
-  the source does not state, and names you as record-author. [in progress, branch matcore-examples, committed, awaiting the human's push]
-  PR 1: src/matcore/examples/ (names(), load(); pf-nucleation.json from Zenodo 10.5281/zenodo.7319845 and its
+  the source does not state, and names you as record-author. [done, PR #164 merged 2026-11-29; its CI passed
+  before the merge] PR 1: src/matcore/examples/ (names(), load(); pf-nucleation.json from Zenodo 10.5281/zenodo.7319845 and its
   repository at abffcd9; gw-hydrogen-boride.json from Materials Cloud 2023.92, the PBE plasmon-pole G0W0 set described,
   the rest of the dataset named in its description); matcore.validate.conformance(record, schema, sections, schemes),
   which validate() and the repository's checks share; checks.check() takes sections and schemes; `matcore examples`
