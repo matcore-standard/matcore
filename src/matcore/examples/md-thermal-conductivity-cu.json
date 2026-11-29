@@ -1,0 +1,242 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-md-thermal-conductivity-cu",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Abdul Haseeb Shakir",
+        "affiliation": [
+          {
+            "name": "MNTF Laboratory, School of Mechanical Engineering, University of Ulsan, South Korea"
+          }
+        ]
+      }
+    ],
+    "title": "LAMMPS Molecular Dynamics Dataset: Lattice Thermal Conductivity of Copper via Green–Kubo Equilibrium Molecular Dynamics",
+    "creation-date": "2026-04-30",
+    "description": "Outputs of equilibrium molecular dynamics of FCC copper with an EAM potential, from which the lattice thermal conductivity is computed by the Green-Kubo method at 231 temperatures from 100 K to 1250 K: heat-flux autocorrelation files, thermodynamic output and a compiled table of conductivities. The values are the phonon contribution only. The data support a study of machine-learning surrogate models of the conductivity.",
+    "structure": [
+      {
+        "label": "cu-fcc",
+        "description": "10x10x10 FCC supercell of 4,000 atoms; the lattice constant is fixed at its 0 K equilibrium value.",
+        "material-component": [
+          {
+            "formula": "Cu",
+            "form": "Bulk",
+            "phase": [
+              "Single crystal"
+            ]
+          }
+        ]
+      }
+    ],
+    "computation": [
+      {
+        "label": "eam-cu",
+        "method-class": "Atomistic",
+        "method": "PIM",
+        "task": "Single point",
+        "software": [
+          {
+            "name": "LAMMPS",
+            "role": "Simulation code",
+            "version": "12 Jun 2025",
+            "description": "64-bit, MS-MPI build, run on 18 MPI processes under Windows"
+          },
+          {
+            "name": "Cu_u3.eam",
+            "role": "Interaction model",
+            "description": "EAM potential file; its origin is not stated"
+          }
+        ]
+      },
+      {
+        "label": "gk-md",
+        "description": "One NVE production run of 8 ns at each of 231 temperatures, 100 K to 1250 K in steps of 5 K, with one velocity seed per temperature; NPT equilibration was not performed. The README reports convergence problems at about 31 % of the temperatures.",
+        "method-class": "Atomistic",
+        "method": "PS",
+        "task": "Dynamics",
+        "structure-label": [
+          "cu-fcc"
+        ],
+        "input": [
+          {
+            "computation-label": "eam-cu",
+            "role": "Interaction model"
+          }
+        ],
+        "conditions": [
+          {
+            "type": {
+              "thermodynamic-state": "Equilibrium",
+              "system-openness": "Isolated",
+              "time-dependence": "Constant"
+            },
+            "number-of-particles": [
+              {
+                "value": 4000
+              }
+            ]
+          }
+        ],
+        "software": [
+          {
+            "name": "LAMMPS",
+            "role": "Simulation code",
+            "version": "12 Jun 2025",
+            "description": "64-bit, MS-MPI build, run on 18 MPI processes under Windows"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "J0Jt",
+            "description": "Heat-flux autocorrelation function of each run; the components are columns 3, 4 and 5 (0-indexed) of 6",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "thermo",
+            "description": "Thermodynamic output of each run, including its temperature",
+            "type": "Float",
+            "per": "Configuration"
+          }
+        ]
+      },
+      {
+        "label": "green-kubo",
+        "method-class": "Post-processing",
+        "method": "DP",
+        "task": "Property calculation",
+        "structure-label": [
+          "cu-fcc"
+        ],
+        "input": [
+          {
+            "computation-label": "gk-md",
+            "role": "Source data"
+          }
+        ],
+        "software": [
+          {
+            "name": "Unknown"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "kappa",
+            "description": "Lattice thermal conductivity at each temperature, listed with the temperature in dataset_kappa.csv",
+            "unit": "W/(m*K)",
+            "type": "Float"
+          }
+        ]
+      }
+    ],
+    "related-content": [
+      {
+        "link": "https://doi.org/10.5281/zenodo.19903863",
+        "description": "Another Zenodo record of this dataset, which its README cites"
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Zenodo",
+        "doi": "https://doi.org/10.5281/zenodo.19904635",
+        "link": "https://zenodo.org/records/19904635"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "pim": {
+    "settings": [
+      {
+        "computation-label": [
+          "eam-cu"
+        ],
+        "theory-level": "Physics-based",
+        "model-type": "EAM",
+        "particle-style": [
+          "Atom"
+        ],
+        "bonding-type": "Reactive"
+      }
+    ]
+  },
+  "ps": {
+    "settings": [
+      {
+        "computation-label": [
+          "gk-md"
+        ],
+        "algorithm": [
+          "Unknown"
+        ],
+        "description": "The input scripts are not published; the integrator and time step are not stated.",
+        "computation-parameter": [
+          {
+            "name": "production run length",
+            "value": 8.0,
+            "type": "float",
+            "unit": "ns",
+            "description": "Length of each NVE run"
+          },
+          {
+            "name": "HFACF correlation window",
+            "value": 50.0,
+            "type": "float",
+            "unit": "ps",
+            "description": "Length of the heat-flux autocorrelation computed in each run"
+          }
+        ],
+        "initialization": "Velocities set for each run's temperature with one random seed; the cell is fixed at the 0 K lattice constant.",
+        "thermodynamic-constraint": [
+          {
+            "system": "Entire system",
+            "type": "NVE"
+          }
+        ]
+      }
+    ]
+  },
+  "derived": {
+    "settings": [
+      {
+        "computation-label": [
+          "green-kubo"
+        ],
+        "derived-property": [
+          {
+            "type": "Transport",
+            "name": "Lattice thermal conductivity",
+            "description": "The phonon contribution to the thermal conductivity, about 2 to 10 % of copper's measured conductivity",
+            "procedure": "kappa = (1 / (k_B T^2 V)) times the time integral of the heat-flux autocorrelation <J(0).J(t)>, for each run, with V the supercell volume and T the run's temperature."
+          }
+        ]
+      }
+    ]
+  }
+}

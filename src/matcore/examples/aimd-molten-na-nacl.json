@@ -1,0 +1,519 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-aimd-molten-na-nacl",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Paolo Pegolo",
+        "affiliation": [
+          {
+            "name": "SISSA—Scuola Internazionale Superiore di Studi Avanzati, 34136 Trieste, Italy"
+          }
+        ]
+      },
+      {
+        "name": "Stefano Baroni",
+        "affiliation": [
+          {
+            "name": "SISSA—Scuola Internazionale Superiore di Studi Avanzati, 34136 Trieste, Italy"
+          },
+          {
+            "name": "CNR—Istituto Officina dei Materiali, SISSA, 34136 Trieste, Italy"
+          }
+        ]
+      },
+      {
+        "name": "Federico Grasselli",
+        "affiliation": [
+          {
+            "name": "COSMO—Laboratory of Computational Science and Modelling, IMX, École Polytechnique Fédérale de Lausanne, 1015 Lausanne, Switzerland"
+          }
+        ]
+      }
+    ],
+    "title": "Self-interaction and transport of solvated electrons in molten salts",
+    "creation-date": "2023-08-15",
+    "description": "Ab initio molecular dynamics of a Na-rich NaCl melt, with two more Na than Cl, at 1300 K with two functionals, and the charge fluxes and radial pair distribution functions computed from the trajectories. The dataset labels the functionals PBE and PBE0; the CP2K inputs set the revPBE parametrization in both, and this record names them so.",
+    "structure": [
+      {
+        "label": "na-nacl",
+        "description": "Molten Na-rich NaCl: 33 Na and 31 Cl in a periodic cubic cell of 13 angstrom.",
+        "material-component": [
+          {
+            "formula": "Na33Cl31",
+            "form": "Bulk",
+            "phase": [
+              "Liquid"
+            ]
+          }
+        ]
+      }
+    ],
+    "computation": [
+      {
+        "label": "dft-revpbe",
+        "method-class": "Electronic",
+        "method": "DFT",
+        "task": "Single point",
+        "software": [
+          {
+            "name": "CP2K",
+            "role": "Simulation code",
+            "revision": "git:d8d7100"
+          }
+        ]
+      },
+      {
+        "label": "md-revpbe",
+        "description": "Born-Oppenheimer molecular dynamics with the revPBE functional.",
+        "method-class": "Atomistic",
+        "method": "PS",
+        "task": "Dynamics",
+        "structure-label": [
+          "na-nacl"
+        ],
+        "input": [
+          {
+            "computation-label": "dft-revpbe",
+            "role": "Interaction model"
+          }
+        ],
+        "conditions": [
+          {
+            "type": {
+              "thermodynamic-state": "Equilibrium",
+              "system-openness": "Closed",
+              "time-dependence": "Constant"
+            },
+            "number-of-particles": [
+              {
+                "value": 64
+              }
+            ],
+            "cell": [
+              {
+                "value": [
+                  [
+                    13.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    13.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    13.0
+                  ]
+                ],
+                "unit": "angstrom"
+              }
+            ],
+            "cell-periodicity": [
+              true,
+              true,
+              true
+            ],
+            "temperature": [
+              {
+                "value": 1300.0,
+                "unit": "K"
+              }
+            ]
+          }
+        ],
+        "software": [
+          {
+            "name": "CP2K",
+            "role": "Simulation code",
+            "revision": "git:d8d7100"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "NaCl_bip.PBE.extxyz",
+            "description": "Trajectory of the melt and the bipolaron",
+            "type": "Float",
+            "per": "Configuration"
+          }
+        ]
+      },
+      {
+        "label": "dft-revpbe0",
+        "method-class": "Electronic",
+        "method": "DFT",
+        "task": "Single point",
+        "software": [
+          {
+            "name": "CP2K",
+            "role": "Simulation code",
+            "revision": "git:d8d7100"
+          }
+        ]
+      },
+      {
+        "label": "md-revpbe0",
+        "description": "Born-Oppenheimer molecular dynamics with the revPBE-based hybrid functional.",
+        "method-class": "Atomistic",
+        "method": "PS",
+        "task": "Dynamics",
+        "structure-label": [
+          "na-nacl"
+        ],
+        "input": [
+          {
+            "computation-label": "dft-revpbe0",
+            "role": "Interaction model"
+          }
+        ],
+        "conditions": [
+          {
+            "type": {
+              "thermodynamic-state": "Equilibrium",
+              "system-openness": "Closed",
+              "time-dependence": "Constant"
+            },
+            "number-of-particles": [
+              {
+                "value": 64
+              }
+            ],
+            "cell": [
+              {
+                "value": [
+                  [
+                    13.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    13.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    13.0
+                  ]
+                ],
+                "unit": "angstrom"
+              }
+            ],
+            "cell-periodicity": [
+              true,
+              true,
+              true
+            ],
+            "temperature": [
+              {
+                "value": 1300.0,
+                "unit": "K"
+              }
+            ]
+          }
+        ],
+        "software": [
+          {
+            "name": "CP2K",
+            "role": "Simulation code",
+            "revision": "git:d8d7100"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "NaCl_bip.PBE0.extxyz",
+            "description": "Trajectory of the melt and the bipolaron",
+            "type": "Float",
+            "per": "Configuration"
+          }
+        ]
+      },
+      {
+        "label": "fluxes-and-rdfs",
+        "method-class": "Post-processing",
+        "method": "DP",
+        "task": "Property calculation",
+        "structure-label": [
+          "na-nacl"
+        ],
+        "input": [
+          {
+            "computation-label": "md-revpbe",
+            "role": "Source data"
+          },
+          {
+            "computation-label": "md-revpbe0",
+            "role": "Source data"
+          }
+        ],
+        "software": [
+          {
+            "name": "analysis.ipynb",
+            "role": "Script",
+            "description": "Jupyter notebook in the dataset that produces the article's figures"
+          }
+        ]
+      }
+    ],
+    "publication": [
+      {
+        "reference": "P. Pegolo, S. Baroni and F. Grasselli, Self-interaction and transport of solvated electrons in molten salts, J. Chem. Phys. 159, 094116",
+        "doi": "https://doi.org/10.1063/5.0169474"
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Materials Cloud Archive",
+        "doi": "https://doi.org/10.24435/materialscloud:8f-d7",
+        "link": "https://archive.materialscloud.org/records/r4n3a-sa170"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "dft": {
+    "settings": [
+      {
+        "computation-label": [
+          "dft-revpbe"
+        ],
+        "xc-functional": [
+          {
+            "type": "GGA",
+            "name": "revPBE"
+          }
+        ],
+        "core-electron-treatment": {
+          "type": "Frozen core",
+          "pseudopotential-or-paw": [
+            {
+              "name": "GTH-PBE-q9",
+              "species": "Na",
+              "type": "Norm conserving",
+              "description": "Goedecker-Teter-Hutter pseudopotential from CP2K's GTH_POTENTIALS file",
+              "number-of-valence-electrons": 9
+            },
+            {
+              "name": "GTH-PBE-q7",
+              "species": "Cl",
+              "type": "Norm conserving",
+              "description": "Goedecker-Teter-Hutter pseudopotential from CP2K's GTH_POTENTIALS file",
+              "number-of-valence-electrons": 7
+            }
+          ]
+        },
+        "wavefunction-representation": {
+          "type": [
+            "Gaussian basis sets"
+          ],
+          "charge-density-cutoff": {
+            "value": 400.0,
+            "unit": "Ry"
+          },
+          "atom-centered-basis-set": [
+            {
+              "type": "TZV2P-GTH",
+              "repository": "CP2K's GTH_BASIS_SETS file"
+            }
+          ]
+        },
+        "dispersion-correction": "D3",
+        "comment": [
+          "Grimme D3 as a pair potential with a 16 angstrom cutoff and reference functional PBE.",
+          "The input sets UKS F: a restricted, closed-shell calculation of the neutral system.",
+          "Gaussian and plane waves (GPW): the density is expanded in plane waves to 400 Ry on 4 grids, relative cutoff 60 Ry."
+        ]
+      },
+      {
+        "computation-label": [
+          "dft-revpbe0"
+        ],
+        "xc-functional": [
+          {
+            "type": "Hybrid",
+            "name": "revPBE-based PBE0",
+            "description": "revPBE with 75 % of its exchange, 25 % Hartree-Fock exchange with a Coulomb operator truncated at 6 angstrom, and the matching long-range correction (PBE_HOLE_T_C_LR); the dataset calls it PBE0."
+          }
+        ],
+        "core-electron-treatment": {
+          "type": "Frozen core",
+          "pseudopotential-or-paw": [
+            {
+              "name": "GTH-PBE-q9",
+              "species": "Na",
+              "type": "Norm conserving",
+              "description": "Goedecker-Teter-Hutter pseudopotential from CP2K's GTH_POTENTIALS file",
+              "number-of-valence-electrons": 9
+            },
+            {
+              "name": "GTH-PBE-q7",
+              "species": "Cl",
+              "type": "Norm conserving",
+              "description": "Goedecker-Teter-Hutter pseudopotential from CP2K's GTH_POTENTIALS file",
+              "number-of-valence-electrons": 7
+            }
+          ]
+        },
+        "wavefunction-representation": {
+          "type": [
+            "Gaussian basis sets"
+          ],
+          "charge-density-cutoff": {
+            "value": 400.0,
+            "unit": "Ry"
+          },
+          "atom-centered-basis-set": [
+            {
+              "type": "TZV2P-GTH",
+              "repository": "CP2K's GTH_BASIS_SETS file"
+            }
+          ]
+        },
+        "dispersion-correction": "D3",
+        "comment": [
+          "Grimme D3 as a pair potential with a 16 angstrom cutoff and reference functional PBE0.",
+          "The input sets UKS F: a restricted, closed-shell calculation of the neutral system.",
+          "Gaussian and plane waves (GPW): the density is expanded in plane waves to 400 Ry on 4 grids, relative cutoff 60 Ry.",
+          "ADMM with the auxiliary basis cpFIT3 from CP2K's BASIS_ADMM file."
+        ]
+      }
+    ]
+  },
+  "ps": {
+    "settings": [
+      {
+        "computation-label": [
+          "md-revpbe"
+        ],
+        "algorithm": [
+          "Unknown"
+        ],
+        "description": "The input does not name the integrator.",
+        "computation-parameter": [
+          {
+            "name": "time step",
+            "value": 0.5,
+            "type": "float",
+            "unit": "fs"
+          },
+          {
+            "name": "steps",
+            "value": 1000000,
+            "type": "int",
+            "unit": "dimensionless",
+            "description": "STEPS in the sample input"
+          }
+        ],
+        "thermodynamic-constraint": [
+          {
+            "system": "Entire system",
+            "type": "NVT",
+            "method": [
+              "CSVR"
+            ],
+            "td-parameter": [
+              {
+                "name": "time constant",
+                "value": 1000.0,
+                "type": "float",
+                "unit": "fs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "computation-label": [
+          "md-revpbe0"
+        ],
+        "algorithm": [
+          "Unknown"
+        ],
+        "description": "The input does not name the integrator.",
+        "computation-parameter": [
+          {
+            "name": "time step",
+            "value": 1.0,
+            "type": "float",
+            "unit": "fs"
+          },
+          {
+            "name": "steps",
+            "value": 100000,
+            "type": "int",
+            "unit": "dimensionless",
+            "description": "STEPS in the sample input"
+          }
+        ],
+        "thermodynamic-constraint": [
+          {
+            "system": "Entire system",
+            "type": "NVT",
+            "method": [
+              "CSVR"
+            ],
+            "td-parameter": [
+              {
+                "name": "time constant",
+                "value": 1000.0,
+                "type": "float",
+                "unit": "fs"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "derived": {
+    "settings": [
+      {
+        "computation-label": [
+          "fluxes-and-rdfs"
+        ],
+        "derived-property": [
+          {
+            "type": "Transport",
+            "name": "Charge fluxes",
+            "description": "Charge flux from each trajectory, of four types: ionic with integer oxidation states, bipolaron, ab initio polarization, and topological; and a local flux up to several cutoff distances",
+            "procedure": "Computed from each trajectory by analysis.ipynb, as described in the article."
+          },
+          {
+            "type": "Scattering",
+            "name": "Radial pair distribution functions",
+            "description": "Mixed radial pair distribution functions of the bipolaron with Na, Cl and NaCl, in blocks",
+            "procedure": "Computed from each trajectory by analysis.ipynb, as described in the article."
+          }
+        ]
+      }
+    ]
+  }
+}
