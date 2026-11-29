@@ -1,0 +1,31 @@
+name: publish-package
+# Publishes the matcore package to PyPI by trusted publishing (decision 0089). A package release is a tag
+# matcore-vX.Y.Z; the standard's own tags vX.Y.Z deploy the site (ci.yml) and never publish the package.
+on: {push: {tags: ['matcore-v*']}}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with: {version: "0.13.6"}
+      - run: uv sync --locked
+      - name: the tag names the package version
+        run: |
+          version=$(uv version --short)
+          test "$GITHUB_REF_NAME" = "matcore-v$version" || { echo "tag $GITHUB_REF_NAME does not match pyproject.toml ($version)"; exit 1; }
+      - run: uv run pytest -q
+      - run: uv build
+      - uses: actions/upload-artifact@v4
+        with: {name: dist, path: dist/}
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # The environment lets the human approve each upload; PyPI trusts this workflow, so no token is stored.
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: dist, path: dist/}
+      - uses: pypa/gh-action-pypi-publish@release/v1
