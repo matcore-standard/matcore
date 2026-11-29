@@ -1,0 +1,115 @@
+# Annex U — MatCore Unit Table (machine-readable form). Normative. See docs/standard/annex-u-units.md for prose.
+# Verified 2026-09-27 against QUDT Units v3.3.0, GNU Units 2.23 (definitions.units v3.19), NIST CODATA 2022.
+annex_version: "1.0"
+codata_release: 2022
+gnu_units_version: "2.23"
+gnu_units_definitions_version: "3.19"
+qudt_units_version: "3.3.0"
+qudt_quantitykind_namespace: "http://qudt.org/vocab/quantitykind/"
+qudt_unit_namespace: "http://qudt.org/vocab/unit/"
+reserved_kinds: [dimensionless, inapplicable, any]
+kinds:
+  Energy:              {qudt: Energy,                   dimension: A0E0L2I0M1H0T-2D0, si_unit: 'J', si_dimension: 'kg·m²·s⁻²'}
+  MolarEnergy:         {qudt: MolarEnergy,              dimension: A-1E0L2I0M1H0T-2D0, si_unit: 'J·mol⁻¹', si_dimension: 'kg·m²·s⁻²·mol⁻¹'}
+  Length:              {qudt: Length,                   dimension: A0E0L1I0M0H0T0D0, si_unit: 'm', si_dimension: 'm'}
+  InverseLength:       {qudt: InverseLength,            dimension: A0E0L-1I0M0H0T0D0, si_unit: 'm⁻¹', si_dimension: 'm⁻¹'}
+  Volume:              {qudt: Volume,                   dimension: A0E0L3I0M0H0T0D0, si_unit: 'm³', si_dimension: 'm³'}
+  Time:                {qudt: Time,                     dimension: A0E0L0I0M0H0T1D0, si_unit: 's', si_dimension: 's'}
+  InverseTime:         {qudt: InverseTime,              dimension: A0E0L0I0M0H0T-1D0, si_unit: 's⁻¹', si_dimension: 's⁻¹'}
+  Temperature:         {qudt: ThermodynamicTemperature, dimension: A0E0L0I0M0H1T0D0, si_unit: 'K', si_dimension: 'K'}
+  TemperatureGradient: {qudt: TemperatureGradient,      dimension: A0E0L-1I0M0H1T0D0, si_unit: 'K·m⁻¹', si_dimension: 'K·m⁻¹'}
+  Pressure:            {qudt: Pressure,                 dimension: A0E0L-1I0M1H0T-2D0, si_unit: 'Pa', si_dimension: 'kg·m⁻¹·s⁻²'}
+  Force:               {qudt: Force,                    dimension: A0E0L1I0M1H0T-2D0, si_unit: 'N', si_dimension: 'kg·m·s⁻²'}
+  Mass:                {qudt: Mass,                     dimension: A0E0L0I0M1H0T0D0, si_unit: 'kg', si_dimension: 'kg'}
+  MassDensity:         {qudt: MassDensity,              dimension: A0E0L-3I0M1H0T0D0, si_unit: 'kg·m⁻³', si_dimension: 'kg·m⁻³'}
+  NumberDensity:       {qudt: NumberDensity,            dimension: A0E0L-3I0M0H0T0D0, si_unit: 'm⁻³', si_dimension: 'm⁻³'}
+  HeatFluxDensity:     {qudt: HeatFluxDensity,          dimension: A0E0L0I0M1H0T-3D0, si_unit: 'W·m⁻²', si_dimension: 'kg·s⁻³'}
+  ElectricFieldStrength: {qudt: ElectricFieldStrength,  dimension: A0E-1L1I0M1H0T-3D0, si_unit: 'V·m⁻¹', si_dimension: 'kg·m·s⁻³·A⁻¹'}
+  MagneticFluxDensity: {qudt: MagneticFluxDensity,      dimension: A0E-1L0I0M1H0T-2D0, si_unit: 'T', si_dimension: 'kg·s⁻²·A⁻¹'}
+  Acceleration:        {qudt: Acceleration,             dimension: A0E0L1I0M0H0T-2D0, si_unit: 'm·s⁻²', si_dimension: 'm·s⁻²'}
+  ElectricPotential:   {qudt: ElectricPotential,        dimension: A0E-1L2I0M1H0T-3D0, si_unit: 'V', si_dimension: 'kg·m²·s⁻³·A⁻¹'}
+  ElectricCharge:      {qudt: ElectricCharge,           dimension: A0E1L0I0M0H0T1D0, si_unit: 'C', si_dimension: 's·A'}
+  MagneticMoment:      {qudt: MagneticMoment,           dimension: A0E1L2I0M0H0T0D0, si_unit: 'A·m²', si_dimension: 'm²·A'}
+  EnergyPerArea:       {qudt: EnergyPerArea,            dimension: A0E0L0I0M1H0T-2D0, si_unit: 'J·m⁻²', si_dimension: 'kg·s⁻²'}
+  ElectricDipoleMoment: {qudt: ElectricDipoleMoment,    dimension: A0E1L1I0M0H0T1D0, si_unit: 'C·m', si_dimension: 'm·s·A'}
+  Polarizability:      {qudt: Polarizability,           dimension: A0E2L0I0M-1H0T4D0, si_unit: 'C·m²·V⁻¹', si_dimension: 'kg⁻¹·s⁴·A²'}
+  SecondOrderSusceptibility: {qudt: null,               dimension: A0E1L-1I0M-1H0T3D0, si_unit: 'm·V⁻¹', si_dimension: 'kg⁻¹·m⁻¹·s³·A'}
+  ThermalConductivity: {qudt: ThermalConductivity,      dimension: A0E0L1I0M1H-1T-3D0, si_unit: 'W·m⁻¹·K⁻¹', si_dimension: 'kg·m·s⁻³·K⁻¹'}
+  ElectricCurrent:     {qudt: ElectricCurrent,          dimension: A0E1L0I0M0H0T0D0, si_unit: 'A', si_dimension: 'A'}
+  ElectricConductivity: {qudt: ElectricConductivity,    dimension: A0E2L-3I0M-1H0T3D0, si_unit: 'S·m⁻¹', si_dimension: 'kg⁻¹·m⁻³·s³·A²'}
+  Angle:               {qudt: PlaneAngle,               dimension: A0E0L0I0M0H0T0D1, si_unit: 'rad', si_dimension: '1 (rad)'}
+  AmountOfSubstance:   {qudt: AmountOfSubstance,        dimension: A1E0L0I0M0H0T0D0, si_unit: 'mol', si_dimension: 'mol'}
+  dimensionless:       {qudt: Dimensionless,            dimension: A0E0L0I0M0H0T0D1, si_unit: '1', si_dimension: '1'}
+units:
+  # symbol: {kind, qudt (null if absent from QUDT), gnu, [exact,] si_factor (exact decimal text), source}
+  eV:            {kind: Energy, qudt: EV, gnu: eV, si_factor: "1.602176634e-19", source: exact}
+  meV:           {kind: Energy, qudt: null, gnu: meV, si_factor: "1.602176634e-22", source: exact}
+  Ry:            {kind: Energy, qudt: null, gnu: rydberg, si_factor: "2.1798723611030e-18", source: CODATA 2022 (= E_h/2)}
+  hartree:       {kind: Energy, qudt: E_h, gnu: hartree, si_factor: "4.3597447222060e-18", source: CODATA 2022}
+  J:             {kind: Energy, qudt: J, gnu: J, si_factor: "1", source: exact}
+  kJ/mol:        {kind: MolarEnergy, qudt: KiloJ-PER-MOL, gnu: kJ/mol, si_factor: "1e3", source: exact}
+  kcal/mol:      {kind: MolarEnergy, qudt: KiloCAL-PER-MOL, gnu: kcal/mol, si_factor: "4.184e3", source: exact (thermochemical calorie)}
+  J/mol:         {kind: MolarEnergy, qudt: J-PER-MOL, gnu: J/mol, si_factor: "1", source: exact}
+  angstrom:      {kind: Length, qudt: ANGSTROM, gnu: angstrom, si_factor: "1e-10", source: exact}
+  bohr:          {kind: Length, qudt: null, gnu: bohrradius, si_factor: "5.29177210544e-11", source: CODATA 2022}
+  nm:            {kind: Length, qudt: NanoM, gnu: nm, si_factor: "1e-9", source: exact}
+  um:            {kind: Length, qudt: MicroM, gnu: um, si_factor: "1e-6", source: exact}
+  m:             {kind: Length, qudt: M, gnu: m, si_factor: "1", source: exact}
+  1/angstrom:    {kind: InverseLength, qudt: PER-ANGSTROM, gnu: 1/angstrom, si_factor: "1e10", source: exact}
+  1/bohr:        {kind: InverseLength, qudt: null, gnu: 1/bohrradius, si_factor: "1.88972612591e10", source: CODATA 2022}
+  1/nm:          {kind: InverseLength, qudt: PER-NanoM, gnu: 1/nm, si_factor: "1e9", source: exact}
+  1/m:           {kind: InverseLength, qudt: PER-M, gnu: 1/m, si_factor: "1", source: exact}
+  angstrom^3:    {kind: Volume, qudt: ANGSTROM3, gnu: angstrom^3, si_factor: "1e-30", source: exact}
+  bohr^3:        {kind: Volume, qudt: null, gnu: bohrradius^3, si_factor: "1.4818471117e-31", source: CODATA 2022}
+  nm^3:          {kind: Volume, qudt: null, gnu: nm^3, si_factor: "1e-27", source: exact}
+  m^3:           {kind: Volume, qudt: M3, gnu: m^3, si_factor: "1", source: exact}
+  fs:            {kind: Time, qudt: FemtoSEC, gnu: fs, si_factor: "1e-15", source: exact}
+  ps:            {kind: Time, qudt: PicoSEC, gnu: ps, si_factor: "1e-12", source: exact}
+  ns:            {kind: Time, qudt: NanoSEC, gnu: ns, si_factor: "1e-9", source: exact}
+  s:             {kind: Time, qudt: SEC, gnu: s, si_factor: "1", source: exact}
+  1/s:           {kind: InverseTime, qudt: PER-SEC, gnu: 1/s, si_factor: "1", source: exact}
+  1/ps:          {kind: InverseTime, qudt: null, gnu: 1/ps, si_factor: "1e12", source: exact}
+  K:             {kind: Temperature, qudt: K, gnu: K, si_factor: "1", source: exact}
+  K/m:           {kind: TemperatureGradient, qudt: K-PER-M, gnu: K/m, si_factor: "1", source: exact}
+  K/angstrom:    {kind: TemperatureGradient, qudt: null, gnu: K/angstrom, si_factor: "1e10", source: exact}
+  Pa:            {kind: Pressure, qudt: PA, gnu: Pa, si_factor: "1", source: exact}
+  GPa:           {kind: Pressure, qudt: GigaPA, gnu: GPa, si_factor: "1e9", source: exact}
+  kbar:          {kind: Pressure, qudt: KiloBAR, gnu: kbar, si_factor: "1e8", source: exact}
+  bar:           {kind: Pressure, qudt: BAR, gnu: bar, si_factor: "1e5", source: exact}
+  eV/angstrom^3: {kind: Pressure, qudt: null, gnu: eV/angstrom^3, si_factor: "1.602176634e11", source: exact}
+  eV/angstrom:   {kind: Force, qudt: EV-PER-ANGSTROM, gnu: eV/angstrom, si_factor: "1.602176634e-9", source: exact}
+  hartree/bohr:  {kind: Force, qudt: null, gnu: hartree/bohrradius, si_factor: "8.2387235038e-8", source: CODATA 2022}
+  N:             {kind: Force, qudt: N, gnu: N, si_factor: "1", source: exact}
+  amu:           {kind: Mass, qudt: AMU, gnu: amu, si_factor: "1.66053906892e-27", source: CODATA 2022}
+  kg:            {kind: Mass, qudt: KiloGM, gnu: kg, si_factor: "1", source: exact}
+  kg/m^3:        {kind: MassDensity, qudt: KiloGM-PER-M3, gnu: kg/m^3, si_factor: "1", source: exact}
+  g/cm^3:        {kind: MassDensity, qudt: GM-PER-CentiM3, gnu: g/cm^3, si_factor: "1e3", source: exact}
+  1/angstrom^3:  {kind: NumberDensity, qudt: null, gnu: 1/angstrom^3, si_factor: "1e30", source: exact}
+  1/m^3:         {kind: NumberDensity, qudt: PER-M3, gnu: 1/m^3, si_factor: "1", source: exact}
+  W/m^2:         {kind: HeatFluxDensity, qudt: W-PER-M2, gnu: W/m^2, si_factor: "1", source: exact}
+  V/m:           {kind: ElectricFieldStrength, qudt: V-PER-M, gnu: V/m, si_factor: "1", source: exact}
+  V/angstrom:    {kind: ElectricFieldStrength, qudt: null, gnu: V/angstrom, si_factor: "1e10", source: exact}
+  T:             {kind: MagneticFluxDensity, qudt: T, gnu: T, si_factor: "1", source: exact}
+  m/s^2:         {kind: Acceleration, qudt: M-PER-SEC2, gnu: m/s^2, si_factor: "1", source: exact}
+  V:             {kind: ElectricPotential, qudt: V, gnu: V, si_factor: "1", source: exact}
+  e:             {kind: ElectricCharge, qudt: E, gnu: e, si_factor: "1.602176634e-19", source: exact}
+  C:             {kind: ElectricCharge, qudt: C, gnu: C, si_factor: "1", source: exact}
+  mu_B:          {kind: MagneticMoment, qudt: null, gnu: mu_B, si_factor: "9.2740100657e-24", source: CODATA 2022}
+  J/T:           {kind: MagneticMoment, qudt: J-PER-T, gnu: J/T, si_factor: "1", source: exact}
+  J/m^2:         {kind: EnergyPerArea, qudt: J-PER-M2, gnu: J/m^2, si_factor: "1", source: exact}
+  mJ/m^2:        {kind: EnergyPerArea, qudt: MilliJ-PER-M2, gnu: mJ/m^2, si_factor: "1e-3", source: exact}
+  eV/angstrom^2: {kind: EnergyPerArea, qudt: null, gnu: eV/angstrom^2, si_factor: "1.602176634e1", source: exact}
+  e*angstrom:    {kind: ElectricDipoleMoment, qudt: null, gnu: e*angstrom, si_factor: "1.602176634e-29", source: exact}
+  D:             {kind: ElectricDipoleMoment, qudt: DEBYE, gnu: debye, exact: 10⁻²¹/c, si_factor: "3.33564095198152e-30", source: exact (1 D = 10⁻¹⁸ statC·cm)}
+  C*m:           {kind: ElectricDipoleMoment, qudt: C-M, gnu: C*m, si_factor: "1", source: exact}
+  C*m^2/V:       {kind: Polarizability, qudt: C-M2-PER-V, gnu: C*m^2/V, si_factor: "1", source: exact}
+  e*angstrom^2/V: {kind: Polarizability, qudt: null, gnu: e*angstrom^2/V, si_factor: "1.602176634e-39", source: exact}
+  pm/V:          {kind: SecondOrderSusceptibility, qudt: null, gnu: pm/V, si_factor: "1e-12", source: exact}
+  m/V:           {kind: SecondOrderSusceptibility, qudt: null, gnu: m/V, si_factor: "1", source: exact}
+  W/(m*K):       {kind: ThermalConductivity, qudt: W-PER-M-K, gnu: W/(m*K), si_factor: "1", source: exact}
+  A:             {kind: ElectricCurrent, qudt: A, gnu: A, si_factor: "1", source: exact}
+  S/m:           {kind: ElectricConductivity, qudt: S-PER-M, gnu: S/m, si_factor: "1", source: exact}
+  rad:           {kind: Angle, qudt: RAD, gnu: radian, si_factor: "1", source: exact}
+  degree:        {kind: Angle, qudt: DEG, gnu: degree, exact: π/180, si_factor: "0.017453292519943295", source: exact}
+  mol:           {kind: AmountOfSubstance, qudt: MOL, gnu: mol, si_factor: "1", source: exact}
+  dimensionless: {kind: dimensionless, qudt: UNITLESS, gnu: null, si_factor: null, source: reserved}

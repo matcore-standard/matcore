@@ -1,0 +1,433 @@
+section: ps
+title: 2.4 Particle Simulation (PS) Metadata
+source: >-
+  Migrated mechanically from MatCore_Dev.docx (Google Doc export). legacy_* fields hold the original prose
+  and are to be replaced by typed fields in subsequent PRs.
+introduction: |
+  The metadata for particle simulations (MatCore-PS) is tabulated below. A particle simulation moves or samples a system of particles using the energies and forces supplied by an interaction model, a particle interaction model or, as in ab initio molecular dynamics, an electronic structure computation. This category includes molecular dynamics (MD), molecular statics (MS), Monte Carlo (MC) and their coarse-grained forms: energy and free energy minimization, equilibrium and nonequilibrium MD, accelerated dynamics, enhanced sampling, saddle-point searches and related approaches. The properties are given in settings blocks, each naming the PS computations it describes. (Note: This standard inherits the metadata in the minimal MatCore standard, adding the properties below.)
+examples:
+  - caption: PS Method-Specific Metadata
+    file: ps.json
+    source: https://doi.org/10.6084/m9.figshare.6273170
+legacy_complete: true
+properties:
+- name: settings
+  required: true
+  description: Settings shared by the computations named in it.
+  type: null
+  extent: null
+  kind: null
+  recommended-unit: null
+  values: null
+  repeatable: true
+  subproperties:
+  - name: computation-label
+    required: true
+    description: The label of a computation these settings apply to.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values: null
+    repeatable: true
+  - name: algorithm
+    required: true
+    description: A procedure by which the computation moves or samples the particles.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values:
+      terms: [Leap frog, Runge-Kutta, Velocity Verlet, Verlet, Hyperdynamics, Parallel replica dynamics, TAD,
+        Simplex, Damped dynamics, FIRE, Steepest descent, Conjugate gradients, BFGS, NEB, String method,
+        Dimer method, ART, Eigenvector following, Simulated annealing, SGLD, Basin hopping, Basin filling,
+        Random structure search, Evolutionary algorithm, Particle swarm optimization, Minima hopping,
+        Metropolis Monte Carlo, Hybrid Monte Carlo, Harmonic, Metadynamics, Thermodynamic integration,
+        Umbrella sampling, Replica exchange, Steered MD, Targeted MD, aMD, Forward flux sampling,
+        Transition path sampling, Milestoning]
+      note: |-
+        **Molecular dynamics, time integration**
+
+        - "Leap frog" – Positions and velocities advanced at times offset by half a time step
+        - "Runge-Kutta" – The equations of motion integrated by a Runge-Kutta scheme, which evaluates the forces at several points within each time step
+        - "Velocity Verlet" – Positions, velocities and forces advanced to the same times, the velocities in two half steps
+        - "Verlet" – Positions advanced from those at the two previous time steps, without explicit velocities
+
+        **Molecular dynamics, accelerated**
+
+        - "Hyperdynamics" – A bias potential that raises the energy wells but vanishes near the dividing surfaces between states, so that the sequence of transitions is preserved and the simulated time is boosted
+        - "Parallel replica dynamics" – Copies of the system run in parallel from one state, the first transition found being accepted and the simulated time summed over the copies
+        - "TAD" – Temperature-Accelerated Dynamics: transitions found at a high temperature and their times extrapolated to the temperature of interest by harmonic transition state theory
+
+        **Molecular statics, local minimization**
+
+        - "Simplex" – The downhill simplex method of Nelder and Mead, which uses energies only
+        - "Damped dynamics" – Dynamics with friction or velocity quenching, which removes kinetic energy until the system comes to rest at a minimum
+        - "FIRE" – Fast Inertial Relaxation Engine: damped dynamics that turns the velocity toward the force and adapts the time step
+        - "Steepest descent" – Steps along the force
+        - "Conjugate gradients" – Line minimizations along directions conjugate to the previous ones
+        - "BFGS" – Broyden-Fletcher-Goldfarb-Shanno: a quasi-Newton method that builds an approximate inverse Hessian from successive forces, including its limited-memory form L-BFGS
+
+        **Molecular statics, saddle points and paths**
+
+        - "NEB" – Nudged Elastic Band: a chain of images between two minima, joined by springs and relaxed to the minimum energy path, including its climbing-image form
+        - "String method" – A path between two minima represented as a curve, moved along the force perpendicular to it and reparameterized until it is the minimum energy path
+        - "Dimer method" – A saddle point reached from a minimum by following the lowest curvature mode, estimated from a pair of nearby images using forces only
+        - "ART" – Activation-Relaxation Technique: a saddle point reached by pushing the system out of its basin, followed by relaxation into a new minimum
+        - "Eigenvector following" – Steps along the eigenvectors of the Hessian, uphill along one and downhill along the others, to a saddle point
+
+        **Global optimization**
+
+        - "Simulated annealing" – A temperature lowered gradually during dynamics or Monte Carlo, so that the system settles in a low minimum
+        - "SGLD" – Stochastic Gradient Langevin Dynamics: Langevin dynamics with stochastically estimated gradients, used to explore and minimize
+        - "Basin hopping" – Random moves, each followed by a local minimization, accepted by a Metropolis criterion on the minimized energies
+        - "Basin filling" – Penalty functions added to the energy around the current minimum until the system escapes over the lowest saddle point, mapping minima and the barriers between them
+        - "Random structure search" – Candidates generated at random within given constraints, each relaxed to a local minimum
+        - "Evolutionary algorithm" – Candidates produced from earlier ones by heredity and mutation and selected by their energies, each relaxed to a local minimum
+        - "Particle swarm optimization" – Candidates moved through configuration space toward the best structures found by each candidate and by the swarm, each relaxed to a local minimum
+        - "Minima hopping" – A walk from one local minimum to the next by short molecular dynamics escapes, with an energy threshold for accepting a new minimum and a record of the minima already visited
+
+        **Monte Carlo**
+
+        - "Metropolis Monte Carlo" – Random trial moves accepted with the Metropolis probability, which samples the Boltzmann distribution
+        - "Hybrid Monte Carlo" – Trial moves made by short molecular dynamics trajectories, accepted by a Metropolis criterion on the total energy
+
+        **Enhanced sampling and free energy**
+
+        - "Harmonic" – A free energy from the harmonic or quasi-harmonic approximation
+        - "Metadynamics" – A history-dependent bias, built from Gaussians deposited along chosen collective variables, that drives the system away from states already visited and gives the free energy
+        - "Thermodynamic integration" – A free energy difference from the integral of the average derivative of the energy along a coupling parameter
+        - "Umbrella sampling" – Sampling in windows along a collective variable, each restrained by a bias potential, combined by reweighting into a free energy profile
+        - "Replica exchange" – Copies of the system at different temperatures or Hamiltonians, whose configurations are exchanged by a Metropolis criterion
+        - "Steered MD" – An external force or moving restraint applied along a collective variable to drive a transition
+        - "Targeted MD" – A time-dependent constraint that drives the system toward a target configuration
+        - "aMD" – Accelerated Molecular Dynamics: a boost added to the potential where the energy is below a threshold, averages being recovered by reweighting
+
+        **Path sampling**
+
+        - "Forward flux sampling" – Trajectories fired from a series of interfaces between two states, the rate being the product of the probabilities of reaching each next interface
+        - "Transition path sampling" – Monte Carlo sampling of the ensemble of trajectories that connect two states, e.g. by shooting and shifting moves
+        - "Milestoning" – Short trajectories between milestones along a reaction coordinate, combined to give the kinetics of the whole transition
+    repeatable: true
+    notes:
+    - >-
+      Note: Give one entry for each procedure used, e.g. Velocity Verlet and Hyperdynamics, or Random structure
+      search and BFGS for a search that relaxes its candidates. How a thermodynamic constraint is enforced, e.g. a
+      thermostat, a barostat or grand canonical Monte Carlo moves, is given in `thermodynamic-constraint`, not
+      here.
+    - >-
+      Note: Numerical parameters of a procedure, e.g. the time step of Velocity Verlet or the number of images of
+      NEB, are given as `computation-parameter` entries; its variant, e.g. well-tempered metadynamics, and other
+      specifics are given in `description`.
+  - name: description
+    required: false
+    description: Further information on the algorithms of these settings, e.g. the variant used, and an
+      explanation of their computation-parameter entries.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values: null
+    repeatable: false
+  - name: computation-parameter
+    required: false
+    description: A fixed variable associated with the specified computation algorithm.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: true
+    notes:
+    - >-
+      Note: For example, the time step of Velocity Verlet, the simulation time of a dynamics run, the convergence
+      tolerance of an energy minimization, the number of images of NEB, or, for a structure search, the number of
+      candidates, the number of atoms per cell, the allowed space groups, the volume range and the force and
+      energy tolerances of the local relaxations.
+    subproperties:
+    - name: name
+      required: true
+      description: The designation of the parameter associated with the specified computation algorithm.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+    - name: value
+      required: true
+      description: The data associated with the computation parameter.
+      type: any
+      extent: any
+      kind: any
+      recommended-unit: null
+      values: null
+      repeatable: false
+    - name: unit
+      required: false
+      description: The unit in which the associated value is expressed.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        note: >-
+          A symbol from the MatCore Unit Table (Annex U), or the reserved symbol `dimensionless`. If and
+          only if no Annex U symbol applies, a string prefixed `x-gnu:` giving a GNU Units expression
+          (accepted with a validation warning).
+      repeatable: false
+      notes:
+      - 'Note: Give it when the type of the value is float or int; omit it when it is string or bool.'
+    - name: description
+      required: false
+      description: An explanation of the meaning, source, or purpose of the computation parameter.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+  - name: initialization
+    required: false
+    description: Information on the conditions set at the start of the simulation.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values: null
+    repeatable: false
+    notes:
+    - >-
+      Note: Give what the computation sets up itself, e.g. velocities drawn from a Maxwell-Boltzmann
+      distribution at 300 K with a stated random seed, or randomly oriented spins. A configuration carried
+      over from another computation is named in minimal `computation › input` with the role Initial
+      configuration, and the imposed conditions, e.g. the temperature, are given in minimal `conditions`.
+  - name: thermodynamic-constraint
+    required: false
+    description: >-
+      Macroscopic physical restriction imposed on the simulation, such as a statistical mechanics ensemble.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: true
+    subproperties:
+    - name: system
+      required: true
+      description: The collection of particles to which the constraint is applied.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        examples: [Entire system]
+      repeatable: false
+      notes:
+      - >-
+        Note: Give "Entire system" when the constraint acts on all particles; otherwise name the subset of atoms
+        or the degrees of freedom it acts on, e.g. Drude particles or spins. When constraints on different parts
+        hold different values, the values and the parts they apply to are stated in minimal
+        `conditions › description`.
+    - name: type
+      required: true
+      description: The nature of the imposed thermodynamic constraint.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [NVE, NVT, μVT, NPT, NσT, μPT, μσT, ΔμNPT, NPH, NσH]
+        note: |-
+          - "NVE" – Microcanonical
+          - "NVT" – Canonical
+          - "μVT" – Grand canonical
+          - "NPT" – Isothermal-isobaric
+          - "NσT" – Isothermal-isostress
+          - "μPT" – Grand isothermal-isobaric
+          - "μσT" – Grand isothermal-isostress
+          - "ΔμNPT" – Semi-grand canonical
+          - "NPH" – Isoenthalpic-isobaric
+          - "NσH" – Isoenthalpic-isostress
+      repeatable: false
+      notes:
+      - >-
+        Note: The ensemble names the quantities held fixed. Their values are given in minimal `conditions`,
+        e.g. the temperature for NVT, the chemical potential for μVT, or a difference of chemical potentials
+        with `relative-to` for ΔμNPT, and are not repeated here.
+    - name: method
+      required: false
+      description: The name of the approach used to impose the constraint.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [Andersen thermostat, Berendsen thermostat, CSVR, Langevin, Nosé-Hoover, Nosé-Hoover chain,
+          Velocity rescaling, Andersen barostat, Berendsen barostat, CauchyStat, Nosé-Hoover barostat,
+          Parrinello-Rahman, GCMC, SGCMC]
+        note: |-
+          **Thermostats**
+
+          - "Andersen thermostat" – Stochastic collisions that redraw particle velocities from the Maxwell-Boltzmann distribution
+          - "Berendsen thermostat" – Velocities scaled so that the temperature relaxes exponentially toward its target
+          - "CSVR" – Canonical sampling through velocity rescaling: velocity scaling with a stochastic term that samples the canonical ensemble
+          - "Langevin" – A friction force and a random force on each particle
+          - "Nosé-Hoover" – Deterministic coupling of the particles to an extended-system thermostat variable
+          - "Nosé-Hoover chain" – A Nosé-Hoover thermostat coupled in turn to a chain of further thermostat variables
+          - "Velocity rescaling" – Velocities scaled to give the target temperature exactly
+
+          **Barostats**
+
+          - "Andersen barostat" – Extended-system barostat with the volume as a dynamical variable, for isotropic pressure
+          - "Berendsen barostat" – Coordinates and cell scaled so that the pressure relaxes exponentially toward its target
+          - "CauchyStat" – Extended-system barostat that imposes the Cauchy (true) stress, for large deformations of the cell
+          - "Nosé-Hoover barostat" – Extended-system barostat in the Nosé-Hoover form, e.g. the Martyna-Tobias-Klein equations
+          - "Parrinello-Rahman" – Extended-system barostat with the cell vectors as dynamical variables, so the cell can change shape
+
+          **Particle exchange**
+
+          - "GCMC" – Grand canonical Monte Carlo: insertions and deletions of particles accepted according to the chemical potential
+          - "SGCMC" – Semi-grand canonical Monte Carlo: changes of species accepted according to differences of chemical potential
+      repeatable: true
+      notes:
+      - >-
+        Note: Give one entry for each thermostat, barostat or particle-exchange scheme used, e.g. Nosé-Hoover
+        and Parrinello-Rahman for NPT. An acceptance rule of Monte Carlo, e.g. Metropolis, is given in
+        `algorithm`, not here.
+    - name: description
+      required: false
+      description: Explanatory text about the constraint and method used to impose it.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+    - name: td-parameter
+      required: false
+      description: A fixed variable associated with the specified thermodynamic constraint.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: true
+      notes:
+      - >-
+        Note: Parameters of the method only, e.g. the damping time of a Langevin thermostat, the length of a
+        Nosé-Hoover chain or the relaxation time of a barostat. The values held fixed, e.g. the temperature,
+        are given in minimal `conditions`.
+      subproperties:
+      - name: name
+        required: true
+        description: The designation of the parameter associated with the specified thermodynamic constraint.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: value
+        required: true
+        description: The data associated with the thermodynamic constraint parameter.
+        type: any
+        extent: any
+        kind: any
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: unit
+        required: false
+        description: The unit in which the associated value is expressed.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          note: >-
+            A symbol from the MatCore Unit Table (Annex U), or the reserved symbol `dimensionless`. If and
+            only if no Annex U symbol applies, a string prefixed `x-gnu:` giving a GNU Units expression
+            (accepted with a validation warning).
+        repeatable: false
+        notes:
+        - 'Note: Give it when the type of the value is float or int; omit it when it is string or bool.'
+      - name: description
+        required: false
+        description: An explanation of the meaning, source, or purpose of the thermodynamic constraint parameter.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+  - name: particle-constraint
+    required: false
+    description: A constraint on, or a potential applied to, a group of particles.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: true
+    notes:
+    - >-
+      Note: Give one entry for each group of particles and each constraint or potential acting on it, e.g. a
+      fixed bottom layer and a wall above a free surface. The boundaries of a particle simulation are given by
+      minimal `conditions › cell-periodicity` together with these entries, e.g. Fixed or Flexible boundary
+      for the particles of a nonperiodic direction.
+    subproperties:
+    - name: system
+      required: true
+      description: The collection of particles to which the constraint or potential is applied.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        examples: [Bottom three atomic layers of the slab, Indenter block]
+      repeatable: false
+      notes:
+      - >-
+        Note: Name the group in words, as in `thermodynamic-constraint › system`, e.g. by region, layer,
+        species or molecule. Atom indices and the group names of a code's input file are not used, since the
+        record does not carry that file (§1.2).
+    - name: type
+      required: true
+      description: The kind of constraint or applied potential.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [Fixed, Tethered, Restricted, Rigid body, Holonomic, Centre of mass, Prescribed motion,
+          Flexible boundary, Wall, Indenter, Driving potential]
+        note: |-
+          **Motion constraints**
+
+          - "Fixed" – The particles are held at their positions
+          - "Tethered" – Each particle is bound to a reference position by a spring
+          - "Restricted" – The particles move only within a plane or along a line, e.g. in a slab or wire geometry
+          - "Rigid body" – The particles move together as one rigid body, with no relative motion
+          - "Holonomic" – Bond lengths or angles are held at fixed values, e.g. by SHAKE, RATTLE or LINCS
+          - "Centre of mass" – The centre of mass of the particles is held fixed or moves as prescribed, the particles moving freely about it
+          - "Prescribed motion" – The particles follow a prescribed displacement or velocity, e.g. a block driven as an indenter or a piston
+          - "Flexible boundary" – The particles of a boundary region are displaced by the elastic response of the surrounding material to the forces on them, e.g. through a lattice Green's function
+
+          **Applied potentials**
+
+          - "Wall" – A potential that confines the particles on one side of a surface, e.g. a harmonic or Lennard-Jones wall
+          - "Indenter" – A repulsive potential of a given shape, e.g. a sphere or a cone, pressed into the particles
+          - "Driving potential" – A potential that adds an energy difference between states of the particles to drive a transformation, e.g. a synthetic driving force on a grain boundary
+      repeatable: false
+    - name: description
+      required: false
+      description: >-
+        Explanatory text about the constraint or potential: its form, the variant used, and the role of each
+        `computation-parameter` entry it uses, e.g. a spring constant or an indenter's radius and speed.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false

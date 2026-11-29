@@ -174,8 +174,9 @@ validates the examples in CI (status step 7).
   of committee decisions), never per change.
 - A release commit also updates examples/minimal.json's standard-version and standard-link to the new version; a test
   fails otherwise (0086 item 15).
-- A release commit also copies docs/standard/matcore.schema.json to src/matcore/schemas/X.Y.Z.json, the package's
-  copy of that version's JSON Schema; tests/test_package.py fails otherwise (0089 item 3).
+- A release commit also copies the release whole into the package: schema/*.yaml to src/matcore/releases/X.Y.Z/schema/
+  and docs/standard/matcore.schema.json to src/matcore/releases/X.Y.Z/; tests/test_package.py fails otherwise (0089
+  item 3, amended 2026-11-29).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -2415,6 +2416,17 @@ record or marked PROPOSED, NOT DECIDED.
    bundling it or a list drawn from it would require the GPL), x-gnu: units are checked by GNU Units when installed
    (gunits, then units, if --version names GNU Units; macOS's /usr/bin/units is not), else reported unchecked.
    Amendment committed on main.
+   [in progress, branch matcore-checks, committed, awaiting the human's push] (2): src/matcore/releases/ (0.8.0, 0.9.0, 0.10.0, each tag's
+   schema/ files and JSON Schema unchanged; schemas/ removed; releases.load(), sections()); src/matcore/formula.py and
+   identifiers.py (moved from scripts/check_formula.py and check_identifiers.py, which import them back, so no caller
+   changed); src/matcore/checks.py (labels name a structure or computation of the record and are unique; formula with
+   its variables and topologies; identifier check digits against the version's Annex I table; open terms, a near miss
+   (same letters ignoring case, or difflib ratio 0.8) a warning, else info; depends-on cases; a chemical potential's
+   qualifiers per species; an info per Unknown; x-gnu: through gnu_units.py); validate() adds them after the JSON
+   Schema's findings; tests/test_checks.py (new; the real GNU Units test skips when it is absent, the rest use a
+   stand-in program). Checked on Matterstack's six records (0.10.0, read only): no errors or warnings, 64 Unknown notes.
+   The GNU Units manual (edition 2.25) states no exit status for an unknown unit, so an expression is accepted only
+   when it converts to itself with factor 1.
     of this one at every step, so that a session that ends without warning can be resumed where
     it left off: each ruling as it is made, each open question as it is raised (as PROPOSED, NOT
     DECIDED), and the state of the work in progress (the branch, whether it is committed, pushed

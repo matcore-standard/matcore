@@ -11,7 +11,7 @@ import yaml
 
 import matcore
 from matcore import Finding, validate
-from matcore.schemas import load_schema, supported_versions
+from matcore.releases import load_schema, sections, supported_versions
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8'))
@@ -35,6 +35,7 @@ def test_every_release_with_a_json_schema_is_bundled():
     assert supported_versions() == sorted(with_schema, key=lambda v: tuple(map(int, v.split('.'))))
     for v in with_schema:
         assert load_schema(v)['title'] == f'MatCore record, standard version {v}'
+        assert set(sections(v)) == set(load_schema(v)['properties'])  # each section's YAML is bundled with it
 
 
 def test_a_conforming_record_has_no_findings():
