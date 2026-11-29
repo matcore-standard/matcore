@@ -1,0 +1,263 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-gw-hydrogen-boride-sheet",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Luong Thi Ta",
+        "affiliation": [
+          {
+            "name": "Department of Precision Engineering, Graduate School of Engineering, Osaka University, 2-1, Yamadaoka, Suita, Osaka 565-0871, Japan"
+          },
+          {
+            "name": "Department of Chemistry, Institute of Environment, Vietnam Maritime University, Le Chan, Haiphong, 18000, Vietnam"
+          }
+        ]
+      },
+      {
+        "name": "Yoshitada Morikawa",
+        "affiliation": [
+          {
+            "name": "Department of Precision Engineering, Graduate School of Engineering, Osaka University, 2-1, Yamadaoka, Suita, Osaka 565-0871, Japan"
+          },
+          {
+            "name": "Research Center for Precision Engineering, Graduate School of Engineering, Osaka University, 2-1 Yamadaoka, Suita, Osaka, 565-0871, Japan"
+          }
+        ]
+      },
+      {
+        "name": "Ikutaro Hamada",
+        "affiliation": [
+          {
+            "name": "Department of Precision Engineering, Graduate School of Engineering, Osaka University, 2-1, Yamadaoka, Suita, Osaka 565-0871, Japan"
+          }
+        ]
+      }
+    ],
+    "title": "Electronic and optical properties of the hydrogen boride sheet from the many-body perturbation theory",
+    "creation-date": "2023-06-09",
+    "description": "Input and output files of Quantum ESPRESSO and Yambo calculations of the hydrogen boride sheet with the perturbative GW (G0W0) approximation, which finds a semimetallic electronic structure. This record describes the PBE ground state and the plasmon-pole G0W0 quasiparticle energies on the 48x48 k-point mesh; the dataset also holds ground states on two other lattices, full-frequency GW, quasiparticle band structures, optical spectra, a LOBSTER bonding analysis and convergence studies.",
+    "structure": [
+      {
+        "label": "hb-sheet",
+        "description": "Hydrogen boride sheet, 4 atoms per cell (B2H2), with 20 angstrom along z; the lattice is the one optimised with PBE.",
+        "material-component": [
+          {
+            "formula": "HB",
+            "form": "Monolayer"
+          }
+        ]
+      }
+    ],
+    "computation": [
+      {
+        "label": "dft-pbe",
+        "description": "Self-consistent run and a non-self-consistent run with 200 bands, both on the 48x48x1 mesh.",
+        "method-class": "Electronic",
+        "method": "DFT",
+        "task": "Single point",
+        "structure-label": [
+          "hb-sheet"
+        ],
+        "software": [
+          {
+            "name": "Quantum ESPRESSO",
+            "role": "Simulation code",
+            "version": "6.6"
+          }
+        ]
+      },
+      {
+        "label": "g0w0",
+        "method-class": "Electronic",
+        "method": "MBPT",
+        "task": "Property calculation",
+        "structure-label": [
+          "hb-sheet"
+        ],
+        "input": [
+          {
+            "computation-label": "dft-pbe",
+            "role": "Starting point"
+          }
+        ],
+        "software": [
+          {
+            "name": "Yambo",
+            "role": "Simulation code",
+            "version": "4.5.2",
+            "revision": "9122"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "Eo",
+            "description": "Kohn-Sham energy of the band at the k-point",
+            "unit": "eV",
+            "type": "Float"
+          },
+          {
+            "name": "E-Eo",
+            "description": "Quasiparticle correction to the Kohn-Sham energy",
+            "unit": "eV",
+            "type": "Float"
+          }
+        ]
+      }
+    ],
+    "publication": [
+      {
+        "reference": "L. T. Ta, Y. Morikawa and I. Hamada, the paper this dataset supplements",
+        "doi": "https://doi.org/10.1088/1361-648X/ace8e3"
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Materials Cloud Archive",
+        "doi": "https://doi.org/10.24435/materialscloud:4a-ve",
+        "link": "https://archive.materialscloud.org/record/2023.92"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "dft": {
+    "settings": [
+      {
+        "computation-label": [
+          "dft-pbe"
+        ],
+        "xc-functional": [
+          {
+            "type": "GGA",
+            "name": "PBE"
+          }
+        ],
+        "core-electron-treatment": {
+          "type": "Frozen core",
+          "pseudopotential-or-paw": [
+            {
+              "name": "B_ONCV_PBE-1.0.upf",
+              "species": "B",
+              "type": "Norm conserving",
+              "description": "Generated using ONCVPSP code by D. R. Hamann",
+              "number-of-valence-electrons": 3,
+              "file": {
+                "name": "B_ONCV_PBE-1.0.upf",
+                "checksum": [
+                  {
+                    "algorithm": "MD5",
+                    "value": "f05edf8c971e04823dee017857963640"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "H_ONCV_PBE-1.0.upf",
+              "species": "H",
+              "type": "Norm conserving",
+              "description": "Generated using ONCVPSP code by D. R. Hamann",
+              "number-of-valence-electrons": 1,
+              "file": {
+                "name": "H_ONCV_PBE-1.0.upf",
+                "checksum": [
+                  {
+                    "algorithm": "MD5",
+                    "value": "3d00d0bba7ae36f4d0156de725b20d29"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "wavefunction-representation": {
+          "type": [
+            "Plane waves"
+          ],
+          "kinetic-energy-cutoff": {
+            "value": 60.0,
+            "unit": "Ry"
+          },
+          "charge-density-cutoff": {
+            "value": 480.0,
+            "unit": "Ry"
+          }
+        },
+        "k-point-mesh": {
+          "type": "Regular gamma-centered",
+          "number-of-points": [
+            48,
+            48,
+            1
+          ]
+        },
+        "smearing": {
+          "type": "Gaussian",
+          "width": {
+            "value": 0.01,
+            "unit": "Ry"
+          }
+        }
+      }
+    ]
+  },
+  "mbpt": {
+    "settings": [
+      {
+        "computation-label": [
+          "g0w0"
+        ],
+        "mbpt-method": {
+          "type": "GW",
+          "gw-self-consistency": "G0W0"
+        },
+        "dielectric-matrix": {
+          "planewave-basis-cutoff": {
+            "value": 12.0,
+            "unit": "Ry"
+          },
+          "frequency": "Godby-Needs",
+          "response-basis-size": 200,
+          "q-points": [
+            48,
+            48,
+            1
+          ],
+          "coulomb-truncation": "Box along z (Yambo CUTGeo \"box z\")"
+        },
+        "self-energy": {
+          "band-range": [
+            3,
+            4
+          ],
+          "number-of-bands": 200,
+          "band-terminator": "Bruneval-Gonze"
+        }
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 from jsonschema import Draft202012Validator
 
 from .checks import check
-from .releases import load_schema, supported_versions
+from .releases import load, load_schema, sections, supported_versions
 
 VERSION = '/minimal/matcore/standard-version'
 
@@ -39,6 +39,23 @@ def pointer(path):
     return ''.join('/' + str(p).replace('~', '~0').replace('/', '~1') for p in path)
 
 
+def conformance(record, schema, sections, schemes):
+    """Return the findings of a record against one state of the standard: its JSON Schema, then the other checks.
+
+    record: a parsed JSON value; schema (dict): the JSON Schema; sections (dict): each section's top-level properties,
+    by key; schemes (dict): the Annex I scheme table. validate() passes a bundled release; the repository's CI passes
+    the standard in the working tree.
+    """
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    errors = sorted(validator.iter_errors(record), key=lambda e: (list(map(str, e.absolute_path)), e.message))
+    findings = [Finding(pointer(e.absolute_path), 'error', f'JSON Schema: {e.validator}', e.message) for e in errors]
+    if isinstance(record, dict):
+        findings += sorted((Finding(pointer(path), severity, rule, message)
+                            for path, severity, rule, message in check(record, sections, schemes)),
+                           key=lambda f: f.pointer)
+    return findings
+
+
 def validate(record):
     """Return the findings of a record, an empty list when it conforms.
 
@@ -54,11 +71,7 @@ def validate(record):
         return [Finding(VERSION, 'error', 'minimal › matcore › standard-version',
                         f'No JSON Schema is bundled for version {version!r}; this package checks versions '
                         f'{", ".join(supported)}.')]
-    validator = Draft202012Validator(load_schema(version), format_checker=Draft202012Validator.FORMAT_CHECKER)
-    errors = sorted(validator.iter_errors(record), key=lambda e: (list(map(str, e.absolute_path)), e.message))
-    findings = [Finding(pointer(e.absolute_path), 'error', f'JSON Schema: {e.validator}', e.message) for e in errors]
-    findings += sorted((Finding(pointer(path), severity, rule, message)
-                        for path, severity, rule, message in check(record, version)), key=lambda f: f.pointer)
+    findings = conformance(record, load_schema(version), sections(version), load(version, 'identifier-schemes')['schemes'])
     if version != supported[-1]:
         findings.append(Finding(VERSION, 'warning', 'minimal › matcore › standard-version',
                                 f'The record follows {version}; the current version is {supported[-1]}.'))

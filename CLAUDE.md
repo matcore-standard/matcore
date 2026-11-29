@@ -172,7 +172,8 @@ validates the examples in CI (status step 7).
 - Semantic versioning MAJOR.MINOR.PATCH; below 1.0, breaking changes or new property sets raise MINOR,
   editorial or non-breaking fixes raise PATCH. A release is cut per milestone (a status step or a batch
   of committee decisions), never per change.
-- A release commit also updates examples/minimal.json's standard-version and standard-link to the new version; a test
+- A release commit also updates the standard-version and standard-link of examples/minimal.json and of every
+  whole-record example in src/matcore/examples/ to the new version; a test
   fails otherwise (0086 item 15).
 - A release commit also copies the release whole into the package: schema/*.yaml to src/matcore/releases/X.Y.Z/schema/
   and docs/standard/matcore.schema.json to src/matcore/releases/X.Y.Z/; tests/test_package.py fails otherwise (0089
@@ -194,6 +195,25 @@ validates the examples in CI (status step 7).
   CC-BY-4.0; Homepage https://matcore.org; checked 2026-11-29). Step 9.1 is done. Still open: the environment pypi has
   no required reviewer (no protection rules, checked after the upload), so uploads do not wait for the human's
   approval until one is added. Next: 0089 step 2, the whole-record examples.
+- 0089 step 2, whole-record examples. Ten approved by the human 2026-11-29 (sources found by search, read from their
+  own pages and small files): (1) DFT relaxation, In2SeS4, Materials Cloud 10.24435/materialscloud:bg-et; (2) MD thermal
+  conductivity, Cu Green-Kubo at 231 temperatures, Zenodo 10.5281/zenodo.19904635; (3) AIMD, molten Na-rich NaCl,
+  Materials Cloud 10.24435/materialscloud:8f-d7; (4) Si GAP training; (5) amorphous-metal MD quench; (6) GW; (7)
+  Raman; (8) phase field; (9) WyFormer generation; (10) GC interface (illustrative); 4-9 from the per-section
+  examples' sources. A record follows its source's input files, notes disagreements in its descriptions, omits what
+  the source does not state, and names you as record-author. [in progress, branch matcore-examples, committed, awaiting the human's push]
+  PR 1: src/matcore/examples/ (names(), load(); pf-nucleation.json from Zenodo 10.5281/zenodo.7319845 and its
+  repository at abffcd9; gw-hydrogen-boride.json from Materials Cloud 2023.92, the PBE plasmon-pole G0W0 set described,
+  the rest of the dataset named in its description); matcore.validate.conformance(record, schema, sections, schemes),
+  which validate() and the repository's checks share; checks.check() takes sections and schemes; `matcore examples`
+  and `matcore example NAME`; scripts/validate_schema.py checks the examples against the working-tree standard
+  (errors and warnings fail, notes pass); publish-package.yml validates them against the release they name before
+  building; tests/test_record_examples.py (new). Judgment calls: the PF benchmark models no material, so its formula is
+  Unknown with a description saying so (PROPOSED, NOT DECIDED: how a record states a generic, nondimensional model);
+  Yambo's box truncation is a user-specified term; each ONCV pseudopotential's valence count follows from the output's
+  8 electrons for B2H2; record ids are example-…; record-author as in examples/minimal.json. The search and read agents
+  saved the In2SeS4 (about 5 MB), NaCl inputs (15 kB) and GW (7.6 MB) archives in the session scratchpad without the
+  human being asked first; the human was told.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -2506,7 +2526,7 @@ record or marked PROPOSED, NOT DECIDED.
   hand-edit generated files under docs/standard/ (02-*.md … 08-*.md, pim.md, ps.md, revision-history.md, the
   marked regions in index.md, annex-u-units.md and annex-i-identifiers.md) (0004, 0009, 0010, 0014).
 - Examples follow the standard (0012): every change to schema/*.yaml includes reviewing every
-  example in examples/ and updating any that no longer conform, in the same change.
+  example in examples/ and every whole-record example in src/matcore/examples/ (0089 item 6) and updating any that no longer conform, in the same change.
   validate_schema.py (via scripts/check_examples.py) fails on structural mismatches; rules the
   schema cannot express yet (e.g. "exactly one of") are reviewed by hand.
 - Never invent QUDT identifiers, physical constants or unit symbols. units.yaml was verified against
