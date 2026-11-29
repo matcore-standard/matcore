@@ -2261,7 +2261,8 @@ record or marked PROPOSED, NOT DECIDED.
    docs/standard/index.md (§1.3's Unknown bullet); scripts/check_formula.py (Unknown parses as a whole formula with
    no terms); tests/test_minimal_0087.py (new), old tests in test_computations, test_properties and test_schema
    updated to the new text; 02-minimal, index and the JSON Schema regenerated; no example uses the changed
-   Properties; rendering checked in the browser. Judgment calls: C2's rule "in prose, e.g. dft `comment`" (only dft
+   Properties; rendering checked in the browser. Also 0088 item 2, rebased on its ruling: §1.2 gains the paragraph
+   defining the words for a dataset's parts, tested in tests/test_preamble.py. Judgment calls: C2's rule "in prose, e.g. dft `comment`" (only dft
    has comment); the wording of the C1, C3, C6 and C7 notes; access › right's description; the regime definitions'
    wording; designation's examples limited to the two checked labels (USML Category XIII, EAR99).
    Decided by the human 2026-11-29 (found in this PR): `conditions` keeps its name though now repeatable, a mass noun

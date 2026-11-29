@@ -170,3 +170,20 @@ def test_preamble_states_what_kind_of_standard_matcore_is_and_how_it_changes():
     for part in ('issue or pull request', '[Standard Committee](../leadership.md)', 'breaking change',
                  'Revision History', '`x-`'):
         assert part in governance, part
+
+
+def test_scope_defines_the_words_for_a_datasets_parts():
+    """Notes across minimal say run, configuration and population, and how one computation covers a population under
+    several sets of imposed values is spread over four Properties; §1.2 defines the words once and shows the whole on
+    one example (0088 item 2)."""
+    text = (ROOT / 'docs/standard/index.md').read_text()
+    scope = text[text.index('## 1.2 Scope'):text.index('## 1.3 Format')]
+    paras = scope.split('\n\n')
+    i = next(k for k, p in enumerate(paras) if p.startswith('The parts of a record hold different kinds of metadata.'))
+    terms = paras[i + 1]
+    assert terms.startswith('The words used for the parts of a dataset have these meanings.')
+    for word in ('*dataset*', '*record*', '*structure*', '*configuration*', '*calculation*', '*run*', '*computation*'):
+        assert word in terms
+    assert 'A *calculation*, also called a *run*,' in terms
+    assert ('its `conditions` has one entry for 300 K and one for 600 K, and each of the 200 calculations stores its '
+            'temperature in the dataset, listed as an `included-quantity`') in terms
