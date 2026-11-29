@@ -1,5 +1,5 @@
 section: pim
-title: 2.3 Particle Interaction Model (PIM) Metadata
+title: 2.4 Particle Interaction Model (PIM) Metadata
 source: >-
   Moved from md.yaml by decision 0046 (particle-style, particle-interactions, charge-interaction and
   magnetic-interaction). legacy_* fields hold the baseline prose and are to be replaced by typed fields in

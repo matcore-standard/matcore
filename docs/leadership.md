@@ -26,11 +26,6 @@ The MatCore standard has been developed as a grassroots effort through the conce
 - Vincenzo Lordi, *Lawrence Livermore National Laboratory, USA*
 - Kristin Persson, *University of California, Berkeley, USA*
 
-### Method: Machine Learning for Materials
-
-- Anand Chandrasekaran, *Schrödinger LLC, USA*
-- Arthi Jayaraman, *University of Delaware, USA*
-
 ### Method: Many-Body Perturbation Theory
 
 - Giulia Galli, *University of Chicago, USA*
@@ -47,6 +42,10 @@ The MatCore standard has been developed as a grassroots effort through the conce
 - Ronald Miller, *Carleton University, Canada*
 - Aidan Thompson, *Sandia National Laboratories, USA*
 
+### Method: Geometric Construction
+
+- TBD
+
 ### Method: Phase Field
 
 - Kasra Momeni, *University of Alabama, USA*
@@ -57,14 +56,15 @@ The MatCore standard has been developed as a grassroots effort through the conce
 - Daniel Wheeler, *National Institute of Standards and Technology, USA*
 - Olga Wodo, *University at Buffalo, USA*
 
+### Method: Machine Learning for Materials
+
+- Anand Chandrasekaran, *Schrödinger LLC, USA*
+- Arthi Jayaraman, *University of Delaware, USA*
+
 ### Method: Derived Properties
 
 - Maria Chan, *Argonne National Laboratory, USA*
 - Paolo Giannozzi, *University of Udine, Italy*
-
-### Method: Geometric Construction
-
-- TBD
 
 ### Research Support
 

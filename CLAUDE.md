@@ -531,6 +531,13 @@ record or marked PROPOSED, NOT DECIDED.
    computation, with a worked example (100 alloy structures at 300 K and 600 K: one computation, two conditions
    entries); the notes keep "run". Two changes: the order in its own PR; the paragraph in the minimal PR of 0087
    (branch minimal-0087, rebased on the ruling). No record breaks; both in 0.10.0. Ruling committed on main.
+   [in progress, branch section-order-0088, committed, awaiting the human's push] 0088 item 1: titles of mbpt, pim, ps, gc, ml and derived;
+   build_docs.PAGES and the mkdocs.yml menu in the new order; §1.2's list and §1.4's keys; About › Scope's list replaced
+   by §1.2's (it listed the methods of matcore.org: molecular dynamics, no PIM, PS or GC); Leadership's method
+   committees reordered, their members unchanged; tests: test_computations (TITLES, PAGES, two new tests of the order,
+   three old order tests updated), test_preamble (§1.4's keys); pages and the JSON Schema (titles only) regenerated;
+   the menu checked in the browser. build_json_schema.SECTIONS and the tests' own section lists keep the old order
+   (code, not a list a reader sees). For the next release's entry: the method sections are renumbered (0088).
    Requested by the human 2026-11-23: the Revision History's descriptions were too long; each release's row starts
    closed and opens and closes as a whole (a box opening inside the description cell was tried and rejected); the
    left-menu logo is reduced to the size of the "MatCore" lettering. [done, PR #148 merged

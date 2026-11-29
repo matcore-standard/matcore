@@ -1,4 +1,4 @@
-# 2.4 Particle Simulation (PS) Metadata
+# 2.5 Particle Simulation (PS) Metadata
 
 <p class="mc-version" data-version="0.9.0">Version 0.9.0</p>
 

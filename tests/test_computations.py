@@ -280,18 +280,38 @@ def test_example_labels_are_unique_and_every_reference_resolves():
 
 
 TITLES = {'minimal': '2.1 Minimal MatCore Metadata', 'dft': '2.2 Density Functional Theory (DFT) Metadata',
-          'pim': '2.3 Particle Interaction Model (PIM) Metadata', 'ps': '2.4 Particle Simulation (PS) Metadata',
-          'mbpt': '2.5 Many-Body Perturbation Theory (MBPT) Metadata', 'ml': '2.6 Machine Learning (ML) Metadata',
-          'pf': '2.7 Phase Field (PF) Metadata', 'derived': '2.8 Derived Property (DP) Metadata',
-          'gc': '2.9 Geometric Construction (GC) Metadata'}
-PAGES = {'minimal': '02-minimal.md', 'dft': '03-dft.md', 'pim': 'pim.md', 'ps': 'ps.md', 'mbpt': '05-mbpt.md',
-         'ml': '06-ml.md', 'pf': '07-pf.md', 'derived': '08-derived.md', 'gc': 'gc.md'}
+          'mbpt': '2.3 Many-Body Perturbation Theory (MBPT) Metadata',
+          'pim': '2.4 Particle Interaction Model (PIM) Metadata', 'ps': '2.5 Particle Simulation (PS) Metadata',
+          'gc': '2.6 Geometric Construction (GC) Metadata', 'pf': '2.7 Phase Field (PF) Metadata',
+          'ml': '2.8 Machine Learning (ML) Metadata', 'derived': '2.9 Derived Property (DP) Metadata'}
+PAGES = {'minimal': '02-minimal.md', 'dft': '03-dft.md', 'mbpt': '05-mbpt.md', 'pim': 'pim.md', 'ps': 'ps.md',
+         'gc': 'gc.md', 'pf': '07-pf.md', 'ml': '06-ml.md', 'derived': '08-derived.md'}
+# The method sections in minimal method-class order, by abbreviation, as every list of them gives them (0088 item 1).
+METHODS = ['DFT', 'MBPT', 'PIM', 'PS', 'GC', 'PF', 'ML', 'DP']
+COMMITTEES = ['Density Functional Theory', 'Many-Body Perturbation Theory', 'Particle Interaction Model',
+              'Particle Simulation', 'Geometric Construction', 'Phase Field', 'Machine Learning for Materials',
+              'Derived Properties']
 
 
-def test_sections_are_numbered_with_pim_before_ps():
-    """pim serves ps, so it comes first; the other sections move down one (0046, settled 2026-11-09); 2.4 is
-    Particle Simulation (0061)."""
+def test_sections_are_numbered_in_method_class_order():
+    """Related methods sit together when the sections follow minimal method-class (Electronic, Atomistic, Mesoscopic,
+    Continuum, Data-driven, Post-processing), the order minimal `method` already defines its terms in (0088 item 1)."""
     assert {k: section(k)['title'] for k in TITLES} == TITLES
+    assert [t[t.index('(') + 1:t.index(')')] for t in list(TITLES.values())[1:]] == METHODS
+
+
+def test_every_list_of_methods_follows_the_section_order():
+    """A reader meets the methods in the Preamble, on About and on Leadership; one order everywhere lets each list be
+    read against the menu (0088 item 1)."""
+    preamble = (ROOT / 'docs/standard/index.md').read_text()
+    scope = preamble[preamble.index('## 1.2 Scope'):preamble.index('## 1.3 Format')]
+    listed = re.findall(r'^- ([A-Z]+): .+$', scope, re.M)
+    assert listed == METHODS
+    about = (ROOT / 'docs/about.md').read_text()
+    assert re.findall(r'^- ([A-Z]+): .+$', about, re.M) == METHODS
+    assert re.findall(r'^- [A-Z]+: .+$', about, re.M) == re.findall(r'^- [A-Z]+: .+$', scope, re.M)
+    leadership = (ROOT / 'docs/leadership.md').read_text()
+    assert re.findall(r'^### Method: (.+)$', leadership, re.M) == COMMITTEES
 
 
 def test_pages_keep_their_addresses():
@@ -340,7 +360,7 @@ def test_ps_keeps_only_the_dynamics():
 def test_preamble_lists_pim_among_the_methods():
     """§1.2 lists each method that has a section, in the order of the sections."""
     text = (ROOT / 'docs/standard/index.md').read_text()
-    assert '- DFT: Density functional theory\n\n- PIM: Particle interaction models\n\n- PS:' in text
+    assert '- PIM: Particle interaction models\n\n- PS:' in text
 
 
 PS_INTRODUCTION = (
@@ -367,13 +387,11 @@ def test_ps_is_named_for_every_method_it_describes():
 
 
 def test_leadership_lists_a_committee_per_method_section():
-    """Each method section has a committee heading, in alphabetical order, then Derived Properties and Geometric
-    Construction in section order; the PIM and GC committees are still to be named (0061, 0086)."""
+    """Each method section has a committee heading, in section order (0088); the PIM and GC committees are still to
+    be named (0061, 0086)."""
     text = (ROOT / 'docs/leadership.md').read_text()
     methods = re.findall(r'^### Method: (.+)$', text, re.M)
-    assert methods == ['Density Functional Theory', 'Machine Learning for Materials',
-                       'Many-Body Perturbation Theory', 'Particle Interaction Model', 'Particle Simulation',
-                       'Phase Field', 'Derived Properties', 'Geometric Construction']
+    assert methods == COMMITTEES
     pim = text.split('### Method: Particle Interaction Model\n\n')[1].split('\n\n')[0]
     assert pim == '- TBD'
     ps = text.split('### Method: Particle Simulation\n\n')[1].split('\n\n')[0]
@@ -1514,7 +1532,7 @@ def test_geometric_construction_is_a_section_of_its_own():
     displaced for training), had no method; GC is the method and its section holds the rules and their numbers, as
     every method's section does (0086 item 10)."""
     gc = section('gc')
-    assert gc['title'] == '2.9 Geometric Construction (GC) Metadata' and gc['legacy_complete'] is True
+    assert gc['title'] == '2.6 Geometric Construction (GC) Metadata' and gc['legacy_complete'] is True
     settings = top('gc', 'settings')
     assert (settings['required'], settings['repeatable']) == (True, True)
     assert [(s['name'], s['required'], s['repeatable']) for s in settings['subproperties']] == [
