@@ -251,7 +251,16 @@ validates the examples in CI (status step 7).
   validator interface in the page, the local backend now and Pyodide in the site's PR; Python endpoint tests and
   node --test tests of the graph and pointer mapping; CI builds the bundle and runs them. Decided by the human: the
   human installs Node.js (not installed on this Mac), then the session installs the npm packages; the built bundle is
-  committed and CI checks it is current (0089's second amendment, awaiting the human's approval to commit on main).
+  committed and CI checks it is current (0089's second amendment, committed on main 7363e62).
+  [in progress, branch matcore-viewer, not pushed; the server part committed] The parts that need no Node.js, done while Node.js builds from
+  source (Homebrew has no binaries for this Intel Mac): src/matcore/viewer/ (serve(): a ThreadingHTTPServer on
+  127.0.0.1 serving static/ and GET /api/examples, /api/example/NAME, /api/file ({name, text} of FILE, or null), POST
+  /api/validate ({findings}); a request whose Host is not 127.0.0.1 or localhost at the server's port is refused, so a
+  page rebinding its domain cannot read FILE); static/index.html and style.css (header with Example, Upload, Evaluate,
+  Download; graph left, editor and findings right; viewer.js still to come); cli.py (findings_of_text() split from
+  findings_of(); `matcore view [FILE] [--port N] [--no-browser]`); tests/test_viewer.py (new). Checked in the browser
+  pane: the layout renders, the API answers. Next, once Node.js is installed: the npm packages, the JavaScript, the
+  bundle, node --test and CI.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MatCore viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MatCore viewer</h1>
+    <label>Example <select id="examples"><option value="">Choose…</option></select></label>
+    <label class="button">Upload <input id="upload" type="file" accept=".json,application/json" hidden></label>
+    <button id="evaluate" type="button">Evaluate</button>
+    <button id="download" type="button">Download</button>
+    <span id="status" role="status"></span>
+  </header>
+  <main>
+    <section id="graph" aria-label="Record graph"></section>
+    <section id="record">
+      <div id="editor" aria-label="Record JSON"></div>
+      <ol id="findings" aria-label="Findings"></ol>
+    </section>
+  </main>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
