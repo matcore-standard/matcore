@@ -2416,7 +2416,7 @@ record or marked PROPOSED, NOT DECIDED.
    bundling it or a list drawn from it would require the GPL), x-gnu: units are checked by GNU Units when installed
    (gunits, then units, if --version names GNU Units; macOS's /usr/bin/units is not), else reported unchecked.
    Amendment committed on main.
-   [in progress, branch matcore-checks, committed, awaiting the human's push] (2): src/matcore/releases/ (0.8.0, 0.9.0, 0.10.0, each tag's
+   [done, PR #162 merged 2026-11-29; its CI run passed before the merge] (2): src/matcore/releases/ (0.8.0, 0.9.0, 0.10.0, each tag's
    schema/ files and JSON Schema unchanged; schemas/ removed; releases.load(), sections()); src/matcore/formula.py and
    identifiers.py (moved from scripts/check_formula.py and check_identifiers.py, which import them back, so no caller
    changed); src/matcore/checks.py (labels name a structure or computation of the record and are unique; formula with
