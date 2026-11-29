@@ -329,6 +329,8 @@ record or marked PROPOSED, NOT DECIDED.
      From 0087 items 8-10 (PR #159): pim gains predicted-quantity; pim training's note gives the chain
      training, evaluation (Parameters), use (Interaction model); training-data › source is omitted for data produced
      in the record, the other members still describing it.
+     From 0087 item 11 (PR #160): the JSON Schema enforces the rules the notes state (structure, input and k-point
+     pairs; Unknown only in required strings; qualifier rules on conditions), and §1.4 says so.
    - Changes to the standard from 0.8.0 to 0.9.0 (released in 0.9.0, its entry in releases.yaml summarizing them; the website changes of PRs #148
      and #149 are not changes to the standard, 0085), all from 0086: minimal gains computation quantity (with per and
      normalized-by) and selection, structure population and orientation-relationship, material-component orientation
@@ -2285,7 +2287,7 @@ record or marked PROPOSED, NOT DECIDED.
    tests/test_pim_ml_0087.py (new), two pim member lists in test_computations updated; 06-ml, pim and the JSON Schema
    regenerated; examples unchanged (judgment call: predicted-quantity is optional, and examples/pim.json's source
    gives no list); rendering checked in the browser.
-   [in progress, branch json-schema-0087, committed, awaiting the human's push] 0087 item 11: scripts/build_json_schema.py (PAIRS: structure
+   [done, PR #160 merged 2026-11-29] 0087 item 11: scripts/build_json_schema.py (PAIRS: structure
    oneOf material-component/population, input anyOf computation-label/dataset, k-point-mesh not both number-of-points
    and rule; an optional string not Unknown unless conditional(), a note beginning "Give it when"/"Give it for"; on
    each repeated condition in conditions, each listed qualifier at most once (contains, minContains 0, maxContains 1)
