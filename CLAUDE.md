@@ -324,7 +324,8 @@ record or marked PROPOSED, NOT DECIDED.
      for in a given case counts as required there; Unknown is a valid formula; notes give 0086's answers on
      dataset-version (snapshots), computation (one rule, one computation; outputs and imposed values), task Property
      calculation, input role Source data and post-processing values; the Container image role says what to give when
-     only the tag was kept.
+     only the tag was kept. From 0088: §1.2 defines the words for a dataset's parts (PR #157), and the method sections
+     are numbered in method-class order, 2.2 DFT, 2.3 MBPT, 2.4 PIM, 2.5 PS, 2.6 GC, 2.7 PF, 2.8 ML, 2.9 DP (PR #158).
    - Changes to the standard from 0.8.0 to 0.9.0 (released in 0.9.0, its entry in releases.yaml summarizing them; the website changes of PRs #148
      and #149 are not changes to the standard, 0085), all from 0086: minimal gains computation quantity (with per and
      normalized-by) and selection, structure population and orientation-relationship, material-component orientation
@@ -542,7 +543,7 @@ record or marked PROPOSED, NOT DECIDED.
    computation, with a worked example (100 alloy structures at 300 K and 600 K: one computation, two conditions
    entries); the notes keep "run". Two changes: the order in its own PR; the paragraph in the minimal PR of 0087
    (branch minimal-0087, rebased on the ruling). No record breaks; both in 0.10.0. Ruling committed on main.
-   [in progress, branch section-order-0088, committed, awaiting the human's push] 0088 item 1: titles of mbpt, pim, ps, gc, ml and derived;
+   [done, PR #158 merged 2026-11-29] 0088 item 1: titles of mbpt, pim, ps, gc, ml and derived;
    build_docs.PAGES and the mkdocs.yml menu in the new order; §1.2's list and §1.4's keys; About › Scope's list replaced
    by §1.2's (it listed the methods of matcore.org: molecular dynamics, no PIM, PS or GC); Leadership's method
    committees reordered, their members unchanged; tests: test_computations (TITLES, PAGES, two new tests of the order,
