@@ -1,0 +1,309 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-pim-training-si-gap",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Gábor Csányi",
+        "identifier": [
+          {
+            "value": "https://orcid.org/0000-0002-8180-2034",
+            "scheme": "ORCID"
+          }
+        ]
+      }
+    ],
+    "contributor": [
+      {
+        "name": "Albert P. Bartók"
+      },
+      {
+        "name": "James Kermode"
+      },
+      {
+        "name": "Noam Bernstein"
+      }
+    ],
+    "title": "Research data: Machine learning a general-purpose interatomic potential for silicon",
+    "creation-date": "2021-02-22",
+    "description": "The GAP model file and the original DFT training data for the general-purpose silicon interatomic potential described in the associated publication, in QUIP and GAP formats. The deposit lists Gábor Csányi as its author; the paper's other authors are listed here as contributors.",
+    "structure": [
+      {
+        "label": "si-configurations",
+        "description": "Silicon configurations chosen by intuition and past experience: an isolated atom, bulk crystals (diamond, beta-Sn, simple hexagonal, hexagonal diamond, bcc, bc8, fcc, hcp, st12), liquid and amorphous cells, (001), (110) and (111) surfaces and reconstructions, vacancies, divacancies, interstitials, crack tips, a screw dislocation core, and sp2 and sp bonded structures.",
+        "population": {
+          "count": 2475,
+          "element": [
+            "Si"
+          ]
+        }
+      }
+    ],
+    "computation": [
+      {
+        "label": "dft-training-data",
+        "method-class": "Electronic",
+        "method": "DFT",
+        "task": "Single point",
+        "structure-label": [
+          "si-configurations"
+        ],
+        "software": [
+          {
+            "name": "CASTEP",
+            "role": "Simulation code"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "dft_energy",
+            "description": "Total energy of the configuration",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "dft_force",
+            "description": "Force on each atom",
+            "type": "Float",
+            "per": "Atom",
+            "extent": "[3]"
+          },
+          {
+            "name": "dft_virial",
+            "description": "Virial of the configuration",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "config_type",
+            "description": "Kind of configuration, e.g. liq, amorph, dia",
+            "type": "String",
+            "per": "Configuration"
+          }
+        ]
+      },
+      {
+        "label": "gap-fit",
+        "description": "Fit of the GAP potential; the deposit holds the training database as gp_iter6_sparse9k.xml.xyz, which the fit's command line names si_iter6_database.xyz.",
+        "method-class": "Atomistic",
+        "method": "PIM",
+        "task": "Training",
+        "input": [
+          {
+            "computation-label": "dft-training-data",
+            "role": "Training data"
+          }
+        ],
+        "software": [
+          {
+            "name": "QUIP and GAP",
+            "role": "Simulation code",
+            "revision": "gap_version 1496137870"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "gp_iter6_sparse9k.xml",
+            "description": "The fitted potential, GAP_2017_6_17_60_4_3_56_165, a sum of a Glue repulsive core (repulsive_2b.xml) and the GAP; its sparse points are in the accompanying .sparseX file",
+            "type": "String"
+          }
+        ]
+      }
+    ],
+    "publication": [
+      {
+        "reference": "A. P. Bartók, J. Kermode, N. Bernstein and G. Csányi, Machine learning a general-purpose interatomic potential for silicon, Phys. Rev. X 8, 041048 (2018)",
+        "doi": "https://doi.org/10.1103/PhysRevX.8.041048"
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Apollo - University of Cambridge Repository",
+        "doi": "https://doi.org/10.17863/CAM.65004",
+        "link": "https://www.repository.cam.ac.uk/handle/1810/317974"
+      }
+    ],
+    "related-content": [
+      {
+        "link": "https://doi.org/10.60732/8e9bc5b0",
+        "description": "The training data on ColabFit, Si_PRX_GAP, without the forces"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "GPL-3.0-only",
+        "name": "GNU General Public License v3.0",
+        "link": "https://www.gnu.org/licenses/gpl-3.0.en.html"
+      }
+    ]
+  },
+  "dft": {
+    "settings": [
+      {
+        "computation-label": [
+          "dft-training-data"
+        ],
+        "xc-functional": [
+          {
+            "type": "GGA",
+            "name": "PW91"
+          }
+        ],
+        "core-electron-treatment": {
+          "type": "Frozen core",
+          "pseudopotential-or-paw": [
+            {
+              "name": "Ultrasoft pseudopotential",
+              "species": "Si",
+              "type": "Ultrasoft",
+              "number-of-valence-electrons": 4
+            }
+          ]
+        },
+        "wavefunction-representation": {
+          "type": [
+            "Plane waves"
+          ],
+          "kinetic-energy-cutoff": {
+            "value": 250.0,
+            "unit": "eV"
+          }
+        },
+        "k-point-mesh": {
+          "type": "Regular shifted",
+          "rule": {
+            "type": "Spacing",
+            "value": 0.03,
+            "unit": "1/angstrom",
+            "convention": "Unknown"
+          }
+        },
+        "smearing": {
+          "width": {
+            "value": 0.05,
+            "unit": "eV"
+          }
+        },
+        "comment": [
+          "Finite basis corrections are applied.",
+          "Monkhorst-Pack grids of 0.03 1/angstrom spacing; the paper does not say whether the spacing includes 2pi."
+        ]
+      }
+    ]
+  },
+  "pim": {
+    "settings": [
+      {
+        "computation-label": [
+          "gap-fit"
+        ],
+        "theory-level": "Machine-learned",
+        "model-type": "GAP",
+        "architecture-parameter": [
+          {
+            "name": "descriptor",
+            "value": "SOAP",
+            "type": "string"
+          },
+          {
+            "name": "cutoff",
+            "value": 5.0,
+            "type": "float",
+            "unit": "angstrom"
+          },
+          {
+            "name": "cutoff_transition_width",
+            "value": 1.0,
+            "type": "float",
+            "unit": "angstrom"
+          },
+          {
+            "name": "l_max",
+            "value": 12,
+            "type": "int",
+            "unit": "dimensionless"
+          },
+          {
+            "name": "n_max",
+            "value": 10,
+            "type": "int",
+            "unit": "dimensionless"
+          },
+          {
+            "name": "atom_sigma",
+            "value": 0.5,
+            "type": "float",
+            "unit": "angstrom"
+          },
+          {
+            "name": "zeta",
+            "value": 4,
+            "type": "int",
+            "unit": "dimensionless",
+            "description": "Power of the dot-product kernel"
+          },
+          {
+            "name": "n_sparse",
+            "value": 9000,
+            "type": "int",
+            "unit": "dimensionless",
+            "description": "Sparse points, chosen by CUR"
+          }
+        ],
+        "particle-style": [
+          "Atom"
+        ],
+        "bonding-type": "Reactive",
+        "training": {
+          "training-data": [
+            {
+              "name": "si_iter6_database",
+              "size": 2475,
+              "contents": "Silicon configurations with their DFT energies, forces and virials; each item is a configuration"
+            }
+          ],
+          "training-method": {
+            "training-procedure": "Sparse Gaussian process regression on energies, forces and virials (gap_fit), with a repulsive pair core potential (repulsive_2b.xml, IP Glue) fitted to DFT; the hyperparameters set the kernel scale and the sparse-matrix jitter.",
+            "loss-function": "Energies, forces and virials weighted by regularisation sigmas: 0.001, 0.1 and 0.05 by default; 0.003, 0.15 and 0.2 for liquid; 0.01, 0.2 and 0.4 for amorphous and sp configurations.",
+            "hyperparameter": [
+              {
+                "name": "delta",
+                "value": 3.0,
+                "type": "float",
+                "unit": "eV",
+                "description": "Kernel scale"
+              },
+              {
+                "name": "sparse_jitter",
+                "value": 1e-08,
+                "type": "float",
+                "unit": "dimensionless"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

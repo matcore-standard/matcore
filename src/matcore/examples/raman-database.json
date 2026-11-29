@@ -1,0 +1,293 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-raman-database",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "Mohammad Bagheri",
+        "affiliation": [
+          {
+            "name": "Microelectronics Research Unit, Faculty of Information Technology and Electrical Engineering, University of Oulu, Oulu, FIN-90014, Finland"
+          }
+        ]
+      },
+      {
+        "name": "Hannu-Pekka Komsa",
+        "affiliation": [
+          {
+            "name": "Microelectronics Research Unit, Faculty of Information Technology and Electrical Engineering, University of Oulu, Oulu, FIN-90014, Finland"
+          }
+        ]
+      }
+    ],
+    "title": "High-throughput computation of Raman spectra from first principles",
+    "creation-date": "2024-08-05",
+    "description": "A database of Raman tensors, vibrational information and selected properties of 5099 materials, computed with an optimized high-throughput workflow from first principles, from which Raman spectra can be simulated. It builds on the force constants of Atsushi Togo's Phonon database. Version 2 of the record, an updated JSON file of version 1.",
+    "structure": [
+      {
+        "label": "phonondb-materials",
+        "description": "Ordered bulk crystals from the Phonon database, which holds non-metallic, non-magnetic, non-triclinic materials, prescreened for a Raman-active mode, no imaginary frequency at Gamma, an energy above the hull below 0.1 eV/atom and a band gap above 0.5 eV (both from Materials Project); calculated in order of increasing number of atoms in the primitive cell. Primitive cells are used.",
+        "population": {
+          "count": 5099,
+          "form": "Bulk"
+        }
+      }
+    ],
+    "computation": [
+      {
+        "label": "gamma-modes",
+        "description": "Frequencies, eigenvectors and irreducible representations at Gamma from the Phonon database's force constants, in the primitive cell, without non-analytic corrections.",
+        "method-class": "Post-processing",
+        "method": "DP",
+        "task": "Property calculation",
+        "structure-label": [
+          "phonondb-materials"
+        ],
+        "input": [
+          {
+            "dataset": "http://phonondb.mtl.kyoto-u.ac.jp/",
+            "role": "Source data"
+          }
+        ],
+        "software": [
+          {
+            "name": "Phonopy",
+            "role": "Calculation method"
+          }
+        ]
+      },
+      {
+        "label": "dielectric",
+        "description": "Electronic (clamped-ion) dielectric tensors of the optimized structure and of structures displaced along each Raman-active or possibly active mode, in both directions; a calculation would be stopped if a force exceeded 0.001 eV/angstrom on the optimized structure, which did not happen.",
+        "method-class": "Electronic",
+        "method": "DFT",
+        "task": "Property calculation",
+        "structure-label": [
+          "phonondb-materials"
+        ],
+        "input": [
+          {
+            "dataset": "http://phonondb.mtl.kyoto-u.ac.jp/",
+            "role": "Initial configuration"
+          },
+          {
+            "computation-label": "gamma-modes",
+            "role": "Source data"
+          }
+        ],
+        "software": [
+          {
+            "name": "VASP",
+            "role": "Simulation code"
+          },
+          {
+            "name": "Atomate",
+            "role": "Workflow framework",
+            "description": "With FireWorks and Custodian; the version used has a corrected eigenvector normalization"
+          }
+        ]
+      },
+      {
+        "label": "raman-tensors",
+        "method-class": "Post-processing",
+        "method": "DP",
+        "task": "Property calculation",
+        "structure-label": [
+          "phonondb-materials"
+        ],
+        "input": [
+          {
+            "computation-label": "dielectric",
+            "role": "Source data"
+          },
+          {
+            "computation-label": "gamma-modes",
+            "role": "Source data"
+          },
+          {
+            "dataset": "https://materialsproject.org",
+            "role": "Source data"
+          }
+        ],
+        "software": [
+          {
+            "name": "Atomate",
+            "role": "Workflow framework"
+          },
+          {
+            "name": "ASE",
+            "role": "Script",
+            "description": "Database tools that collect the results"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "raman_tensors",
+            "description": "Raman tensor of each mode",
+            "type": "Float",
+            "per": "Structure"
+          },
+          {
+            "name": "frequencies_cm",
+            "description": "Gamma-point frequencies in cm^-1, which Annex U does not list",
+            "type": "Float",
+            "unit": "x-gnu:1/cm",
+            "per": "Structure"
+          },
+          {
+            "name": "eigenvec",
+            "description": "Gamma-point eigenvectors, from the Phonon database",
+            "type": "Float",
+            "per": "Structure"
+          },
+          {
+            "name": "born",
+            "description": "Born effective charges, from the Phonon database",
+            "type": "Float",
+            "unit": "e",
+            "per": "Structure"
+          },
+          {
+            "name": "Ramanactive",
+            "description": "Raman activity of each mode: 1, 0, or -1 when unknown",
+            "type": "Integer",
+            "per": "Structure"
+          },
+          {
+            "name": "diel",
+            "description": "Electronic dielectric tensor",
+            "type": "Float",
+            "per": "Structure"
+          },
+          {
+            "name": "bandgap",
+            "description": "Band gap",
+            "type": "Float",
+            "per": "Structure"
+          },
+          {
+            "name": "mp_e_above_hull",
+            "description": "Energy above the convex hull, from Materials Project",
+            "type": "Float",
+            "unit": "eV",
+            "per": "Structure"
+          },
+          {
+            "name": "mpid",
+            "description": "Materials Project identifier",
+            "type": "String",
+            "per": "Structure"
+          }
+        ]
+      }
+    ],
+    "publication": [
+      {
+        "reference": "M. Bagheri and H.-P. Komsa, High-throughput computation of Raman spectra from first principles, Scientific Data 10, 80 (2023)",
+        "doi": "https://doi.org/10.1038/s41597-023-01988-5"
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Materials Cloud Archive",
+        "doi": "https://doi.org/10.24435/materialscloud:pg-h3",
+        "link": "https://archive.materialscloud.org/records/0m9r0-g3486"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "dft": {
+    "settings": [
+      {
+        "computation-label": [
+          "dielectric"
+        ],
+        "xc-functional": [
+          {
+            "type": "GGA",
+            "name": "PBEsol"
+          }
+        ],
+        "core-electron-treatment": {
+          "type": "Frozen core"
+        },
+        "wavefunction-representation": {
+          "type": [
+            "Plane waves"
+          ]
+        },
+        "k-point-mesh": {
+          "type": "Regular gamma-centered"
+        },
+        "comment": [
+          "PAW setups and the other parameters are those of the Phonon database; the plane-wave cutoff is 1.3 times the largest cutoff of the PAW setups of each material.",
+          "The k-point mesh follows VASP's length parameter Rk, N_i = max(1, Rk|b_i| + 0.5): Rk = 20 for band gaps above 2 eV, 30 for 1 to 2 eV and 40 below 1 eV."
+        ]
+      }
+    ]
+  },
+  "derived": {
+    "settings": [
+      {
+        "computation-label": [
+          "gamma-modes"
+        ],
+        "derived-property": [
+          {
+            "type": "Vibrational",
+            "name": "Gamma-point phonon modes",
+            "description": "Frequencies, eigenvectors and irreducible representations at Gamma",
+            "procedure": "Diagonalization of the dynamical matrix at Gamma built from the Phonon database's force constants, with Phonopy."
+          }
+        ]
+      },
+      {
+        "computation-label": [
+          "raman-tensors"
+        ],
+        "derived-property": [
+          {
+            "type": "Spectroscopy, vibrational",
+            "name": "Raman tensors",
+            "description": "Raman tensor of each Raman-active or possibly active mode, from which a powder Raman spectrum is simulated",
+            "procedure": "Placzek approximation: the derivative of the electronic susceptibility along each mode's mass-scaled, normalized eigenvector, by central finite differences of the dielectric tensors displaced by the step given below. Known inactive and acoustic modes are skipped.",
+            "calculation-parameter": [
+              {
+                "name": "displacement",
+                "value": 0.005,
+                "type": "float",
+                "unit": "angstrom",
+                "description": "Finite-difference step along the normalized eigenvector"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

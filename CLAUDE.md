@@ -226,6 +226,21 @@ validates the examples in CI (status step 7).
   computation for the fluxes and RDFs; integrator Unknown). Not used, being unverified by the session: the search's
   reports that the copper archive lacks dataset_kappa.csv and holds NVT equilibration runs, and the NaCl paper's spin
   and time-step statements. PROPOSED, NOT DECIDED: the unit Ry/bohr in Annex U (Force), which Quantum ESPRESSO prints.
+  Decided by the human 2026-11-29: the amorphous-metal quench (figshare 6273170) is dropped, its dataset holding only
+  the article's figures and no potential or MD settings, so nine examples; the Raman record takes its settings from
+  its open-access Scientific Data paper (10.1038/s41597-023-01988-5). [in progress, branch matcore-examples-3,
+  committed, awaiting the human's push] PR 3, the last four: gc-cu-nb-interface.json (illustrative, Kurdjumov-Sachs Cu(111)/Nb(110) with each
+  side's plane and direction); ml-wyformer-generation.json (the README's official chain: WyFormer, DiffCSP++, CHGNet
+  pre-relaxation, DFT via atomate2's MPGGADoubleRelaxStaticMaker, energy above hull against matbench-discovery's
+  phase diagram as an input dataset; no versions stated; no dft block, its settings not being stated);
+  raman-database.json (population of 5099; Phonopy Gamma modes from the Phonon database as an input dataset, VASP
+  PBEsol dielectric tensors at displaced structures, DP Raman tensors by Atomate; the Rk k-mesh rule in comment;
+  frequencies in cm^-1 as x-gnu:1/cm); pim-training-si-gap.json (the Cambridge deposit: CASTEP PW91 single points,
+  2475 configurations, and the GAP fit as PIM Training with SOAP architecture parameters and the regularisation
+  from the potential file's command line; DFT settings from the PRX paper; the k-spacing's 2pi convention Unknown;
+  the deposit's single author as creator, the paper's other authors as contributors; licence GPL-3.0-only as the
+  existing minimal example gives it, the deposit saying only "GNU General Public License v3.0"). PROPOSED, NOT
+  DECIDED: the unit 1/cm (wavenumber) in Annex U.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
