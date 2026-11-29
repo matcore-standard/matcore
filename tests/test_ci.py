@@ -15,3 +15,12 @@ def test_deploys_wait_for_one_another_and_none_is_dropped():
     assert c['group'] == "${{ github.event_name == 'push' && 'deploy-gh-pages' || github.run_id }}"
     assert c['cancel-in-progress'] is False
     assert c['queue'] == 'max'
+
+
+def test_every_run_tests_the_package_and_the_standard():
+    """A pull request is merged on CI's word, so CI runs the test suite, which covers the standard's rules and the
+    matcore package (0089, Consequences), before anything is built or deployed."""
+    steps = [s.get('run', '') for s in
+             yaml.safe_load((ROOT / '.github/workflows/ci.yml').read_text())['jobs']['validate-and-build']['steps']]
+    tests = steps.index('uv run pytest -q')
+    assert tests < steps.index('uv run python scripts/build_docs.py')
