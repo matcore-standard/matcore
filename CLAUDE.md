@@ -2224,9 +2224,16 @@ record or marked PROPOSED, NOT DECIDED.
    dropped; record 6's frame sampling goes in selection, not description; record 1's rule › convention is Unknown
    (C12). With them, the updates from this round (access restricted, included-quantity, conditions as a list, Unknown
    formulas in records 5 and 6, dft-evaluation's Unknown task valid under P2). All items of the second assessment are
-   decided. Ruling 0087 drafted (docs/decisions/0087-matterstack-second-assessment.md), awaiting the human's approval
-   to commit on main; the reply to Matterstack drafted in the session scratchpad; then the 0.10.0 PRs listed in 0087's
-   consequences.
+   decided. Ruling 0087 (docs/decisions/0087-matterstack-second-assessment.md) committed on main (87e51d0); the reply
+   to Matterstack (sent to the human to forward); then the 0.10.0 PRs listed in 0087's consequences.
+   Matterstack's answer to that reply (MESSAGE_TO_MATCORE_AGENT_3.md in the same folder), reviewed with the human
+   2026-11-29: every decision accepted apart from two, decided by the human and written as 0087's amendment of
+   2026-11-29: (1) P3, a `conditions` entry is a distinct set of imposed values, not a run (runs with the same values
+   share one entry; e.g. 100 structures at 300 K and 600 K give two entries), the note on conditions reworded as the
+   amendment gives; (2) A17, a stored field belongs to the computation that produced its value: source_uri and
+   source_structure_index (a generated structure's file and position) are included quantities of the generating
+   computation, not of the DFT computation that took the structure; item 12 reads "produced it". Matterstack asks for
+   notice when v0.10.0 is tagged. The amendment awaits the human's approval to commit on main.
 7. [done, PR #140 merged 2026-11-22: §1.4 and the generated JSON Schema] Define, as a section of the standard, the
    serialization requirements that any format must
    satisfy (not a specific format). Provide example instances in examples/ in at least one
