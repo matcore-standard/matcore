@@ -177,6 +177,13 @@ validates the examples in CI (status step 7).
 - A release commit also copies the release whole into the package: schema/*.yaml to src/matcore/releases/X.Y.Z/schema/
   and docs/standard/matcore.schema.json to src/matcore/releases/X.Y.Z/; tests/test_package.py fails otherwise (0089
   item 3, amended 2026-11-29).
+- The matcore package is released apart from the standard (0089 item 2, 0085): its version in pyproject.toml is set
+  in a pull request; the human then tags main `matcore-vX.Y.Z` and pushes the tag; .github/workflows/publish-package.yml
+  checks that the tag names the version, runs the tests, builds, and uploads to PyPI by trusted publishing once the
+  human approves the deploy in the GitHub environment `pypi`. A `matcore-v` tag never deploys the site (ci.yml runs on
+  `v*` tags). One-time setup by the human, not yet done: a PyPI pending publisher (project matcore, owner
+  matcore-standard, repository matcore, workflow publish-package.yml, environment pypi; it does not reserve the name)
+  and the GitHub environment `pypi` with the human as required reviewer.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -2427,6 +2434,16 @@ record or marked PROPOSED, NOT DECIDED.
    stand-in program). Checked on Matterstack's six records (0.10.0, read only): no errors or warnings, 64 Unknown notes.
    The GNU Units manual (edition 2.25) states no exit status for an unknown unit, so an expression is accepted only
    when it converts to itself with factor 1.
+   [in progress, branch matcore-publish, committed, awaiting the human's push] (3): .github/workflows/publish-package.yml (build job: the tag
+   matches `uv version --short`, the tests, uv build; publish job: environment pypi, id-token: write only there,
+   pypa/gh-action-pypi-publish@release/v1, as PyPI's trusted-publishing documentation gives it, read 2026-11-29);
+   pyproject.toml (readme src/matcore/README.md, license "Apache-2.0 AND CC-BY-4.0" since the package bundles the
+   standard's CC BY 4.0 files, license-files LICENSE, LICENSE-CC-BY-4.0, NOTICE; [project.urls] Homepage
+   https://matcore.org, decided by the human 2026-11-29: matcore.org still serves the old site and will point to the
+   GitHub Pages site once the viewer is deployed); src/matcore/README.md (new; its Licences section, decided by the
+   human: all code Apache-2.0, the bundled releases of the standard data under CC BY 4.0); tests/test_publish.py
+   (new). The wheel
+   passes twine check (twine fetched by uvx without asking first; the human was told).
     of this one at every step, so that a session that ends without warning can be resumed where
     it left off: each ruling as it is made, each open question as it is raised (as PROPOSED, NOT
     DECIDED), and the state of the work in progress (the branch, whether it is committed, pushed

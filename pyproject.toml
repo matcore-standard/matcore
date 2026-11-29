@@ -2,8 +2,14 @@
 name = "matcore"
 version = "0.1.0"
 description = "Tools for MatCore metadata records of computational materials science datasets"
+readme = "src/matcore/README.md"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-CC-BY-4.0", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = ["pyyaml>=6", "jsonschema[format-nongpl]>=4.20"]
+
+[project.urls]
+Homepage = "https://matcore.org"
 
 [project.scripts]
 matcore = "matcore.cli:main"
