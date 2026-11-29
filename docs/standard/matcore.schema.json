@@ -56,7 +56,10 @@
       "standard-link": {
        "description": "A URI for the schema of that version of the standard.",
        "type": "string",
-       "format": "uri"
+       "format": "uri",
+       "not": {
+        "const": "Unknown"
+       }
       },
       "id": {
        "description": "An identifier of the dataset, the same for all its versions.",
@@ -370,7 +373,10 @@
     },
     "disclaimer": {
      "description": "A statement of applicability provided by the creator(s) informing users of the intended use and/or limitations of this dataset.",
-     "type": "string"
+     "type": "string",
+     "not": {
+      "const": "Unknown"
+     }
     },
     "structure": {
      "type": "array",
@@ -385,7 +391,10 @@
        },
        "description": {
         "description": "An explanation of the structure as a whole, e.g. the stacking order of its layers, the number of periods of a superlattice, or how its components meet.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "material-component": {
         "type": "array",
@@ -484,7 +493,10 @@
           },
           "role": {
            "description": "The part the component plays in the structure.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "fraction": {
            "type": "array",
@@ -500,7 +512,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -517,21 +532,33 @@
            "type": "array",
            "items": {
             "description": "A phase of the material.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "minItems": 1
           },
           "magnetic-order": {
            "description": "The arrangement of the magnetic moments in the material component as modeled.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "description": {
            "description": "An explanation of the nature of the material, e.g. a crystal structure designation, a chemical formula for a molecule, etc.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "microstructure": {
            "description": "For a solid state phase, a description of the arrangement of phases, grains and defects in the material.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "orientation": {
            "description": "The crystallographic orientation of the component at a surface or an interface, in its conventional cell.",
@@ -559,7 +586,10 @@
              "type": "array",
              "items": {
               "description": "The atomic layer of the component at the surface or interface, named by its composition.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "minItems": 1
             }
@@ -597,7 +627,10 @@
           "type": "array",
           "items": {
            "description": "A chemical element present in at least one structure of the population.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "minItems": 1
          },
@@ -614,7 +647,10 @@
             },
             "qualifier": {
              "description": "What the value represents.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -640,7 +676,10 @@
             },
             "qualifier": {
              "description": "What the value represents.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -655,7 +694,10 @@
          },
          "form": {
           "description": "The geometric form shared by the structures of the population.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [
@@ -668,7 +710,10 @@
        },
        "orientation-relationship": {
         "description": "The named orientation relationship between the components that meet at an interface.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [
@@ -677,7 +722,19 @@
       "patternProperties": {
        "^x-": {}
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "oneOf": [
+       {
+        "required": [
+         "material-component"
+        ]
+       },
+       {
+        "required": [
+         "population"
+        ]
+       }
+      ]
      },
      "minItems": 1
     },
@@ -694,7 +751,10 @@
        },
        "description": {
         "description": "An explanation of the computation that its other properties do not capture, e.g. the protocol of a search.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "method-class": {
         "description": "The general category to which the computational technique belongs.",
@@ -712,7 +772,10 @@
         "type": "array",
         "items": {
          "description": "The label of a structure modeled by this computation.",
-         "type": "string"
+         "type": "string",
+         "not": {
+          "const": "Unknown"
+         }
         },
         "minItems": 1
        },
@@ -724,7 +787,10 @@
          "properties": {
           "computation-label": {
            "description": "The label of that computation.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "dataset": {
            "description": "A URI of the dataset the input comes from, e.g. its DOI or the address of its MatCore record.",
@@ -742,7 +808,19 @@
          "patternProperties": {
           "^x-": {}
          },
-         "additionalProperties": false
+         "additionalProperties": false,
+         "anyOf": [
+          {
+           "required": [
+            "computation-label"
+           ]
+          },
+          {
+           "required": [
+            "dataset"
+           ]
+          }
+         ]
         },
         "minItems": 1
        },
@@ -762,15 +840,24 @@
             },
             "system-openness": {
              "description": "What the system exchanges with its surroundings.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "time-dependence": {
              "description": "How the imposed conditions change during the simulation.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "spatial-uniformity": {
              "description": "How the imposed conditions vary across the system.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -783,7 +870,10 @@
           },
           "description": {
            "description": "Explanatory text clarifying the simulation type, and how any condition varies in space or time, e.g. a temperature ramp, a thermostat applied to part of the system, or a composition set by chemical potentials. For a condition that varies, it states how, e.g. the shape of a ramp or the region a value applies to.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "number-of-particles": {
            "type": "array",
@@ -797,7 +887,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -808,7 +901,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "net-charge": {
            "type": "array",
@@ -829,7 +1008,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -841,7 +1023,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "volume": {
            "type": "array",
@@ -864,7 +1132,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -876,7 +1147,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "mass-density": {
            "type": "array",
@@ -897,7 +1254,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -909,7 +1269,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "cell": {
            "type": "array",
@@ -943,7 +1389,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -955,7 +1404,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "cell-reference": {
            "type": "array",
@@ -989,7 +1524,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1001,7 +1539,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "cell-periodicity": {
            "description": "Whether periodic boundary conditions are applied along each cell vector, for both cell and cell-reference.",
@@ -1030,7 +1654,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1042,7 +1669,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "stress": {
            "type": "array",
@@ -1071,7 +1784,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1083,7 +1799,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "strain": {
            "type": "array",
@@ -1102,7 +1904,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1113,7 +1918,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "strain-rate": {
            "type": "array",
@@ -1139,7 +2030,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1151,7 +2045,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "heat-flux": {
            "type": "array",
@@ -1176,7 +2156,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1188,7 +2171,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "temperature-gradient": {
            "type": "array",
@@ -1214,7 +2283,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1226,7 +2298,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "electric-field": {
            "type": "array",
@@ -1252,7 +2410,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1264,7 +2425,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "magnetic-field": {
            "type": "array",
@@ -1289,7 +2536,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1301,7 +2551,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "body-force": {
            "type": "array",
@@ -1326,7 +2662,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1338,7 +2677,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "electrode-potential": {
            "type": "array",
@@ -1362,7 +2787,10 @@
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1375,7 +2803,93 @@
             },
             "additionalProperties": false
            },
-           "minItems": 1
+           "minItems": 1,
+           "allOf": [
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Average"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Final"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Initial"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Maximum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "contains": {
+              "required": [
+               "qualifier"
+              ],
+              "properties": {
+               "qualifier": {
+                "const": "Minimum"
+               }
+              }
+             },
+             "minContains": 0,
+             "maxContains": 1
+            },
+            {
+             "if": {
+              "contains": {
+               "not": {
+                "required": [
+                 "qualifier"
+                ]
+               }
+              }
+             },
+             "then": {
+              "maxItems": 1
+             }
+            }
+           ]
           },
           "chemical-potential": {
            "type": "array",
@@ -1403,11 +2917,17 @@
              },
              "relative-to": {
               "description": "A second species, when the value is the difference between the chemical potentials of species and of this one.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "qualifier": {
               "description": "What the value represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1445,24 +2965,39 @@
           },
           "role": {
            "description": "The part this software played in the calculations.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "description": {
            "description": "What this software did in the calculations.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "version": {
            "description": "The version of the software package.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "link": {
            "description": "A URI for the software, e.g. its source repository or home page.",
            "type": "string",
-           "format": "uri"
+           "format": "uri",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "revision": {
            "description": "A tag or commit in the repository given in link.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "identifier": {
            "type": "array",
@@ -1502,11 +3037,17 @@
              },
              "version": {
               "description": "The version of the component.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "role": {
               "description": "The kind of component.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -1521,7 +3062,10 @@
           },
           "build-options": {
            "description": "The options the software was built or run with that can change its results, e.g. compiler flags or enabled features.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "file": {
            "type": "array",
@@ -1539,16 +3083,25 @@
              },
              "contents": {
               "description": "The contents of the file: its text, or its bytes encoded as given in encoding. Not required in case a link to the file is provided instead.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "encoding": {
               "description": "How contents is encoded.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "link": {
               "description": "A URI pointing to a permanent location of the file online.",
               "type": "string",
-              "format": "uri"
+              "format": "uri",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "checksum": {
               "type": "array",
@@ -1613,7 +3166,10 @@
           },
           "description": {
            "description": "What the quantity is.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "unit": {
            "description": "The unit in which the quantity is stored.",
@@ -1701,23 +3257,38 @@
           },
           "extent": {
            "description": "The shape of one value, in the notation of §1.3.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "type": {
            "description": "The data type of the stored values.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "per": {
            "description": "What each value belongs to.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "normalized-by": {
            "description": "What each value is divided by.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "convention": {
            "description": "Conventions the values follow, e.g. their sign, ordering or normalization.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           }
          },
          "required": [
@@ -1732,7 +3303,10 @@
        },
        "selection": {
         "description": "How the results kept in the dataset were chosen from those the computation produced.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [
@@ -1762,12 +3336,18 @@
        "doi": {
         "description": "The digital object identifier (DOI) for the source.",
         "type": "string",
-        "pattern": "https://doi\\.org/10\\.[^/]+/.+"
+        "pattern": "https://doi\\.org/10\\.[^/]+/.+",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "link": {
         "description": "A URI pointing to a permanent location of the source.",
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [
@@ -1788,12 +3368,18 @@
       "properties": {
        "repository": {
         "description": "The name of the repository.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "doi": {
         "description": "The digital object identifier (DOI) of the dataset in the repository.",
         "type": "string",
-        "pattern": "https://doi\\.org/10\\.[^/]+/.+"
+        "pattern": "https://doi\\.org/10\\.[^/]+/.+",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "link": {
         "description": "A URI pointing to the dataset in the repository.",
@@ -1819,7 +3405,10 @@
       "properties": {
        "award-title": {
         "description": "Name of the grant that provided funding to generate the dataset.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "funder": {
         "description": "The funding agency that provided money and/or resources to generate the dataset.",
@@ -1862,7 +3451,10 @@
        },
        "award-number": {
         "description": "A funder identifier for the grant.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [
@@ -1888,7 +3480,10 @@
        },
        "description": {
         "description": "Explanation of the relationship between the related content and the current dataset.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [
@@ -2008,7 +3603,10 @@
        },
        "comment": {
         "description": "Explanation for the change in provenance.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "file": {
         "type": "array",
@@ -2084,16 +3682,25 @@
        },
        "name": {
         "description": "The full name of the license.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "link": {
         "description": "A URI pointing to the full text of the license.",
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "applies-to": {
         "description": "The part of the dataset the license covers, when the dataset has more than one license, e.g. the data or the code.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [
@@ -2157,11 +3764,17 @@
          },
          "designation": {
           "description": "The regime's own label for the data, e.g. a United States Munitions List category, an export control classification number or a CUI category.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "description": {
           "description": "What the restriction requires.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [
@@ -2229,11 +3842,17 @@
           },
           "name": {
            "description": "The exchange-correlation functional as the author names it.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "description": {
            "description": "Explanatory text providing more information about the type of the exchange-correlation method used including any relevant identifying information.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "normalization": {
            "description": "The functional decomposed into the components of a community library, which names the components.",
@@ -2365,7 +3984,10 @@
              },
              "description": {
               "description": "An explanation of the meaning, source, or purpose of the parameter.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "type": {
               "enum": [
@@ -2509,7 +4131,10 @@
             },
             "description": {
              "description": "Explanatory text about the pseudopotential or PAW dataset including any relevant identifying information.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "number-of-valence-electrons": {
              "description": "The number of electrons treated explicitly.",
@@ -2518,16 +4143,25 @@
             },
             "repository": {
              "description": "The database from which the pseudopotential or PAW dataset was obtained.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "version": {
              "description": "The version of the pseudopotential or PAW dataset.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "doi": {
              "description": "The digital object identifier (DOI) for the pseudopotential or PAW dataset.",
              "type": "string",
-             "pattern": "https://doi\\.org/10\\.[^/]+/.+"
+             "pattern": "https://doi\\.org/10\\.[^/]+/.+",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "file": {
              "description": "The pseudopotential or PAW dataset file, with its checksums.",
@@ -2576,7 +4210,10 @@
             },
             "unique-identifier": {
              "description": "A token other than a checksum that identifies the pseudopotential or PAW dataset, such as a label or code assigned by the library that distributes it.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -2627,22 +4264,34 @@
              "type": "array",
              "items": {
               "description": "The element or user-defined species this basis set is for, as written in a material component's formula.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "minItems": 1
             },
             "repository": {
              "description": "The database from which the atom-centered basis set was obtained.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "version": {
              "description": "The version of the atom-centered basis set.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "doi": {
              "description": "The digital object identifier (DOI) for the atom-centered basis set.",
              "type": "string",
-             "pattern": "https://doi\\.org/10\\.[^/]+/.+"
+             "pattern": "https://doi\\.org/10\\.[^/]+/.+",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "file": {
              "description": "The atom-centered basis set file, with its checksums.",
@@ -2691,7 +4340,10 @@
             },
             "unique-identifier": {
              "description": "A token other than a checksum that identifies the atom-centered basis set, such as a label or code assigned by the library that distributes it.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -2780,7 +4432,10 @@
         "type": "array",
         "items": {
          "description": "Additional phenomena included beyond the standard DFT calculation.",
-         "type": "string"
+         "type": "string",
+         "not": {
+          "const": "Unknown"
+         }
         },
         "minItems": 1
        },
@@ -2968,7 +4623,13 @@
         "patternProperties": {
          "^x-": {}
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "not": {
+         "required": [
+          "number-of-points",
+          "rule"
+         ]
+        }
        },
        "smearing": {
         "description": "The method of assigning fractional occupations to electronic states near the Fermi level, and its parameters.",
@@ -2976,7 +4637,10 @@
         "properties": {
          "type": {
           "description": "The choice of method for assigning fractional occupancies of electronic states and/or facilitating reciprocal space integrations.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "width": {
           "description": "A parameter that controls the broadening of the electron energy levels near the Fermi level.",
@@ -3112,7 +4776,10 @@
             },
             "description": {
              "description": "An explanation of the meaning, source, or purpose of the parameter.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "type": {
              "enum": [
@@ -3230,13 +4897,19 @@
         "properties": {
          "method-density": {
           "description": "The self-consistent field mixing and/or extrapolation scheme for the iterative solution of the Kohn-Sham equations.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "method-diagonalization": {
           "type": "array",
           "items": {
            "description": "The method used to obtain the Kohn-Sham orbitals at each step of the self-consistent loop.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "minItems": 1
          },
@@ -3446,7 +5119,10 @@
         "type": "array",
         "items": {
          "description": "Additional information on the DFT calculation. For example, non-self-consistent constraints, such as details about imposed state occupation or moment freezing.",
-         "type": "string"
+         "type": "string",
+         "not": {
+          "const": "Unknown"
+         }
         },
         "minItems": 1
        }
@@ -3503,7 +5179,10 @@
         "type": "array",
         "items": {
          "description": "A quantity the model gives for a configuration.",
-         "type": "string"
+         "type": "string",
+         "not": {
+          "const": "Unknown"
+         }
         },
         "minItems": 1
        },
@@ -3612,7 +5291,10 @@
           },
           "description": {
            "description": "An explanation of the meaning, source, or purpose of the architecture parameter.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "type": {
            "enum": [
@@ -3749,15 +5431,24 @@
           },
           "electrostatic-summation": {
            "description": "Method used to compute the electrostatic interactions between the charges.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "electric-dipole": {
            "description": "Attribute specifying the type of interaction associated with the local electric dipoles associated with particles.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "electric-dipole-variability": {
            "description": "Attribute specifying the method for dynamically varying the local electric dipoles associated with discrete entities.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           }
          },
          "required": [
@@ -3784,7 +5475,10 @@
           },
           "magnetic-dipole": {
            "description": "Attribute specifying the type of interaction (spin Hamiltonian) between the magnetic dipoles associated with particles.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           }
          },
          "required": [
@@ -3817,7 +5511,10 @@
             },
             "source": {
              "description": "Location from which the training data was obtained.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "size": {
              "description": "Number of items in the training dataset.",
@@ -3826,23 +5523,38 @@
             },
             "data-preprocessing": {
              "description": "Approach used for preliminary refining of raw, unformatted, or incomplete information into a structured and clean state suitable for modeling or analysis.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "missing-data": {
              "description": "Documentation of incomplete, null, or unrecorded entries within a feature set that hinder algorithm training.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "missing-data-strategy": {
              "description": "Approach used for filling in or removing blank, null, or unknown entries in a dataset.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "outlier-handling": {
              "description": "Approach to identifying and addressing extreme observations that deviate significantly from the general distribution to ensure they do not disproportionately skew model training.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "dataset-split": {
              "description": "A description of how information used to train the interatomic model was divided into subsets as part of the training process.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -3866,7 +5578,10 @@
            },
            "loss-function": {
             "description": "The quantities fitted in training and how they are weighted.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "hyperparameter": {
             "type": "array",
@@ -3973,7 +5688,10 @@
               },
               "description": {
                "description": "An explanation of the meaning, source, or purpose of the hyperparameter.",
-               "type": "string"
+               "type": "string",
+               "not": {
+                "const": "Unknown"
+               }
               },
               "type": {
                "enum": [
@@ -4080,7 +5798,10 @@
            },
            "transfer-learning": {
             "description": "Method used to migrate knowledge from previously mastered objectives to accelerate proficiency for the current training.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            }
           },
           "required": [
@@ -4211,7 +5932,10 @@
               },
               "normalized-by": {
                "description": "What each value is divided by.",
-               "type": "string"
+               "type": "string",
+               "not": {
+                "const": "Unknown"
+               }
               }
              },
              "required": [
@@ -4230,11 +5954,17 @@
            },
            "uncertainty-quantification": {
             "description": "The method or process used to identify and measure the range of possible outcomes to assess the reliability of interatomic model predictions.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "applicability-domain": {
             "description": "Where the inputs the model is applied to lie relative to its training data.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            }
           },
           "required": [
@@ -4304,7 +6034,10 @@
        },
        "description": {
         "description": "Further information on the algorithms of these settings, e.g. the variant used, and an explanation of their computation-parameter entries.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "computation-parameter": {
         "type": "array",
@@ -4411,7 +6144,10 @@
           },
           "description": {
            "description": "An explanation of the meaning, source, or purpose of the computation parameter.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "type": {
            "enum": [
@@ -4518,7 +6254,10 @@
        },
        "initialization": {
         "description": "Information on the conditions set at the start of the simulation.",
-        "type": "string"
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        },
        "thermodynamic-constraint": {
         "type": "array",
@@ -4538,13 +6277,19 @@
            "type": "array",
            "items": {
             "description": "The name of the approach used to impose the constraint.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "minItems": 1
           },
           "description": {
            "description": "Explanatory text about the constraint and method used to impose it.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "td-parameter": {
            "type": "array",
@@ -4651,7 +6396,10 @@
              },
              "description": {
               "description": "An explanation of the meaning, source, or purpose of the thermodynamic constraint parameter.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "type": {
               "enum": [
@@ -4784,7 +6532,10 @@
           },
           "description": {
            "description": "Explanatory text about the constraint or potential: its form, the variant used, and the role of each `computation-parameter` entry it uses, e.g. a spring constant or an indenter's radius and speed.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           }
          },
          "required": [
@@ -4897,11 +6648,17 @@
          },
          "atom-centered-basis-set": {
           "description": "For a code using basis functions centered on atoms, the name of the basis set.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "frequency": {
           "description": "The method used to handle the frequency dependence of the Green's function, the screened Coulomb interaction, and their product.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "response-basis-size": {
           "description": "For sum-over-states methods, the number of bands used in the sum. For linear-response methods, the number of dielectric eigenvalues.",
@@ -4910,7 +6667,10 @@
          },
          "band-terminator": {
           "description": "The method used to approximate the contribution of the bands left out of the sum over states of the polarizability.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "q-points": {
           "description": "Brillouin zone grid used for sampling the dielectric matrix.",
@@ -4924,7 +6684,10 @@
          },
          "coulomb-truncation": {
           "description": "Method used to eliminate long-range Coulomb interactions between periodic replicas in supercell calculations.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [
@@ -4956,7 +6719,10 @@
          },
          "band-terminator": {
           "description": "The method used to approximate the contribution of the bands left out of the sum over states of the self-energy.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [],
@@ -5000,11 +6766,17 @@
          },
          "exciton-multiplicity": {
           "description": "Specification whether the BSE calculation is performed for singlet or triplet excitons.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "diagonalization": {
           "description": "Approximation method used to diagonalize the BSE Hamiltonian.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "number-lowest-eigenvalues": {
           "description": "Number of lowest eigenvalues computed by solving the BSE Hamiltonian.",
@@ -5076,7 +6848,10 @@
          },
          "description": {
           "description": "Explanation of the machine learning task performed.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [
@@ -5107,13 +6882,19 @@
           "type": "array",
           "items": {
            "description": "Information provided to the machine learning method.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "minItems": 1
          },
          "model-architecture": {
           "description": "A description of the network topology used by the specified algorithm.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "architecture-parameter": {
           "type": "array",
@@ -5220,7 +7001,10 @@
             },
             "description": {
              "description": "An explanation of the meaning, source, or purpose of the architecture parameter.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "type": {
              "enum": [
@@ -5346,7 +7130,10 @@
             },
             "source": {
              "description": "Location from which the training data was obtained.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "size": {
              "description": "Number of items in the training dataset.",
@@ -5355,23 +7142,38 @@
             },
             "data-preprocessing": {
              "description": "Approach used for preliminary refining of raw, unformatted, or incomplete information into a structured and clean state suitable for modeling or analysis.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "missing-data": {
              "description": "Documentation of incomplete, null, or unrecorded entries within a feature set that hinder algorithm training.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "missing-data-strategy": {
              "description": "Approach used for filling in or removing blank, null, or unknown entries in a dataset.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "outlier-handling": {
              "description": "Approach to identifying and addressing extreme observations that deviate significantly from the general distribution to ensure they do not disproportionately skew model training.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "dataset-split": {
              "description": "A description of how information used to train the machine learning model was divided into subsets as part of the training process.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -5395,7 +7197,10 @@
            },
            "loss-function": {
             "description": "The quantities fitted in training and how they are weighted.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "hyperparameter": {
             "type": "array",
@@ -5502,7 +7307,10 @@
               },
               "description": {
                "description": "An explanation of the meaning, source, or purpose of the hyperparameter.",
-               "type": "string"
+               "type": "string",
+               "not": {
+                "const": "Unknown"
+               }
               },
               "type": {
                "enum": [
@@ -5609,7 +7417,10 @@
            },
            "transfer-learning": {
             "description": "Method used to migrate knowledge from previously mastered objectives to accelerate proficiency for the current machine learning task.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            }
           },
           "required": [
@@ -5740,7 +7551,10 @@
               },
               "normalized-by": {
                "description": "What each value is divided by.",
-               "type": "string"
+               "type": "string",
+               "not": {
+                "const": "Unknown"
+               }
               }
              },
              "required": [
@@ -5759,11 +7573,17 @@
            },
            "uncertainty-quantification": {
             "description": "The method or process used to identify and measure the range of possible outcomes to assess the reliability of machine learning model predictions.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "applicability-domain": {
             "description": "Where the inputs the model is applied to lie relative to its training data.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            }
           },
           "required": [
@@ -5776,7 +7596,10 @@
          },
          "interpretability-method": {
           "description": "A technique used to understand the cause-and-effect relationships within the machine learning model's inputs and outputs.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [
@@ -5794,15 +7617,24 @@
         "properties": {
          "input-data": {
           "description": "What the machine learning model was applied to.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "conditioning": {
           "description": "The targets imposed on a generative model's outputs.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "sampling-procedure": {
           "description": "How the outputs were drawn from the machine learning model.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "inference-parameter": {
           "type": "array",
@@ -5909,7 +7741,10 @@
             },
             "description": {
              "description": "An explanation of the meaning, source, or purpose of the inference parameter.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "type": {
              "enum": [
@@ -6021,7 +7856,10 @@
          },
          "filtering": {
           "description": "What was removed from or kept among the model's outputs.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          }
         },
         "required": [],
@@ -6104,7 +7942,10 @@
              "type": "array",
              "items": {
               "description": "A term of the free energy density that drives this equation.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "minItems": 1
             }
@@ -6134,7 +7975,10 @@
              "type": "array",
              "items": {
               "description": "The physical contribution to the free energy that this term represents.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "minItems": 1
             },
@@ -6144,7 +7988,10 @@
             },
             "expression": {
              "description": "The mathematical expression of the free energy density.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "unit": {
              "description": "The physical unit of the free energy density.",
@@ -6228,7 +8075,10 @@
                "type": "string",
                "pattern": "^x-gnu:"
               }
-             ]
+             ],
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -6262,7 +8112,10 @@
          },
          "coordinate-system": {
           "description": "The structured framework used to uniquely determine and standardize the position of the points in space and the symmetry assumed.",
-          "type": "string"
+          "type": "string",
+          "not": {
+           "const": "Unknown"
+          }
          },
          "domain-size": {
           "description": "Specification of the computational region extents.",
@@ -6309,11 +8162,17 @@
             },
             "boundary": {
              "description": "The boundary on which the condition applies.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "field-variable": {
              "description": "The field variable that the condition constrains.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -6330,7 +8189,10 @@
           "type": "array",
           "items": {
            "description": "The spatial distribution of the field variables at the start of the simulation.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "minItems": 1
          }
@@ -6466,7 +8328,10 @@
              },
              "description": {
               "description": "An explanation of the meaning, source, or purpose of the spatial discretization parameter.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "type": {
               "enum": [
@@ -6578,7 +8443,10 @@
           },
           "mesh-type": {
            "description": "The topology or distribution of the discrete grid points.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "mesh-file": {
            "type": "array",
@@ -6596,16 +8464,25 @@
              },
              "contents": {
               "description": "The contents of the file: its text, or its bytes encoded as given in encoding. Not required in case a link to the file is provided instead.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "encoding": {
               "description": "How contents is encoded.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "link": {
               "description": "A URI pointing to a permanent location of the file online.",
               "type": "string",
-              "format": "uri"
+              "format": "uri",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "checksum": {
               "type": "array",
@@ -6649,7 +8526,10 @@
           },
           "temporal-discretization": {
            "description": "The algorithm, step-size approach, and integration order used to advance a simulation, governing equation in time.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "temporal-accuracy-order": {
            "description": "The exponent of the time step parameter (Δt) determining the rate at which the discretization error approaches zero as the time step tends to zero.",
@@ -6684,7 +8564,10 @@
              },
              "description": {
               "description": "An explanation providing further clarification on the grid spacing parameter.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -6726,7 +8609,10 @@
              },
              "description": {
               "description": "An explanation providing further clarification on the time step size parameter.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              }
             },
             "required": [
@@ -6745,7 +8631,10 @@
            "type": "array",
            "items": {
             "description": "A numerical algorithm used to solve the discretized equations.",
-            "type": "string"
+            "type": "string",
+            "not": {
+             "const": "Unknown"
+            }
            },
            "minItems": 1
           }
@@ -6869,7 +8758,10 @@
             },
             "description": {
              "description": "An explanation providing further clarification on the model parameter.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             },
             "type": {
              "enum": [
@@ -7074,7 +8966,10 @@
             },
             "description": {
              "description": "An explanation providing further clarification on the field variable.",
-             "type": "string"
+             "type": "string",
+             "not": {
+              "const": "Unknown"
+             }
             }
            },
            "required": [
@@ -7264,7 +9159,10 @@
              },
              "description": {
               "description": "An explanation of the meaning, source, or purpose of the calculation parameter.",
-              "type": "string"
+              "type": "string",
+              "not": {
+               "const": "Unknown"
+              }
              },
              "type": {
               "enum": [
@@ -7531,7 +9429,10 @@
           },
           "description": {
            "description": "An explanation of the meaning, source, or purpose of the construction parameter.",
-           "type": "string"
+           "type": "string",
+           "not": {
+            "const": "Unknown"
+           }
           },
           "type": {
            "enum": [
