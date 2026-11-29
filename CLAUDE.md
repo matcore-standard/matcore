@@ -2364,6 +2364,35 @@ record or marked PROPOSED, NOT DECIDED.
    the validator reuses step 7's generated schema (0004).
    PROPOSED, NOT DECIDED: serialization(s) the tools read and write beyond the first one chosen in
    step 7.
+   Requested by the human 2026-11-29: a validator (command line and called by a visualizer); a visualizer/editor
+   (upload a record or a bundled example, e.g. DFT relaxation, PS thermal conductivity, AIMD; left panel a graph of
+   the record's main parts for navigation, right panel editable JSON with highlighting; validate on load and on an
+   Evaluate button, errors highlighted; download the edited file); a database of MatCore records with an MCP
+   interface for agents, usable by an organization (e.g. Matterstack) and as a national or international index.
+   Facts checked 2026-11-29: PyPI names matcore and matcore-db free; Pyodide 0.27.7 ships jsonschema 4.21.1, rpds-py,
+   referencing and pyyaml; the Python MCP SDK is the PyPI package mcp; MongoDB Community is licensed SSPL v1 (the
+   repository's LICENSE-Community.txt). PROPOSED, NOT DECIDED (recommendations, for a ruling): (a) delivery is both,
+   as 0000 already says: one pure-Python package `matcore` (validator, bundled JSON Schema of every released version,
+   whole-record examples, CLI, viewer assets), and the same viewer as a static page on the site, validating in the
+   browser through Pyodide in a Web Worker; `matcore view` serves it locally with the native validator over a local
+   HTTP endpoint, offline; (b) the validator reports findings (JSON pointer, severity error/warning/info, rule,
+   message), validates against the standard-version the record names, and adds the checks a JSON Schema cannot
+   make (label references, formula grammar, open terms user-specified or near-miss, Annex I check digits, x-gnu,
+   chemical-potential's qualifiers per species, the Unknown count); the shared checks move from scripts/ into the
+   package; (c) the viewer is CodeMirror 6 (JSON, lint diagnostics) and Cytoscape.js with a dagre layout (nodes:
+   dataset, structures, computations, method blocks, external datasets; edges: input roles, structure-label,
+   computation-label), built by esbuild into package data; (d) the database is a separate distribution `matcore-db`
+   in this repository (uv workspace), SQLite (JSON1, FTS5) for local use and PostgreSQL (JSONB, full text) when a
+   shared server is needed, the record stored whole plus index tables derived at ingest (elements from formulas,
+   method, task, conditions in SI units from units.yaml, software, people, licenses, cross-record links);
+   MongoDB not recommended (records are few and small, every useful query needs derived fields in any store, it needs
+   a server even for one user, SSPL is not an OSI licence); the MCP server is read-only by default (search, get,
+   related, facets, validate); (e) the national or international index waits for the decision on how MatCore ids are
+   assigned (0084) and respects access and handling-restriction; (f) phases: ruling, validator and package on PyPI,
+   whole-record examples, viewer, local database and MCP, server profile, index.
+   Ruling 0089 (docs/decisions/0089-tools-and-database.md) drafted from (a)-(f), adding: one viewer on the site,
+   outside the versioned pages, updated with each package release; esbuild from pinned npm dependencies, built in CI;
+   about eight whole-record examples in the package. Ruling committed on main. Next: step 9.1, the validator and package.
 
 ## Working rules (apply in every session)
 - Session practice (how the work proceeds, not decisions about the standard; 0004 item 49):
