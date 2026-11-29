@@ -228,8 +228,8 @@ validates the examples in CI (status step 7).
   and time-step statements. PROPOSED, NOT DECIDED: the unit Ry/bohr in Annex U (Force), which Quantum ESPRESSO prints.
   Decided by the human 2026-11-29: the amorphous-metal quench (figshare 6273170) is dropped, its dataset holding only
   the article's figures and no potential or MD settings, so nine examples; the Raman record takes its settings from
-  its open-access Scientific Data paper (10.1038/s41597-023-01988-5). [in progress, branch matcore-examples-3,
-  committed, awaiting the human's push] PR 3, the last four: gc-cu-nb-interface.json (illustrative, Kurdjumov-Sachs Cu(111)/Nb(110) with each
+  its open-access Scientific Data paper (10.1038/s41597-023-01988-5). [done, PR #166 merged 2026-11-29; its CI passed
+  before the merge; step 2 is complete] PR 3, the last four: gc-cu-nb-interface.json (illustrative, Kurdjumov-Sachs Cu(111)/Nb(110) with each
   side's plane and direction); ml-wyformer-generation.json (the README's official chain: WyFormer, DiffCSP++, CHGNet
   pre-relaxation, DFT via atomate2's MPGGADoubleRelaxStaticMaker, energy above hull against matbench-discovery's
   phase diagram as an input dataset; no versions stated; no dft block, its settings not being stated);
@@ -2535,6 +2535,9 @@ record or marked PROPOSED, NOT DECIDED.
 - Environment: uv owns it (0006). Dependencies live in pyproject.toml (a `dev` group for site and
   test tools) and are pinned in uv.lock; run `uv sync`, then every command through `uv run`.
   Never pip-install into the system Python.
+- Pull requests are fewer and larger (decided by the human 2026-11-29, as CI now runs the test suite and takes several
+  minutes): a pull request may carry several related changes or decisions, each in its own commit and each listed in
+  the description; this qualifies the rule below, which still holds for commits.
 - One decision per change. Changes to schema/, the generated docs or the site's build and content go
   through a pull request, so CI checks them before they reach main; the property PRs of status
   step 5 carry their judgment-call list in the description. Rulings and repository housekeeping may
