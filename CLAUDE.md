@@ -2409,6 +2409,12 @@ record or marked PROPOSED, NOT DECIDED.
 ## Working rules (apply in every session)
 - Session practice (how the work proceeds, not decisions about the standard; 0004 item 49):
   - Keep CLAUDE.md, docs/decisions and anything else a new session needs current with the state
+   0089 amended 2026-11-29 (decided by the human, before PR (2)): each release from 0.8.0 is bundled whole, its
+   schema/ files and JSON Schema unchanged in src/matcore/releases/X.Y.Z/, replacing schemas/X.Y.Z.json, the release
+   rule copying them; nothing from GNU Units is bundled (definitions.units is GPL-3.0-or-later; the human judged that
+   bundling it or a list drawn from it would require the GPL), x-gnu: units are checked by GNU Units when installed
+   (gunits, then units, if --version names GNU Units; macOS's /usr/bin/units is not), else reported unchecked.
+   Amendment committed on main.
     of this one at every step, so that a session that ends without warning can be resumed where
     it left off: each ruling as it is made, each open question as it is raised (as PROPOSED, NOT
     DECIDED), and the state of the work in progress (the branch, whether it is committed, pushed

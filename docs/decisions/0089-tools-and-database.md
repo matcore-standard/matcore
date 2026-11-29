@@ -127,3 +127,17 @@ A record describes a dataset, not its rows (§1.2). An organization therefore ho
   - whether the viewer also offers a form-based editor;
   - whether the database accepts other serializations once the standard has them;
   - the registry's protocol for publishing records (push or harvest).
+
+## Amendment (2026-11-29, before the second pull request of step 1)
+Two points came up in planning the checks a JSON Schema cannot make:
+1. **Each release is bundled whole** (amends items 2 and 3).
+   - The checks need more than the JSON Schema: open terms, terms that depend on a sibling, identifier schemes and the properties that hold labels.
+   - They need these as of the version a record names. Only the standard's own files hold them for 0.8.0–0.10.0.
+   - The package therefore holds, for each release from 0.8.0, that tag's `schema/` files and its JSON Schema, unchanged, in `src/matcore/releases/X.Y.Z/`. This replaces `src/matcore/schemas/X.Y.Z.json`.
+   - A release commit copies them there, and a test fails otherwise.
+   - The alternative, carrying the terms as annotations in future JSON Schemas, was declined: it gives no term checks for 0.8.0–0.10.0 records.
+2. **`x-gnu:` units are checked by GNU Units where it is installed** (amends item 3).
+   - Nothing from GNU Units is bundled. Its database, `definitions.units`, is licensed GPL-3.0-or-later, and bundling it, or a list drawn from it, was judged by the human to require the package to be distributed under the GPL.
+   - The validator looks for the program as `gunits`, then `units`, and uses it only if its `--version` names GNU Units. macOS ships a different `units`.
+   - When found, it checks each `x-gnu:` expression with it and reports an expression GNU Units rejects as an error. An installed version other than 2.23, the one Annex U Rule 4 pins, is noted.
+   - Otherwise, and always in the browser, each `x-gnu:` unit is reported as unchecked (info).
