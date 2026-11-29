@@ -3474,7 +3474,7 @@
    "additionalProperties": false
   },
   "pim": {
-   "title": "2.3 Particle Interaction Model (PIM) Metadata",
+   "title": "2.4 Particle Interaction Model (PIM) Metadata",
    "type": "object",
    "properties": {
     "settings": {
@@ -4269,7 +4269,7 @@
    "additionalProperties": false
   },
   "ps": {
-   "title": "2.4 Particle Simulation (PS) Metadata",
+   "title": "2.5 Particle Simulation (PS) Metadata",
    "type": "object",
    "properties": {
     "settings": {
@@ -4812,7 +4812,7 @@
    "additionalProperties": false
   },
   "mbpt": {
-   "title": "2.5 Many-Body Perturbation Theory (MBPT) Metadata",
+   "title": "2.3 Many-Body Perturbation Theory (MBPT) Metadata",
    "type": "object",
    "properties": {
     "settings": {
@@ -5037,7 +5037,7 @@
    "additionalProperties": false
   },
   "ml": {
-   "title": "2.6 Machine Learning (ML) Metadata",
+   "title": "2.8 Machine Learning (ML) Metadata",
    "type": "object",
    "properties": {
     "settings": {
@@ -7112,7 +7112,7 @@
    "additionalProperties": false
   },
   "derived": {
-   "title": "2.8 Derived Property (DP) Metadata",
+   "title": "2.9 Derived Property (DP) Metadata",
    "type": "object",
    "properties": {
     "settings": {
@@ -7397,7 +7397,7 @@
    "additionalProperties": false
   },
   "gc": {
-   "title": "2.9 Geometric Construction (GC) Metadata",
+   "title": "2.6 Geometric Construction (GC) Metadata",
    "type": "object",
    "properties": {
     "settings": {

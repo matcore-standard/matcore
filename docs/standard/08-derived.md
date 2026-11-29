@@ -1,4 +1,4 @@
-# 2.8 Derived Property (DP) Metadata
+# 2.9 Derived Property (DP) Metadata
 
 <p class="mc-version" data-version="0.9.0">Version 0.9.0</p>
 

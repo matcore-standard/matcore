@@ -1,4 +1,4 @@
-# 2.5 Many-Body Perturbation Theory (MBPT) Metadata
+# 2.3 Many-Body Perturbation Theory (MBPT) Metadata
 
 <p class="mc-version" data-version="0.9.0">Version 0.9.0</p>
 

@@ -1,4 +1,4 @@
-# 2.3 Particle Interaction Model (PIM) Metadata
+# 2.4 Particle Interaction Model (PIM) Metadata
 
 <p class="mc-version" data-version="0.9.0">Version 0.9.0</p>
 

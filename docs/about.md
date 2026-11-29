@@ -15,12 +15,14 @@ The primary goals of the MatCore standard are, by outlining expectations for met
 
 The MatCore standard is focused on CMS methods aimed at computing material properties from a microscopic perspective, as opposed to computational methods in which the material is a component (such as engineering finite element analysis). The MatCore standard is designed to be flexible so that it can be extended to any area of CMS and can accommodate future changes in the field. An initial focus is placed on major CMS methods most widely used at the time of the creation of the standard with the aim of adding other methods in the future. The initial methods to be supported are:
 
-- Density functional theory
-- Many-body perturbation theory (GW, BSE)
-- Machine learning for materials
-- Molecular dynamics
-- Phase field
-- Derived approaches involving a combination of other methods
+- DFT: Density functional theory
+- MBPT: Many-body perturbation theory (GW/BSE)
+- PIM: Particle interaction models
+- PS: Particle simulation (molecular dynamics, molecular statics, Monte Carlo and related methods)
+- GC: Geometric construction of structures
+- PF: Phase field
+- ML: Machine learning
+- DP: Derived properties from CMS calculations
 
 ## Standard
 

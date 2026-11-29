@@ -1,4 +1,4 @@
-# 2.9 Geometric Construction (GC) Metadata
+# 2.6 Geometric Construction (GC) Metadata
 
 <p class="mc-version" data-version="0.9.0">Version 0.9.0</p>
 

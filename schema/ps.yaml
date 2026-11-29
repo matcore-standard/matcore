@@ -1,5 +1,5 @@
 section: ps
-title: 2.4 Particle Simulation (PS) Metadata
+title: 2.5 Particle Simulation (PS) Metadata
 source: >-
   Migrated mechanically from MatCore_Dev.docx (Google Doc export). legacy_* fields hold the original prose
   and are to be replaced by typed fields in subsequent PRs.
