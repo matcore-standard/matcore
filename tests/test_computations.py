@@ -64,7 +64,7 @@ def test_computation_members_and_order():
     c = top('minimal', 'computation')
     assert [s['name'] for s in c['subproperties']] == [
         'label', 'description', 'method-class', 'method', 'task', 'structure-label', 'input', 'conditions',
-        'software', 'quantity', 'selection']
+        'software', 'included-quantity', 'selection']
     assert c['description'] == ('A group of calculations in the dataset that share one method and one set of '
                                 'settings, e.g. the DFT single points of a training set.')
     assert not sub(c, 'conditions')['required']
@@ -111,7 +111,7 @@ def test_a_staged_simulation_is_a_chain_of_computations():
     """A reader of a repeatable computation asks how stages are ordered and what carries over between them; the
     answer is the input links, not a protocol object, and the role says the state carries over (0063)."""
     c = top('minimal', 'computation')
-    assert c['notes'] == [GROUPING_NOTE, STAGES_NOTE]
+    assert (c['notes'][0], c['notes'][-1]) == (GROUPING_NOTE, STAGES_NOTE)
     role = sub(sub(c, 'input'), 'role')['values']['note']
     assert ('"Initial configuration" – The configurations this computation starts from or evaluates, with any '
             'state carried over, e.g. velocities') in role  # reworded by 0086 item 7
@@ -149,7 +149,7 @@ def test_task_names_the_goal_not_the_mechanism():
             '"Training" – The parameters of a model fitted to data, e.g. a machine-learned model, a potential fitted '
             'by force matching or Boltzmann inversion, or a cluster expansion'):
         assert definition in note
-    assert t['notes'] == ['Note: Give the term for the results the computation is meant to provide; the procedure '
+    assert t['notes'][:1] == ['Note: Give the term for the results the computation is meant to provide; the procedure '
                           'is given in the method\'s section, e.g. ps `algorithm`.']
 
 
@@ -1395,7 +1395,7 @@ def test_derived_families_cover_strength_melting_viscosity_and_defect_mobility()
     assert 'thermodynamic integration' not in intro.lower()
 
 
-PER = ['Atom', 'Configuration']
+PER = ['Atom', 'Configuration', 'Structure']
 NORMALIZED_BY = ['Atom', 'Formula unit', 'Cell volume']
 
 
@@ -1403,7 +1403,7 @@ def test_a_computation_names_the_quantities_it_put_in_the_dataset():
     """A reader of a dataset must know what each stored quantity is, in what unit and shape, and whether it is a
     total, a value for each atom, or a total divided by something; the values stay in the dataset (0086 item 1).
     `per` and `normalized-by` keep the two meanings of "per atom" apart."""
-    q = sub(top('minimal', 'computation'), 'quantity')
+    q = sub(top('minimal', 'computation'), 'included-quantity')
     assert (q['required'], q['repeatable'], q['type']) == (False, True, None)
     assert [(s['name'], s['required']) for s in q['subproperties']] == [
         ('name', True), ('description', False), ('unit', False), ('extent', False), ('type', False), ('per', False),
@@ -1545,7 +1545,7 @@ def test_gc_is_told_apart_from_generative_models_and_searches():
 def test_a_metric_says_what_its_value_is_divided_by():
     """An error in a formation energy is usually quoted per atom; the unit stays the energy's and normalized-by
     says what it is divided by, with the same terms as a stored quantity's, in ML and in pim alike (0086 item 12)."""
-    quantity = sub(sub(top('minimal', 'computation'), 'quantity'), 'normalized-by')
+    quantity = sub(sub(top('minimal', 'computation'), 'included-quantity'), 'normalized-by')
     ml = sub(sub(sub(sub(top('ml', 'settings'), 'ml-model'), 'model-performance'), 'metric'), 'normalized-by')
     pim = sub(sub(sub(sub(top('pim', 'settings'), 'training'), 'model-performance'), 'metric'), 'normalized-by')
     for m in (ml, pim):

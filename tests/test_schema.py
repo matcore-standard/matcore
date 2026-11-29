@@ -178,7 +178,7 @@ def test_every_note_defining_terms_gives_one_line_per_term():
     assert dense == []
 
 
-MASS_NOUNS = {'settings', 'species', 'calculation-physics', 'number-of-particles'}
+MASS_NOUNS = {'settings', 'species', 'calculation-physics', 'number-of-particles', 'conditions'}
 
 
 def test_a_repeatable_property_has_a_singular_name():
