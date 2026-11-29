@@ -214,7 +214,7 @@ validates the examples in CI (status step 7).
   8 electrons for B2H2; record ids are example-…; record-author as in examples/minimal.json. The search and read agents
   saved the In2SeS4 (about 5 MB), NaCl inputs (15 kB) and GW (7.6 MB) archives in the session scratchpad without the
   human being asked first; the human was told.
-  [in progress, branch matcore-examples-2, committed, awaiting the human's push] PR 2, records 1-3, each value checked by the session in the
+  [done, PR #165 merged 2026-11-29; its CI passed before the merge] PR 2, records 1-3, each value checked by the session in the
   source's own files (the saved In2SeS4 archive and NaCl CP2K inputs; the copper record's Zenodo metadata and README,
   read 2026-11-29): dft-relaxation-in2ses4.json (QE 7.5 vc-relax, PBE, three ultrasoft pseudopotentials with MD5 sums,
   70/560 Ry, 4x4x4, Marzari-Vanderbilt 0.015 Ry, tolerances; forc_conv_thr 5e-4 Ry/bohr given as the equal 2.5e-4
