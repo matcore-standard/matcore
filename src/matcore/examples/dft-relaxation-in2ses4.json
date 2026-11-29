@@ -1,0 +1,241 @@
+{
+  "minimal": {
+    "matcore": {
+      "standard-version": "0.10.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "id": "example-dft-relaxation-in2ses4",
+      "dataset-version": 1,
+      "record-author": [
+        {
+          "name": "Ellad B. Tadmor",
+          "identifier": [
+            {
+              "value": "https://orcid.org/0000-0003-3311-6299",
+              "scheme": "ORCID"
+            }
+          ],
+          "affiliation": [
+            {
+              "name": "University of Minnesota"
+            }
+          ]
+        }
+      ],
+      "creation-date": "2026-11-29"
+    },
+    "creator": [
+      {
+        "name": "B.V. Kushnir",
+        "identifier": [
+          {
+            "value": "https://orcid.org/0000-0001-9164-4802",
+            "scheme": "ORCID"
+          }
+        ],
+        "affiliation": [
+          {
+            "name": "Frantsevich Institute for Problems of Materials Science, National Academy of Sciences of Ukraine, Chernivtsi Department"
+          }
+        ]
+      }
+    ],
+    "title": "First-principles data for the In₂SeS₄ spinel-type phase",
+    "creation-date": "2026-09-25",
+    "description": "Density functional theory calculations of the In2SeS4 spinel-type phase: the relaxed crystal structure, the input and output files of every calculation, total and orbital-projected densities of states, and the data behind the figures of the related article. This record describes the variable-cell relaxation; the dataset also holds self-consistent, density-of-states and projected runs on the relaxed structure, some with a second, norm-conserving pseudopotential set.",
+    "structure": [
+      {
+        "label": "in2ses4",
+        "description": "Spinel-type In2SeS4, space group Fd-3m (No. 227), conventional cubic cell of 56 atoms (8 Se, 16 In, 32 S), relaxed from the experimental a = 10.9238 angstrom to a = 11.12660561 angstrom.",
+        "material-component": [
+          {
+            "formula": "In2SeS4",
+            "form": "Bulk",
+            "phase": [
+              "Single crystal"
+            ]
+          }
+        ]
+      }
+    ],
+    "computation": [
+      {
+        "label": "vc-relax",
+        "description": "Variable-cell relaxation (vc-relax) with BFGS for ions and cell, symmetry retained. The archived output starts from the relaxed cell and reports convergence in 0 BFGS steps, so it is a re-run rather than the original relaxation; its residual pressure, 1.44 kbar, exceeds the input's press_conv_thr of 0.5 kbar.",
+        "method-class": "Electronic",
+        "method": "DFT",
+        "task": "Optimization",
+        "structure-label": [
+          "in2ses4"
+        ],
+        "software": [
+          {
+            "name": "Quantum ESPRESSO",
+            "role": "Simulation code",
+            "version": "7.5"
+          },
+          {
+            "name": "AiiDA",
+            "role": "Workflow framework",
+            "version": "2.6"
+          }
+        ],
+        "included-quantity": [
+          {
+            "name": "total energy",
+            "unit": "Ry",
+            "type": "Float",
+            "per": "Configuration"
+          },
+          {
+            "name": "forces",
+            "unit": "x-gnu:rydberg/bohrradius",
+            "type": "Float",
+            "per": "Atom",
+            "extent": "[3]",
+            "description": "As printed in the Quantum ESPRESSO output, in Ry/bohr, which Annex U does not list"
+          },
+          {
+            "name": "stress",
+            "unit": "kbar",
+            "type": "Float",
+            "per": "Configuration",
+            "extent": "[3,3]"
+          }
+        ]
+      }
+    ],
+    "dataset-location": [
+      {
+        "repository": "Materials Cloud Archive",
+        "doi": "https://doi.org/10.24435/materialscloud:bg-et",
+        "link": "https://archive.materialscloud.org/records/ewh8r-r7593"
+      }
+    ],
+    "license": [
+      {
+        "identifier": "CC-BY-4.0"
+      }
+    ]
+  },
+  "dft": {
+    "settings": [
+      {
+        "computation-label": [
+          "vc-relax"
+        ],
+        "xc-functional": [
+          {
+            "type": "GGA",
+            "name": "PBE"
+          }
+        ],
+        "core-electron-treatment": {
+          "type": "Frozen core",
+          "pseudopotential-or-paw": [
+            {
+              "name": "In.pbe-dn-rrkjus_psl.0.2.2.UPF",
+              "species": "In",
+              "type": "Ultrasoft",
+              "description": "From PSlibrary, as distributed through SSSP",
+              "number-of-valence-electrons": 13,
+              "file": {
+                "name": "In.pbe-dn-rrkjus_psl.0.2.2.UPF",
+                "checksum": [
+                  {
+                    "algorithm": "MD5",
+                    "value": "25e7c42c3b55b68f4bf926be2e7201a4"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "s_pbe_v1.4.uspp.F.UPF",
+              "species": "S",
+              "type": "Ultrasoft",
+              "description": "From GBRV, as distributed through SSSP",
+              "number-of-valence-electrons": 6,
+              "file": {
+                "name": "s_pbe_v1.4.uspp.F.UPF",
+                "checksum": [
+                  {
+                    "algorithm": "MD5",
+                    "value": "88d86576ff6df21479756cfb9bdac1df"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Se_pbe_v1.uspp.F.UPF",
+              "species": "Se",
+              "type": "Ultrasoft",
+              "description": "From GBRV, as distributed through SSSP",
+              "number-of-valence-electrons": 6,
+              "file": {
+                "name": "Se_pbe_v1.uspp.F.UPF",
+                "checksum": [
+                  {
+                    "algorithm": "MD5",
+                    "value": "1b3568f3a8ae88f9a2a0ad0698632c85"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "wavefunction-representation": {
+          "type": [
+            "Plane waves"
+          ],
+          "kinetic-energy-cutoff": {
+            "value": 70.0,
+            "unit": "Ry"
+          },
+          "charge-density-cutoff": {
+            "value": 560.0,
+            "unit": "Ry"
+          }
+        },
+        "k-point-mesh": {
+          "type": "Regular gamma-centered",
+          "number-of-points": [
+            4,
+            4,
+            4
+          ]
+        },
+        "smearing": {
+          "type": "Marzari-Vanderbilt",
+          "width": {
+            "value": 0.015,
+            "unit": "Ry"
+          }
+        },
+        "self-consistent-field-convergence": {
+          "method-diagonalization": [
+            "Davidson method"
+          ],
+          "tolerance": {
+            "criterion": "Energy",
+            "value": 1e-09,
+            "unit": "Ry"
+          }
+        },
+        "relaxation-tolerance-energy": {
+          "value": 0.0001,
+          "unit": "Ry"
+        },
+        "relaxation-tolerance-forces": {
+          "value": 0.00025,
+          "unit": "hartree/bohr"
+        },
+        "relaxation-tolerance-stress": {
+          "value": 0.5,
+          "unit": "kbar"
+        },
+        "comment": [
+          "forc_conv_thr is 5.0e-4 Ry/bohr in the input, given here as the equal 2.5e-4 hartree/bohr, since Annex U has no Ry/bohr."
+        ]
+      }
+    ]
+  }
+}

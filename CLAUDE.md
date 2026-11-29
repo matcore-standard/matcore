@@ -214,6 +214,18 @@ validates the examples in CI (status step 7).
   8 electrons for B2H2; record ids are example-…; record-author as in examples/minimal.json. The search and read agents
   saved the In2SeS4 (about 5 MB), NaCl inputs (15 kB) and GW (7.6 MB) archives in the session scratchpad without the
   human being asked first; the human was told.
+  [in progress, branch matcore-examples-2, committed, awaiting the human's push] PR 2, records 1-3, each value checked by the session in the
+  source's own files (the saved In2SeS4 archive and NaCl CP2K inputs; the copper record's Zenodo metadata and README,
+  read 2026-11-29): dft-relaxation-in2ses4.json (QE 7.5 vc-relax, PBE, three ultrasoft pseudopotentials with MD5 sums,
+  70/560 Ry, 4x4x4, Marzari-Vanderbilt 0.015 Ry, tolerances; forc_conv_thr 5e-4 Ry/bohr given as the equal 2.5e-4
+  hartree/bohr; stored forces in Ry/bohr as x-gnu:rydberg/bohrradius, unchecked here; the re-run output and the
+  pressure above threshold noted); md-thermal-conductivity-cu.json (PIM EAM Cu_u3.eam with LAMMPS; PS NVE runs at 231
+  temperatures with one conditions entry, since an NVE run's temperature is a result, not a condition; DP Green-Kubo;
+  algorithm and the DP software Unknown, the inputs being unpublished); aimd-molten-na-nacl.json (CP2K revPBE and a
+  revPBE-based hybrid, each a DFT computation named as Interaction model by an NVT PS run at 1300 K with CSVR; DP
+  computation for the fluxes and RDFs; integrator Unknown). Not used, being unverified by the session: the search's
+  reports that the copper archive lacks dataset_kappa.csv and holds NVT equilibration runs, and the NaCl paper's spin
+  and time-step statements. PROPOSED, NOT DECIDED: the unit Ry/bohr in Annex U (Force), which Quantum ESPRESSO prints.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
