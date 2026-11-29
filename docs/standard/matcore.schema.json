@@ -3499,6 +3499,14 @@
         "description": "The kind of potential used to compute the particle interactions.",
         "type": "string"
        },
+       "predicted-quantity": {
+        "type": "array",
+        "items": {
+         "description": "A quantity the model gives for a configuration.",
+         "type": "string"
+        },
+        "minItems": 1
+       },
        "architecture-parameter": {
         "type": "array",
         "items": {
