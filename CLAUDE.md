@@ -189,7 +189,11 @@ validates the examples in CI (status step 7).
   main's history after the merge) before PR #163 merged; run 46299013977's build job passed (tag, tests, build), its
   publish job failed with PyPI's invalid-publisher (no pending publisher matched; the claims were the expected ones),
   and nothing was published (pypi.org/pypi/matcore 404). The run created the environment pypi without a reviewer.
-  Next, by the human: the PyPI pending publisher, the reviewer on pypi, then `gh run rerun 46299013977 --failed`.
+  Attempt 2 (19:12) failed the same way; the human then added the pending publisher on pypi.org, and attempt 3
+  succeeded: matcore 0.1.0 is published (pypi.org/project/matcore; wheel and sdist; License-Expression Apache-2.0 AND
+  CC-BY-4.0; Homepage https://matcore.org; checked 2026-11-29). Step 9.1 is done. Still open: the environment pypi has
+  no required reviewer (no protection rules, checked after the upload), so uploads do not wait for the human's
+  approval until one is added. Next: 0089 step 2, the whole-record examples.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
