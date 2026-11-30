@@ -11,8 +11,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .. import examples
-from ..cli import findings_of_text
+from .calls import call
 
 STATIC = Path(__file__).with_name('static')
 
@@ -52,13 +51,13 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.allowed():
             return
         if self.path == '/api/examples':
-            self.send_json([{'name': n, 'title': examples.load(n)['minimal']['title']} for n in examples.names()])
+            self.send_json(call('examples'))
         elif self.path.startswith('/api/example/'):
-            name = self.path.removeprefix('/api/example/')
-            if name in examples.names():
-                self.send_json(examples.load(name))
-            else:
+            record = call('example', self.path.removeprefix('/api/example/'))
+            if record is None:
                 self.send_error(404)
+            else:
+                self.send_json(record)
         elif self.path == '/api/file':
             self.send_json(self.opened)
         else:
@@ -72,7 +71,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         text = self.rfile.read(int(self.headers.get('Content-Length', 0))).decode('utf-8')
-        self.send_json({'findings': [f.to_dict() for f in findings_of_text(text)]})
+        self.send_json({'findings': call('validate', text)})
 
 
 def serve(file=None, port=0):

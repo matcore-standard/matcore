@@ -287,6 +287,23 @@ validates the examples in CI (status step 7).
   Contact (amends 0008), released versions' pages gaining it with the next release of the standard (0085). Found:
   Pyodide is at 314.0.8 (Python 3.14.2), shipping jsonschema 4.26.0, rpds-py, pyyaml, referencing and micropip;
   matcore 0.1.0 on PyPI lacks the examples and the viewer, so the site's viewer starts with the next package release.
+  [in progress, branch site-viewer, committed, not pushed] The site's viewer: src/matcore/viewer/calls.py (new;
+  call(name, arg) answers examples, example and validate, used by the server and the worker alike; the server's
+  answers unchanged); viewer/src/worker.js (new, not bundled: Pyodide 314.0.8 from jsDelivr, micropip installs the
+  wheel named in ?wheel=, then the packages of jsonschema's format-nongpl extra read from its metadata, before
+  jsonschema is imported: micropip takes jsonschema from Pyodide's own packages and drops the extra, and without it
+  formats such as uri pass unchecked, found in the browser); viewer/src/viewer.js (a page marked data-wheel calls the
+  worker, else the local server; a worker that cannot load says so); viewer/site.js (new: node site.js OUT WHEEL
+  copies the page, the worker and the wheel, marking index.html with data-wheel) with viewer/test/site.test.js;
+  .github/workflows/publish-package.yml gains deploy-viewer (after build, not waiting for the PyPI upload; contents
+  write; ci.yml's concurrency group; replaces gh-pages' viewer/ and pushes), rehearsed against a scratch remote, with
+  a test in tests/test_publish.py; mkdocs.yml's menu gains Viewer → site_url + viewer/, tested in
+  tests/test_viewer.py. Checked in the browser pane on an assembled site folder: Pyodide loads, the examples list, the
+  findings of a record with a bad date and a bad link equal the command line's, a worker that cannot load is
+  reported. mike keeps viewer/: its deploy (mike 2.2.0, commands.deploy, read 2026-11-29) commits on the existing
+  gh-pages tree, deleting only the version's and its aliases' folders, then adding them, versions.json and .nojekyll.
+  Not verifiable before a package release: the deploy job on GitHub. Until matcore 0.2.0 is released the dev site's
+  Viewer entry leads to a missing page.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
