@@ -374,8 +374,9 @@ validates the examples in CI (status step 7).
   highlighting mark every `{` green), and the graph is zoomed to fit the width within 80-100% (fit alone made its text
   unreadable), edge labels 10 px, the left column 40%, the legend in two columns. Files: style.css, viewer.js
   and the bundle, src/matcore/README.md (key colours), 0089. Checked on the local copy at 1440 px: menu at the same
-  place as on the DFT page, no horizontal scroll, keys weight 400. [in progress, branch viewer-review, committed, not pushed; 0089's
-  note on main] Next: a PR with these, then the tag matcore-v0.3.0 on that PR's merge commit (the version stays 0.3.0, never published).
+  place as on the DFT page, no horizontal scroll, keys weight 400. [done, PR #172 merged 2026-11-30 as e84f2f9; its CI passed before
+  the merge; 0089's note on main 0f3dc74] Next: the human tags e84f2f9 matcore-v0.3.0 (not b8da8ca; the version stays 0.3.0, never
+  published) and pushes the tag.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
