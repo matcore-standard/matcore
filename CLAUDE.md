@@ -281,7 +281,12 @@ validates the examples in CI (status step 7).
   tests/test_ci.py. Checked: in the browser pane an example loads, validates and draws, a parse error is marked at
   its line and column, an error badge shows, a dangling input draws no edge, a node click selects its JSON; the
   wheel is py3-none-any and holds the bundle and notices. Step 3 is complete. Next (0089): the site's
-  viewer, validating in the browser through Pyodide, in its own PR.
+  viewer, validating in the browser through Pyodide, in its own PR. Decided by the human 2026-11-29, 0089's third
+  amendment (committed on main): Pyodide from the jsDelivr CDN, pinned; the matcore wheel deployed beside the page by
+  the package release workflow and installed by micropip; a top-level menu entry Home · About · Standard · Viewer ·
+  Contact (amends 0008), released versions' pages gaining it with the next release of the standard (0085). Found:
+  Pyodide is at 314.0.8 (Python 3.14.2), shipping jsonschema 4.26.0, rpds-py, pyyaml, referencing and micropip;
+  matcore 0.1.0 on PyPI lacks the examples and the viewer, so the site's viewer starts with the next package release.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -309,7 +314,7 @@ validates the examples in CI (status step 7).
   constraints, before changing how the pages look or behave; its open points are PROPOSED, NOT
   DECIDED.
 - Navigation follows docs/decisions/0008 (decided): left menu, collapsed to Home · About · Standard ·
-  Contact; Standard ▸ Browse Standard (numbered as on matcore.org: 1. Preamble, 1.1–1.3; 2. Schema,
+  Viewer · Contact (Viewer by 0089's third amendment); Standard ▸ Browse Standard (numbered as on matcore.org: 1. Preamble, 1.1–1.3; 2. Schema,
   2.1–2.9, in method-class order by 0088: minimal, DFT, MBPT, PIM, PS, GC, PF, ML, DP; Annex U; Annex I (0014)) and Revision History; no tabs; no right-hand TOC (page
   headings in the left menu, toc_depth 2); logo before "MatCore" in the menu title. Menu labels are set in mkdocs.yml `nav`.
   Browse Standard opens the Preamble (docs/standard/index.md), which overrides/partials/nav-item.html

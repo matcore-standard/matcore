@@ -147,3 +147,17 @@ Two points came up in planning the checks a JSON Schema cannot make:
 - esbuild bundles `viewer/` into `src/matcore/viewer/static/`, and the bundle is committed, as the generated pages of the site are.
 - CI rebuilds it from the pinned lock file and fails if the committed copy is stale.
 - The Python package therefore builds and installs without Node.js, and a wheel never depends on what CI built.
+
+## Third amendment (2026-11-29, before the site viewer's pull request)
+Decided by the human after the alternatives were explained (amends items 1 and 5):
+1. **Pyodide is loaded from the jsDelivr CDN**, at a pinned version (`cdn.jsdelivr.net/pyodide/vX/full/`), the distribution Pyodide's documentation gives.
+   - The record never leaves the browser; the visitor's browser contacts jsDelivr for code only.
+   - The viewer works only while jsDelivr is reachable.
+   - Self-hosting Pyodide on gh-pages was declined: some 15–20 MB per viewer update, every copy kept in the branch's history.
+2. **The matcore wheel is deployed beside the page.** The package release workflow (tag `matcore-vX.Y.Z`) builds the wheel it uploads to PyPI and deploys the same wheel with the page; the worker installs it from there with micropip.
+   - The page and the validator therefore come from one tag, and the site does not wait for the PyPI upload.
+   - jsonschema's format-checking packages that Pyodide does not ship come from PyPI through micropip.
+   - Installing matcore from PyPI by version was declined.
+3. **The viewer page has a top-level menu entry**: Home · About · Standard · Viewer · Contact (amends 0008's menu). Released versions' pages gain it with the next release of the standard (0085).
+
+Consequence: the site's viewer first appears with the next package release (0.2.0); matcore 0.1.0 holds neither the examples nor the viewer.
