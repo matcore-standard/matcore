@@ -3,6 +3,7 @@ cannot make (decision 0089 item 3; matcore.checks).
 
 Each problem is a Finding: where it is (a JSON pointer), how serious it is, which rule it breaks and what is wrong.
 """
+import re
 from dataclasses import asdict, dataclass
 
 from jsonschema import Draft202012Validator
@@ -39,6 +40,20 @@ def pointer(path):
     return ''.join('/' + str(p).replace('~', '~0').replace('/', '~1') for p in path)
 
 
+def schema_findings(error):
+    """Return the findings of one JSON Schema error: one per unexpected name, at its own key, else one at the value.
+
+    error (jsonschema.ValidationError): the error.
+    """
+    if error.validator == 'additionalProperties' and isinstance(error.instance, dict):
+        named = set(error.schema.get('properties', {}))
+        patterns = list(error.schema.get('patternProperties', {}))
+        return [Finding(pointer([*error.absolute_path, k]), 'error', 'JSON Schema: additionalProperties',
+                        f'{k!r} is not a Property of the standard here; a record\'s own Properties begin with x-.')
+                for k in error.instance if k not in named and not any(re.search(p, k) for p in patterns)]
+    return [Finding(pointer(error.absolute_path), 'error', f'JSON Schema: {error.validator}', error.message)]
+
+
 def conformance(record, schema, sections, schemes):
     """Return the findings of a record against one state of the standard: its JSON Schema, then the other checks.
 
@@ -48,7 +63,7 @@ def conformance(record, schema, sections, schemes):
     """
     validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
     errors = sorted(validator.iter_errors(record), key=lambda e: (list(map(str, e.absolute_path)), e.message))
-    findings = [Finding(pointer(e.absolute_path), 'error', f'JSON Schema: {e.validator}', e.message) for e in errors]
+    findings = [f for e in errors for f in schema_findings(e)]
     if isinstance(record, dict):
         findings += sorted((Finding(pointer(path), severity, rule, message)
                             for path, severity, rule, message in check(record, sections, schemes)),
