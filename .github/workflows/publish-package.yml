@@ -31,3 +31,27 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: dist, path: dist/}
       - uses: pypa/gh-action-pypi-publish@release/v1
+  # The site's viewer (decision 0089, third amendment): the page and the wheel this tag built, in gh-pages' viewer/,
+  # outside the versioned pages; it does not wait for the PyPI upload. It pushes gh-pages, so it shares ci.yml's
+  # concurrency group and runs after any deploy in progress.
+  deploy-viewer:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    concurrency: {group: deploy-gh-pages, cancel-in-progress: false, queue: max}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: dist, path: dist/}
+      - uses: actions/setup-node@v4
+        with: {node-version: "26"}
+      - name: replace viewer/ on gh-pages
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add site FETCH_HEAD
+          rm -rf site/viewer
+          node viewer/site.js site/viewer dist/matcore-*.whl
+          cd site
+          git add -A viewer
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -m "Deploy the viewer of $GITHUB_REF_NAME"
+          git push origin HEAD:gh-pages

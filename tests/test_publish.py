@@ -45,6 +45,22 @@ def test_publication_uses_trusted_publishing_in_an_environment():
     assert steps('publish')[-1]['uses'] == 'pypa/gh-action-pypi-publish@release/v1'
 
 
+def test_each_release_deploys_the_site_viewer_with_its_own_wheel():
+    """The site's viewer comes from the tag that built the wheel, deployed beside it in gh-pages' viewer/, outside the
+    versioned pages, without waiting for the PyPI upload (0089, third amendment). It pushes gh-pages, so it waits for
+    ci.yml's deploys, in the same concurrency group, and is the only job of this workflow allowed to write."""
+    job = WORKFLOW['jobs']['deploy-viewer']
+    assert job['needs'] == 'build' and job['permissions'] == {'contents': 'write'}
+    ci = yaml.safe_load((ROOT / '.github/workflows/ci.yml').read_text())['jobs']['validate-and-build']['concurrency']
+    assert job['concurrency'] == {'group': 'deploy-gh-pages', 'cancel-in-progress': False, 'queue': 'max'}
+    assert "'deploy-gh-pages'" in ci['group'] and ci['queue'] == 'max'
+    artifact = next(s for s in steps('deploy-viewer') if s.get('uses', '').startswith('actions/download-artifact@'))
+    assert artifact['with']['name'] == 'dist'
+    deploy = next(s['run'] for s in steps('deploy-viewer') if 'site.js' in s.get('run', ''))
+    assert 'rm -rf site/viewer' in deploy and 'node viewer/site.js site/viewer dist/matcore-*.whl' in deploy
+    assert 'git push origin HEAD:gh-pages' in deploy
+
+
 def test_the_package_declares_the_licences_of_what_it_ships():
     """The code is Apache-2.0; the bundled releases of the standard are CC BY 4.0 (0000), so both are declared and
     both licence texts ship."""
