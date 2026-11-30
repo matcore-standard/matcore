@@ -161,3 +161,14 @@ Decided by the human after the alternatives were explained (amends items 1 and 5
 3. **The viewer page has a top-level menu entry**: Home · About · Standard · Viewer · Contact (amends 0008's menu). Released versions' pages gain it with the next release of the standard (0085).
 
 Consequence: the site's viewer first appears with the next package release (0.2.0); matcore 0.1.0 holds neither the examples nor the viewer.
+
+## Fourth amendment (2026-11-30, from the human's review of the live viewer)
+Decided by the human after a proposal (amends the third amendment, item 3):
+1. **The site's viewer is a page of the site**, `docs/viewer.md`, so it shows the site's menu, header and footer. The menu entry Viewer names that page instead of the address of `viewer/`.
+   - The page holds only an empty container and loads the script, style sheet, worker and wheel from the unversioned `viewer/` folder at the site's root, which the package release workflow still replaces. Each version's page therefore runs the viewer of the latest package release.
+   - The script builds its whole interface inside the container, so the site's page and the package's own page (`matcore view`, which has no site around it) hold the same markup.
+   - The script finds the wheel in `viewer/site.json`, written by the release workflow; without that file it calls the local server.
+   - `viewer/index.html` stays, a page of its own without the site's menu.
+2. **The interface** (decided with item 1): the graph runs top to bottom in a narrow column, the dataset linked to its structures, with a legend of node kinds, edge styles and finding borders; the JSON opens with every top-level section folded, a click opening one level, and a jump to a node or finding unfolding the path to it; a key the standard defines at its place is bold black, any other key (an `x-` member, its contents, or a name the JSON Schema reports as unexpected) bold purple; a finding marks the value itself when the value is a number, string, boolean or null, and the key of an object or array; an unexpected name is reported at its own key.
+
+Consequence: until the next package release, the dev site's Viewer page loads the 0.2.0 script, which does not build its interface; the page is blank until then.
