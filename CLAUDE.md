@@ -345,6 +345,8 @@ validates the examples in CI (status step 7).
   when the script fails to load, tested in tests/test_viewer.py; (2) the left menu on wide screens is a light grey
   pane (#f2f2f2 on the sidebar's scroll area and the menu title; the narrow-screen drawer unchanged), in
   docs/assets/matcore/layout.css. Both checked in the browser pane on mkdocs serve.
+  Requested by the human 2026-11-30: the theme's white glow around the sticky menu title (box-shadow 0 0 8px 8px
+  white) showed as a white frame on the grey; removed on wide screens in layout.css (committed on viewer-site-page, not pushed).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

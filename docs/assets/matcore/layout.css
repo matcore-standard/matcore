@@ -121,6 +121,8 @@ summary:hover > .mc-permalink, .mc-permalink:focus-visible { opacity: 1; }
    2026-11-30). On narrow screens the menu is the theme's drawer, left as it is. */
 @media screen and (min-width: 76.25em) {
   .md-sidebar--primary .md-sidebar__scrollwrap, .md-sidebar--primary .md-nav__title { background-color: #f2f2f2; }
+  /* The theme's white glow around the sticky title would show as a white frame on the grey. */
+  .md-sidebar--primary .md-nav__title { box-shadow: none; }
 }
 /* The section entries under "2. Schema", the only menu group at level 3, get the same left bar as the
    page headings under "1. Preamble" (the theme's rule for the integrated table of contents). */
