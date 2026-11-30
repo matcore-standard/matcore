@@ -287,7 +287,7 @@ validates the examples in CI (status step 7).
   Contact (amends 0008), released versions' pages gaining it with the next release of the standard (0085). Found:
   Pyodide is at 314.0.8 (Python 3.14.2), shipping jsonschema 4.26.0, rpds-py, pyyaml, referencing and micropip;
   matcore 0.1.0 on PyPI lacks the examples and the viewer, so the site's viewer starts with the next package release.
-  [in progress, branch site-viewer, committed, not pushed] The site's viewer: src/matcore/viewer/calls.py (new;
+  [done, PR #168 merged 2026-11-29; its CI passed before the merge] The site's viewer: src/matcore/viewer/calls.py (new;
   call(name, arg) answers examples, example and validate, used by the server and the worker alike; the server's
   answers unchanged); viewer/src/worker.js (new, not bundled: Pyodide 314.0.8 from jsDelivr, micropip installs the
   wheel named in ?wheel=, then the packages of jsonschema's format-nongpl extra read from its metadata, before
@@ -303,7 +303,8 @@ validates the examples in CI (status step 7).
   reported. mike keeps viewer/: its deploy (mike 2.2.0, commands.deploy, read 2026-11-29) commits on the existing
   gh-pages tree, deleting only the version's and its aliases' folders, then adding them, versions.json and .nojekyll.
   Not verifiable before a package release: the deploy job on GitHub. Until matcore 0.2.0 is released the dev site's
-  Viewer entry leads to a missing page.
+  Viewer entry leads to a missing page. Step 3 is complete. Next (0089 item 11): release matcore 0.2.0 (examples, viewer),
+  which deploys the site's viewer; then step 4, the local database and the MCP server.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
