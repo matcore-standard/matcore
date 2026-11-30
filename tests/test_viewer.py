@@ -1,6 +1,7 @@
 """`matcore view` serves the viewer on the user's own machine: the page, the bundled examples, the record named on the
 command line, and validation by the package's own validator, with no network beyond 127.0.0.1 (decision 0089 step 3)."""
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -64,6 +65,18 @@ def test_the_site_viewer_gets_the_same_answers_without_a_server(viewer):
     assert call('example', 'no-such-example') is None
     text = '{"minimal": {}}'
     assert call('validate', text) == post(viewer + '/api/validate', text)[1]['findings']
+
+
+def test_the_site_menu_leads_to_the_viewer():
+    """The site's one viewer, outside the versioned pages, is a top-level menu entry: Home, About, Standard, Viewer,
+    Contact (0089, third amendment, amending 0008). Its address follows site_url, so mkdocs.yml stays the only file
+    that names the site's address."""
+    config = (ROOT / 'mkdocs.yml').read_text()
+    site_url = re.search(r'^site_url: (\S+)$', config, re.M).group(1)
+    nav = config[config.index('\nnav:\n'):].split('\n', 2)[2]
+    top = re.findall(r'^  - ([^:]+): ?(.*)$', nav[:re.search(r'^\S', nav, re.M).start()], re.M)
+    assert [name for name, _ in top] == ['Home', 'About', 'Standard', 'Viewer', 'Contact']
+    assert dict(top)['Viewer'] == site_url + 'viewer/'
 
 
 def test_the_browser_checks_the_files_each_time(viewer):
