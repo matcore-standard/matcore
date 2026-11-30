@@ -68,15 +68,19 @@ def test_the_site_viewer_gets_the_same_answers_without_a_server(viewer):
 
 
 def test_the_site_menu_leads_to_the_viewer():
-    """The site's one viewer, outside the versioned pages, is a top-level menu entry: Home, About, Standard, Viewer,
-    Contact (0089, third amendment, amending 0008). Its address follows site_url, so mkdocs.yml stays the only file
-    that names the site's address."""
+    """The viewer is a top-level menu entry, Home, About, Standard, Viewer, Contact (0089, third amendment, amending
+    0008), and a page of the site, with its menu, header and footer (fourth amendment). The page loads the viewer
+    from the unversioned viewer/ folder at the site's root, which each package release replaces: one level above the
+    version's folder (dev/, X.Y.Z/) and one above the page's own."""
     config = (ROOT / 'mkdocs.yml').read_text()
-    site_url = re.search(r'^site_url: (\S+)$', config, re.M).group(1)
     nav = config[config.index('\nnav:\n'):].split('\n', 2)[2]
     top = re.findall(r'^  - ([^:]+): ?(.*)$', nav[:re.search(r'^\S', nav, re.M).start()], re.M)
     assert [name for name, _ in top] == ['Home', 'About', 'Standard', 'Viewer', 'Contact']
-    assert dict(top)['Viewer'] == site_url + 'viewer/'
+    assert dict(top)['Viewer'] == 'viewer.md'
+    page = (ROOT / 'docs/viewer.md').read_text()
+    assert '<div id="mc-viewer"></div>' in page
+    assert '<link rel="stylesheet" href="../../viewer/style.css">' in page
+    assert '<script type="module" src="../../viewer/viewer.js"></script>' in page
 
 
 def test_the_browser_checks_the_files_each_time(viewer):

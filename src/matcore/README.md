@@ -47,7 +47,8 @@ matcore view record.json
 
 This opens the viewer in your browser, served from your own machine. On the left, a graph shows the record's
 structures, computations and settings blocks, and how they link; click one to jump to its JSON. On the right, you can
-edit the record. Findings are marked in place and listed below the editor. You can also load an example or upload a
+edit the record. It opens with its sections folded; a click opens one level. Keys the standard defines are bold
+black, the record's own keys bold purple. Findings are marked in place and listed below the editor. You can also load an example or upload a
 file, re-check with Evaluate, and download the edited record. Without a file, the viewer opens empty.
 
 The same viewer runs on the MatCore site, at https://matcore-standard.github.io/matcore/viewer/. There it validates

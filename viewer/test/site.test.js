@@ -15,12 +15,13 @@ const fakeWheel = () => {
   return join(dir, WHEEL);
 };
 
-test('the site folder holds the page, its worker and the wheel the worker installs', () => {
+test('the site folder holds the page, its worker, the wheel the worker installs and the file naming it', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'site-')), 'viewer');
   assemble(out, fakeWheel());
   assert.deepEqual(readdirSync(out).sort(),
-    ['THIRD-PARTY-LICENSES.txt', 'index.html', WHEEL, 'style.css', 'viewer.js', 'worker.js'].sort());
-  assert.match(readFileSync(join(out, 'index.html'), 'utf8'), new RegExp(`<html lang="en" data-wheel="${WHEEL}">`));
+    ['THIRD-PARTY-LICENSES.txt', 'index.html', 'site.json', WHEEL, 'style.css', 'viewer.js', 'worker.js'].sort());
+  // viewer.js reads site.json beside itself, on the site's Viewer page as on index.html (fourth amendment).
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'site.json'), 'utf8')), { wheel: WHEEL });
   assert.equal(readFileSync(join(out, WHEEL), 'utf8'), 'wheel');
 });
 

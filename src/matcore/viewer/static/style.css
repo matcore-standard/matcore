@@ -1,29 +1,53 @@
-/* MatCore viewer: graph on the left, the record's JSON and its findings on the right. Colours from the site's logo
-   palette (docs/assets/matcore/layout.css). */
-:root {
+/* MatCore viewer, built by viewer.js inside #mc-viewer: graph and legend in a narrow left column, the record's JSON
+   and its findings on the right. The same sheet serves the package's own page and the site's Viewer page, so every
+   rule is scoped to #mc-viewer. Colours from the site's logo palette (docs/assets/matcore/layout.css). */
+#mc-viewer {
   --mc-charcoal: #404040;
   --mc-gold: #D9B266;
   --mc-blue: #A4BCE7;
   --mc-required: #C62828;
   --mc-warning: #7F5F22;
-  font-family: system-ui, sans-serif;
-  color: var(--mc-charcoal);
+  --mc-own: #7B1FA2;
+  display: flex; flex-direction: column; height: 80vh; min-height: 30rem;
+  font-family: system-ui, sans-serif; font-size: .8rem; color: var(--mc-charcoal);
+  border: 1px solid var(--mc-blue);
 }
-body { margin: 0; background: #fff; height: 100vh; display: flex; flex-direction: column; }
-header { display: flex; align-items: center; gap: 1em; padding: .5em 1em; background: var(--mc-charcoal); color: #fff; }
-header h1 { font-size: 1.1em; margin: 0 1em 0 0; white-space: nowrap; }
-#examples { max-width: 20em; }
-button, .button { cursor: pointer; padding: .2em .8em; border: 1px solid var(--mc-gold); border-radius: 3px;
-  background: none; color: inherit; font: inherit; }
-#status { margin-left: auto; }
-main { flex: 1; display: flex; min-height: 0; }
-#graph { flex: 2; border-right: 2px solid var(--mc-blue); min-width: 0; }
-#record { flex: 3; display: flex; flex-direction: column; min-width: 0; }
-#editor { flex: 1; overflow: auto; min-height: 0; }
-#findings { max-height: 30%; overflow: auto; margin: 0; padding: .5em 1em .5em 2.5em; border-top: 2px solid var(--mc-blue);
-  font-size: .9em; }
-#findings:empty { display: none; }
-#findings .finding { border: none; padding: 0; text-align: left; }
-#findings .finding:hover { text-decoration: underline; }
-#findings .error { color: var(--mc-required); }
-#findings .warning { color: var(--mc-warning); }
+/* The site's page: the theme's content column is narrow; the viewer takes the full width beside the menu. */
+body:has(#mc-viewer) .md-grid { max-width: none; }
+#mc-viewer .mc-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 1em; padding: .4em .8em;
+  border-bottom: 2px solid var(--mc-blue); }
+#mc-viewer #examples { max-width: 20em; }
+#mc-viewer button, #mc-viewer .button { cursor: pointer; padding: .2em .8em; border: 1px solid var(--mc-gold);
+  border-radius: 3px; background: none; color: inherit; font: inherit; }
+#mc-viewer #status { margin-left: auto; }
+#mc-viewer .mc-panes { flex: 1; display: flex; min-height: 0; }
+#mc-viewer .mc-left { flex: 0 0 30%; display: flex; flex-direction: column; border-right: 2px solid var(--mc-blue);
+  min-width: 0; }
+#mc-viewer #graph { flex: 1; min-height: 0; }
+#mc-viewer .mc-legend { display: grid; grid-template-columns: 2.2em 1fr; gap: .2em .5em; align-items: center;
+  margin: 0; padding: .5em .8em; border-top: 1px solid var(--mc-blue); font-size: .9em; }
+#mc-viewer .mc-legend dd { margin: 0; }
+#mc-viewer .mc-legend .node { display: block; width: 2em; height: 1em; border: 1px solid var(--mc-charcoal);
+  border-radius: 3px; background: #fff; box-sizing: border-box; }
+#mc-viewer .mc-legend .dataset { background: var(--mc-charcoal); }
+#mc-viewer .mc-legend .structure { background: var(--mc-blue); }
+#mc-viewer .mc-legend .computation { background: var(--mc-gold); }
+#mc-viewer .mc-legend .external { border-style: dashed; }
+#mc-viewer .mc-legend .error { border: 3px solid var(--mc-required); }
+#mc-viewer .mc-legend .warning { border: 3px solid var(--mc-warning); }
+#mc-viewer .mc-legend .edge { display: block; width: 2em; border-top: 1px solid #888; }
+#mc-viewer .mc-legend .link { border-top-style: dashed; }
+#mc-viewer .mc-record { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#mc-viewer #editor { flex: 1; overflow: auto; min-height: 0; }
+#mc-viewer #editor .cm-editor { height: 100%; }
+#mc-viewer .mc-key, #mc-viewer .mc-key * { font-weight: bold; color: #000; }
+#mc-viewer .mc-own, #mc-viewer .mc-own * { color: var(--mc-own); }
+#mc-viewer .cm-lintRange-error { background-color: rgba(198, 40, 40, .15); }
+#mc-viewer .cm-lintRange-warning { background-color: rgba(127, 95, 34, .15); }
+#mc-viewer #findings { max-height: 30%; overflow: auto; margin: 0; padding: .5em 1em .5em 2.5em;
+  border-top: 2px solid var(--mc-blue); }
+#mc-viewer #findings:empty { display: none; }
+#mc-viewer #findings .finding { display: inline; border: none; padding: 0; text-align: left; }
+#mc-viewer #findings .finding:hover { text-decoration: underline; }
+#mc-viewer #findings .error { color: var(--mc-required); }
+#mc-viewer #findings .warning { color: var(--mc-warning); }
