@@ -328,7 +328,7 @@ validates the examples in CI (status step 7).
   JSON opens with each section folded, a jump unfolding the path; keys the standard defines bold black, x- members,
   their contents and unexpected names bold purple; a finding marks a scalar value itself, an object or array at its
   key; the validator reports each unexpected name at its own key (one finding each, rule JSON Schema:
-  additionalProperties). [in progress, branch viewer-site-page, committed 005d7a7 (validator) and 3a2cc43 (viewer), not pushed; next: the human pushes it, then a PR] Files: 0089 (amendment),
+  additionalProperties). [done, PR #170 merged 2026-11-30 as 94511e1; its CI passed before the merge] Files: 0089 (amendment),
   src/matcore/validate.py (schema_findings()), tests/test_package.py (a new test); viewer/src/outline.js (new:
   sectionFolds(), keys()) with viewer/test/outline.test.js; locate.js (values, atKey) and its tests; graph.js
   (dataset edges) and its test; viewer.js; site.js (site.json, index.html copied unchanged) and its test;
@@ -339,14 +339,16 @@ validates the examples in CI (status step 7).
   keys, marks, unfolding on a finding's click) and an assembled gh-pages copy (dev/ built by mkdocs, viewer/ by
   site.js with a fresh wheel: Pyodide loads inside the site page with its menu). Until the next package release
   (0.3.0) the dev site's Viewer page loads the 0.2.0 script and stays blank; viewer/index.html keeps working.
-  Requested by the human 2026-11-30, after the branch's first commits (committed on viewer-site-page, not pushed): (1) the local
+  Requested by the human 2026-11-30, after the branch's first commits (in PR #170): (1) the local
   site (mkdocs serve) showed a blank Viewer page, having no viewer/ folder; docs/viewer.md's script tag now replaces
   the container with a notice (deployed with each package release, not part of a local build; run `matcore view`)
   when the script fails to load, tested in tests/test_viewer.py; (2) the left menu on wide screens is a light grey
   pane (#f2f2f2 on the sidebar's scroll area and the menu title; the narrow-screen drawer unchanged), in
   docs/assets/matcore/layout.css. Both checked in the browser pane on mkdocs serve.
   Requested by the human 2026-11-30: the theme's white glow around the sticky menu title (box-shadow 0 0 8px 8px
-  white) showed as a white frame on the grey; removed on wide screens in layout.css (committed on viewer-site-page, not pushed).
+  white) showed as a white frame on the grey; removed on wide screens in layout.css (in PR #170).
+  Next: release matcore 0.3.0, so the site's viewer/ folder gets the new script and the dev site's Viewer page
+  shows the viewer (blank until then); then 0089 step 4, the local database and the MCP server (matcore-db).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
