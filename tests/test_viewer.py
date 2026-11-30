@@ -55,6 +55,17 @@ def test_the_page_is_served(viewer):
     assert get(viewer + '/style.css')[0] == 200
 
 
+def test_the_site_viewer_gets_the_same_answers_without_a_server(viewer):
+    """The site's viewer runs the package in the browser (0089, third amendment) and asks it what the local page asks
+    the server, so both viewers show the same examples and the same findings."""
+    from matcore.viewer.calls import call
+    assert call('examples') == json.loads(get(viewer + '/api/examples')[1])
+    assert call('example', 'gc-cu-nb-interface') == json.loads(get(viewer + '/api/example/gc-cu-nb-interface')[1])
+    assert call('example', 'no-such-example') is None
+    text = '{"minimal": {}}'
+    assert call('validate', text) == post(viewer + '/api/validate', text)[1]['findings']
+
+
 def test_the_browser_checks_the_files_each_time(viewer):
     """After an upgrade of the package the browser loads the new viewer, not a copy it kept of the old one."""
     with urllib.request.urlopen(viewer + '/viewer.js') as r:
