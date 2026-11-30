@@ -319,6 +319,34 @@ validates the examples in CI (status step 7).
   (the Raman example: its one note, as on the command line); dev's menu links to it, 0.10.0's will with the next
   release of the standard. Next (0089 item 11): step 4, the local database and the MCP server, in the separate
   distribution matcore-db.
+  The human's review of the live viewer, 2026-11-30, and 0089's fourth amendment (decided by the human after a
+  proposal; committed on main b5b80c1): the viewer is a page of the site (docs/viewer.md, menu
+  Viewer → viewer.md), loading the script, style sheet, worker and wheel from the unversioned viewer/ folder (one
+  level above the version's folder), so it shows the site's menu, header and footer; viewer.js builds its whole
+  interface inside #mc-viewer and finds the wheel in viewer/site.json (written by site.js; none means the local
+  server); the graph runs top to bottom in a column of 30% with a legend, the dataset joined to its structures; the
+  JSON opens with each section folded, a jump unfolding the path; keys the standard defines bold black, x- members,
+  their contents and unexpected names bold purple; a finding marks a scalar value itself, an object or array at its
+  key; the validator reports each unexpected name at its own key (one finding each, rule JSON Schema:
+  additionalProperties). [in progress, branch viewer-site-page, committed 005d7a7 (validator) and 3a2cc43 (viewer), not pushed; next: the human pushes it, then a PR] Files: 0089 (amendment),
+  src/matcore/validate.py (schema_findings()), tests/test_package.py (a new test); viewer/src/outline.js (new:
+  sectionFolds(), keys()) with viewer/test/outline.test.js; locate.js (values, atKey) and its tests; graph.js
+  (dataset edges) and its test; viewer.js; site.js (site.json, index.html copied unchanged) and its test;
+  package.json (@codemirror/language 6.13.1, exact, already installed as a dependency of codemirror);
+  static/index.html, style.css (scoped to #mc-viewer; the theme's content column widened on that page), viewer.js
+  rebuilt; docs/viewer.md (new); mkdocs.yml; tests/test_viewer.py (the menu test); src/matcore/README.md. Checked:
+  624 passed, 1 skipped; 22 node tests; mkdocs build --strict; in the browser pane, `matcore view` (folds, purple
+  keys, marks, unfolding on a finding's click) and an assembled gh-pages copy (dev/ built by mkdocs, viewer/ by
+  site.js with a fresh wheel: Pyodide loads inside the site page with its menu). Until the next package release
+  (0.3.0) the dev site's Viewer page loads the 0.2.0 script and stays blank; viewer/index.html keeps working.
+  Requested by the human 2026-11-30, after the branch's first commits (committed on viewer-site-page, not pushed): (1) the local
+  site (mkdocs serve) showed a blank Viewer page, having no viewer/ folder; docs/viewer.md's script tag now replaces
+  the container with a notice (deployed with each package release, not part of a local build; run `matcore view`)
+  when the script fails to load, tested in tests/test_viewer.py; (2) the left menu on wide screens is a light grey
+  pane (#f2f2f2 on the sidebar's scroll area and the menu title; the narrow-screen drawer unchanged), in
+  docs/assets/matcore/layout.css. Both checked in the browser pane on mkdocs serve.
+  Requested by the human 2026-11-30: the theme's white glow around the sticky menu title (box-shadow 0 0 8px 8px
+  white) showed as a white frame on the grey; removed on wide screens in layout.css (committed on viewer-site-page, not pushed).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

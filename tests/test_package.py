@@ -52,6 +52,18 @@ def test_a_finding_points_to_the_offending_value():
     assert all(f.severity == 'error' for f in findings)
 
 
+def test_an_unexpected_name_is_reported_at_its_own_key():
+    """A misspelled name is the error, not the object holding it, so the viewer marks the name itself; each one is a
+    finding of its own, and a record's own x- Properties are not reported (0079)."""
+    r = copy.deepcopy(RECORD)
+    r['minimal']['computation'][0].update({'tsk': 'Dynamics', 'methd': 'PS', 'x-note': 1})
+    r['minimal']['structure'][0]['lable'] = 's'
+    unexpected = [f for f in validate(r) if f.rule == 'JSON Schema: additionalProperties']
+    assert sorted(f.pointer for f in unexpected) == ['/minimal/computation/0/methd', '/minimal/computation/0/tsk',
+                                                     '/minimal/structure/0/lable']
+    assert all(f.severity == 'error' and 'x-' in f.message for f in unexpected)
+
+
 def test_a_record_is_checked_against_the_version_it_names():
     """A record that follows 0.9.0 is valid against 0.9.0 even where 0.10.0 changed the rules: 0.9.0's access terms
     are valid there and not in 0.10.0 (0087 item 5). An older version is reported, not refused."""

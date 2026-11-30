@@ -10,9 +10,9 @@ const pointer = (...path) => path.map((p) => `/${String(p).replaceAll('~', '~0')
  * Return the nodes and edges of a record.
  *
  * Nodes {id, kind, label, detail?, pointer}: the dataset; each labelled structure and computation of minimal; each
- * settings block of a method section; each outside dataset an input names. Edges {source, target, kind, label?}: an
- * input from its source (role as label), a structure to the computations naming it, a settings block to the
- * computations it describes. A reference to nothing in the record gives no edge.
+ * settings block of a method section; each outside dataset an input names. Edges {source, target, kind, label?}: the
+ * dataset to each of its structures, an input from its source (role as label), a structure to the computations naming
+ * it, a settings block to the computations it describes. A reference to nothing in the record gives no edge.
  *
  * @param {*} record the parsed JSON of a record.
  */
@@ -25,7 +25,9 @@ export function graph(record) {
 
   list(minimal.structure).forEach((s, i) => {
     const label = text(object(s).label);
-    if (label && !has(`structure:${label}`)) nodes.push({ id: `structure:${label}`, kind: 'structure', label, pointer: pointer('minimal', 'structure', i) });
+    if (!label || has(`structure:${label}`)) return;
+    nodes.push({ id: `structure:${label}`, kind: 'structure', label, pointer: pointer('minimal', 'structure', i) });
+    edges.push({ source: 'dataset', target: `structure:${label}`, kind: 'dataset' });
   });
   const computations = list(minimal.computation).map(object);
   computations.forEach((c, i) => {

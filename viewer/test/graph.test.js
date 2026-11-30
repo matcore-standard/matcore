@@ -102,3 +102,9 @@ test('findings are counted on the innermost node that holds them, the rest on th
   assert.deepEqual(counts.get('dataset'), { error: 2, warning: 0, info: 0 });
   assert.equal(counts.get('computation:eam-cu'), undefined);
 });
+
+test('the dataset is joined to each of its structures', () => {
+  const g = graph({ minimal: { title: 'T', structure: [{ label: 's1' }, { label: 's2' }, {}] } });
+  assert.deepEqual(g.edges.filter((e) => e.kind === 'dataset').map((e) => [e.source, e.target]),
+    [['dataset', 'structure:s1'], ['dataset', 'structure:s2']]);
+});
