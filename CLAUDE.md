@@ -305,6 +305,13 @@ validates the examples in CI (status step 7).
   Not verifiable before a package release: the deploy job on GitHub. Until matcore 0.2.0 is released the dev site's
   Viewer entry leads to a missing page. Step 3 is complete. Next (0089 item 11): release matcore 0.2.0 (examples, viewer),
   which deploys the site's viewer; then step 4, the local database and the MCP server.
+  [in progress, branch matcore-0.2.0, committed, not pushed] matcore 0.2.0: pyproject.toml and uv.lock at 0.2.0 (uv
+  version); src/matcore/README.md (the PyPI page) drops "This first release validates a record" and gains Validate,
+  View (local, and the site's address) and Examples sections, checked against the commands and the dellmify linter.
+  Checked: the publish and package tests; every example validates with no error or warning; uv build gives a wheel
+  and an sdist that pass twine check; the wheel, installed in a fresh environment with uv.lock's versions, serves the
+  viewer with the nine examples and validates. After the merge, the human tags main matcore-v0.2.0 and pushes the
+  tag; the workflow then builds, deploys the site's viewer (its first run) and waits for the PyPI approval.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
