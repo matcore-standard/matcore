@@ -117,6 +117,11 @@ summary:hover > .mc-permalink, .mc-permalink:focus-visible { opacity: 1; }
   .md-nav--primary > .md-nav__title .md-nav__button.md-logo { display: inline-flex; margin: 0; padding: 0; }
   .md-nav--primary > .md-nav__title .md-nav__button.md-logo img { height: 1.1rem; width: auto; }
 }
+/* Left menu on wide screens: a light grey pane, set apart from the content beside it (requested by the human
+   2026-11-30). On narrow screens the menu is the theme's drawer, left as it is. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap, .md-sidebar--primary .md-nav__title { background-color: #f2f2f2; }
+}
 /* The section entries under "2. Schema", the only menu group at level 3, get the same left bar as the
    page headings under "1. Preamble" (the theme's rule for the integrated table of contents). */
 @media screen and (min-width: 76.25em) {
