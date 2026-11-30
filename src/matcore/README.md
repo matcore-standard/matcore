@@ -38,4 +38,5 @@ for finding in validate(json.load(open('record.json'))):
 ## Licences
 
 All code in this package is licensed under Apache-2.0. The bundled releases of the standard (matcore/releases/) are
-data licensed under CC BY 4.0. See https://matcore.org for the standard.
+data licensed under CC BY 4.0. See https://matcore.org for the standard. The viewer's viewer.js bundles JavaScript
+libraries under the MIT licence; their notices are in matcore/viewer/static/THIRD-PARTY-LICENSES.txt.

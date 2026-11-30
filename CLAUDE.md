@@ -251,7 +251,36 @@ validates the examples in CI (status step 7).
   validator interface in the page, the local backend now and Pyodide in the site's PR; Python endpoint tests and
   node --test tests of the graph and pointer mapping; CI builds the bundle and runs them. Decided by the human: the
   human installs Node.js (not installed on this Mac), then the session installs the npm packages; the built bundle is
-  committed and CI checks it is current (0089's second amendment, awaiting the human's approval to commit on main).
+  committed and CI checks it is current (0089's second amendment, committed on main 7363e62).
+  [in progress, branch matcore-viewer, pushed up to the server part] The parts that need no Node.js, done while Node.js builds from
+  source (Homebrew has no binaries for this Intel Mac): src/matcore/viewer/ (serve(): a ThreadingHTTPServer on
+  127.0.0.1 serving static/ and GET /api/examples, /api/example/NAME, /api/file ({name, text} of FILE, or null), POST
+  /api/validate ({findings}); a request whose Host is not 127.0.0.1 or localhost at the server's port is refused, so a
+  page rebinding its domain cannot read FILE); static/index.html and style.css (header with Example, Upload, Evaluate,
+  Download; graph left, editor and findings right; viewer.js still to come); cli.py (findings_of_text() split from
+  findings_of(); `matcore view [FILE] [--port N] [--no-browser]`); tests/test_viewer.py (new). Checked in the browser
+  pane: the layout renders, the API answers. Pushed by the human. Then viewer/src/graph.js (graph():
+  nodes dataset, structure:LABEL, computation:LABEL with method · task, settings:SECTION/i, external:URI, each with
+  its JSON pointer; edges input (role as label, "role (label)" for a computation in another dataset), structure,
+  settings; any JSON value accepted, repeated labels one node, dangling references no edge; badges(): findings
+  counted on the node with the longest pointer prefix, else the dataset) and viewer/test/graph.test.js (node:test,
+  ten tests; Node.js 26.13.1: all ten fail against an empty graph() and pass against the module), committed 2a9a2f3,
+  not pushed. Then three commits, not pushed: (1) the server sends Cache-Control: no-cache, so a browser rechecks
+  each file and an upgraded package's viewer is loaded (a cached old style sheet was seen in the browser pane);
+  test in tests/test_viewer.py. (2) The page: viewer/package.json and package-lock.json (exact versions; every
+  installed package MIT, checked in its package.json; npm 11 skips esbuild's install script, not needed),
+  .gitignore node_modules/, viewer/src/locate.js (a finding's pointer to text offsets: a property's key, the
+  nearest existing part for an absent one, the parser's offset for text that is not JSON) with
+  viewer/test/locate.test.js (five tests, failed against a stub, pass), viewer/src/viewer.js (editor with findings
+  marked, findings list, graph with badges, click to the JSON, Example, Upload, Evaluate, Download), the bundle
+  static/viewer.js (915 kB) and static/THIRD-PARTY-LICENSES.txt written by viewer/notices.js (npm run build): the
+  licence of every runtime package, and of @dagrejs/dagre and @dagrejs/graphlib, which cytoscape-dagre inlines
+  without a notice (installed as exact dev dependencies for their licence files; the version inlined is some 3.x,
+  its MIT text the same); style.css fixes; the package README names the notices. (3) CI: setup-node 26, npm ci,
+  npm test, npm run build in viewer/, then git diff on src/matcore/viewer/static, all before pytest; test in
+  tests/test_ci.py. Checked: in the browser pane an example loads, validates and draws, a parse error is marked at
+  its line and column, an error badge shows, a dangling input draws no edge, a node click selects its JSON; the
+  wheel is py3-none-any and holds the bundle and notices. Next: the human pushes; then the PR.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

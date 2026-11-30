@@ -3,6 +3,7 @@
 matcore validate [--json] FILE...   prints the findings of each record; exits 1 when any finding is an error.
 matcore examples                    lists the bundled example records with their titles.
 matcore example NAME                prints an example record as JSON.
+matcore view [FILE]                 opens the viewer in the browser, served from this machine.
 """
 import argparse
 import json
@@ -17,12 +18,41 @@ def findings_of(path):
 
     path (str): the file's path.
     """
+    with open(path, encoding='utf-8') as f:
+        return findings_of_text(f.read())
+
+
+def findings_of_text(text):
+    """Return the findings of a record's text, text that is not JSON being one error at its line and column.
+
+    text (str): the record as written.
+    """
     try:
-        with open(path, encoding='utf-8') as f:
-            record = json.load(f)
+        record = json.loads(text)
     except json.JSONDecodeError as e:
         return [Finding('', 'error', 'JSON (RFC 8259)', f'Not valid JSON: {e.msg} at line {e.lineno}, column {e.colno}.')]
     return validate(record)
+
+
+def view_record(file, port, browser):
+    """Serve the viewer until interrupted and return 0.
+
+    file (str | None): a record to open first; port (int): the port, 0 for any free one; browser (bool): whether to
+    open the address in the browser.
+    """
+    import webbrowser
+    from .viewer import serve
+    server = serve(file, port)
+    url = f'http://127.0.0.1:{server.server_address[1]}/'
+    print(f'MatCore viewer at {url} (Ctrl-C to stop)', flush=True)
+    if browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    server.server_close()
+    return 0
 
 
 def main(argv=None):
@@ -38,7 +68,13 @@ def main(argv=None):
     commands.add_parser('examples', help='list the bundled example records')
     show = commands.add_parser('example', help='print an example record as JSON')
     show.add_argument('name', choices=examples.names(), metavar='NAME')
+    view = commands.add_parser('view', help='open the viewer in the browser, served from this machine')
+    view.add_argument('file', nargs='?', metavar='FILE', help='a record to open')
+    view.add_argument('--port', type=int, default=0, help='the port to serve on (default: any free one)')
+    view.add_argument('--no-browser', action='store_true', help='print the address without opening it')
     args = parser.parse_args(argv)
+    if args.command == 'view':
+        return view_record(args.file, args.port, not args.no_browser)
     if args.command == 'examples':
         for name in examples.names():
             print(f'{name}: {examples.load(name)["minimal"]["title"]}')

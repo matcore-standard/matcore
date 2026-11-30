@@ -17,6 +17,19 @@ def test_deploys_wait_for_one_another_and_none_is_dropped():
     assert c['queue'] == 'max'
 
 
+def test_every_run_tests_the_viewer_and_checks_its_committed_bundle():
+    """The package ships the viewer's built JavaScript, committed so that no user needs Node.js (0089, second
+    amendment). CI installs the locked npm packages, runs the JavaScript tests, rebuilds the bundle and its licence
+    notices, and fails if the committed copies differ, all before the Python tests that serve them."""
+    steps = yaml.safe_load((ROOT / '.github/workflows/ci.yml').read_text())['jobs']['validate-and-build']['steps']
+    runs = [s.get('run', '') for s in steps]
+    npm = [runs.index(r) for r in ('npm ci', 'npm test', 'npm run build')]
+    assert all(steps[i].get('working-directory') == 'viewer' for i in npm)
+    check = runs.index('git diff --exit-code -- src/matcore/viewer/static')
+    assert npm == sorted(npm) and npm[-1] < check < runs.index('uv run pytest -q')
+    assert any(s.get('uses', '').startswith('actions/setup-node@') for s in steps[:npm[0]])
+
+
 def test_every_run_tests_the_package_and_the_standard():
     """A pull request is merged on CI's word, so CI runs the test suite, which covers the standard's rules and the
     matcore package (0089, Consequences), before anything is built or deployed."""
