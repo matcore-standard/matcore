@@ -305,7 +305,7 @@ validates the examples in CI (status step 7).
   Not verifiable before a package release: the deploy job on GitHub. Until matcore 0.2.0 is released the dev site's
   Viewer entry leads to a missing page. Step 3 is complete. Next (0089 item 11): release matcore 0.2.0 (examples, viewer),
   which deploys the site's viewer; then step 4, the local database and the MCP server.
-  [in progress, branch matcore-0.2.0, committed, not pushed] matcore 0.2.0: pyproject.toml and uv.lock at 0.2.0 (uv
+  [done, PR #169 merged 2026-11-29 as 606a568; its CI passed before the merge; awaiting the human's tag matcore-v0.2.0] matcore 0.2.0: pyproject.toml and uv.lock at 0.2.0 (uv
   version); src/matcore/README.md (the PyPI page) drops "This first release validates a record" and gains Validate,
   View (local, and the site's address) and Examples sections, checked against the commands and the dellmify linter.
   Checked: the publish and package tests; every example validates with no error or warning; uv build gives a wheel
