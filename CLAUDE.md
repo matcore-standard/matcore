@@ -326,7 +326,7 @@ validates the examples in CI (status step 7).
   interface inside #mc-viewer and finds the wheel in viewer/site.json (written by site.js; none means the local
   server); the graph runs top to bottom in a column of 30% with a legend, the dataset joined to its structures; the
   JSON opens with each section folded, a jump unfolding the path; keys the standard defines bold black, x- members,
-  their contents and unexpected names bold purple; a finding marks a scalar value itself, an object or array at its
+  their contents and unexpected names bold purple (bold dropped in review, see below); a finding marks a scalar value itself, an object or array at its
   key; the validator reports each unexpected name at its own key (one finding each, rule JSON Schema:
   additionalProperties). [done, PR #170 merged 2026-11-30 as 94511e1; its CI passed before the merge] Files: 0089 (amendment),
   src/matcore/validate.py (schema_findings()), tests/test_package.py (a new test); viewer/src/outline.js (new:
@@ -358,6 +358,24 @@ validates the examples in CI (status step 7).
   example (its one note). After the merge, the human tags main matcore-v0.3.0 and pushes the tag; the workflow
   deploys viewer/ with site.json and the 0.3.0 wheel, and uploads to PyPI. Next: the human tags b8da8ca
   matcore-v0.3.0 and pushes the tag; then the deploy and the upload are checked.
+  Found 2026-11-30 (the human reported the dev Viewer page broken, menu moved to the middle, page blank): the tag was
+  not yet pushed, so gh-pages viewer/ still held 0.2.0's files; the Viewer page (on dev since PR #170) loads 0.2.0's
+  style.css, whose unscoped body and main rules pull the theme's layout apart, and 0.2.0's viewer.js, which loads (so
+  the notice does not fire) but finds none of its elements. The earlier prediction ("blank until 0.3.0") missed the
+  layout. No code change: reproduced locally in the session scratchpad, site/now (dev built from main, viewer/ from
+  gh-pages: broken as reported) and site/after (viewer/ assembled by site.js with the 0.3.0 wheel: the viewer runs in
+  the site page, Pyodide validating), served by the site-viewer launch configuration on 127.0.0.1:8766 for the human to
+  check before tagging.
+  Changed in review 2026-11-30 (the human, on that local copy; recorded in 0089 after the fourth amendment): keys
+  coloured, not bold; "Click on graph elements to navigate JSON." above the graph; the menu kept in place on the
+  Viewer page (the theme's 61rem grid left alone; #mc-viewer alone gets a negative right margin reaching to 1.5rem from
+  the window's edge, replacing `.md-grid { max-width: none }`, which moved the menu left); then (same review) a click
+  on a node or finding places the cursor without a selection (a selected `{` made CodeMirror's selection-match
+  highlighting mark every `{` green), and the graph is zoomed to fit the width within 80-100% (fit alone made its text
+  unreadable), edge labels 10 px, the left column 40%, the legend in two columns. Files: style.css, viewer.js
+  and the bundle, src/matcore/README.md (key colours), 0089. Checked on the local copy at 1440 px: menu at the same
+  place as on the DFT page, no horizontal scroll, keys weight 400. [in progress, branch viewer-review, committed, not pushed; 0089's
+  note on main] Next: a PR with these, then the tag matcore-v0.3.0 on that PR's merge commit (the version stays 0.3.0, never published).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
