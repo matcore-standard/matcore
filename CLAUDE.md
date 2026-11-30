@@ -349,6 +349,14 @@ validates the examples in CI (status step 7).
   white) showed as a white frame on the grey; removed on wide screens in layout.css (in PR #170).
   Next: release matcore 0.3.0, so the site's viewer/ folder gets the new script and the dev site's Viewer page
   shows the viewer (blank until then); then 0089 step 4, the local database and the MCP server (matcore-db).
+  matcore 0.3.0 (decided by the human 2026-11-30) [in progress, branch matcore-0.3.0, committed, not pushed; next
+  the human pushes it, then a PR]: pyproject.toml and uv.lock at 0.3.0 (uv version); src/matcore/README.md's View section names the legend,
+  the folds, the key colours and the site's menu entry, its sentences varied to clear the dellmify linter's uniform
+  cadence (present since PR #170). Checked: the publish, package, viewer and record-example tests; uv build gives a
+  wheel and an sdist that pass twine check, the wheel holding the new static files; installed in a fresh environment
+  with uv.lock's versions, it serves the new page (#mc-viewer) with the nine examples and validates the Raman
+  example (its one note). After the merge, the human tags main matcore-v0.3.0 and pushes the tag; the workflow
+  deploys viewer/ with site.json and the 0.3.0 wheel, and uploads to PyPI.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
