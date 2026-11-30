@@ -377,6 +377,14 @@ validates the examples in CI (status step 7).
   place as on the DFT page, no horizontal scroll, keys weight 400. [done, PR #172 merged 2026-11-30 as e84f2f9; its CI passed before
   the merge; 0089's note on main 0f3dc74] Next: the human tags e84f2f9 matcore-v0.3.0 (not b8da8ca; the version stays 0.3.0, never
   published) and pushes the tag.
+  Released 2026-11-30: the human tagged e84f2f9 matcore-v0.3.0; run 46438616316 passed build, publish and
+  deploy-viewer. Checked: PyPI's index lists matcore-0.3.0's wheel and sdist; gh-pages viewer/ holds the 0.3.0 wheel
+  and site.json, its style.css and viewer.js identical to main's, versions.json unchanged; the live dev Viewer page
+  loads Pyodide inside the site, lists the nine examples, validates the Raman example (its one note), the menu at the
+  place it has on the other pages, no sideways scroll, keys not bold. Seen: the Raman graph is wider than its column
+  at 80% and is cut at both sides until dragged. The 0.10.0 pages gain the Viewer entry with the next release of the
+  standard. Next (0089 item 11): step 4, the local database and the MCP server, in the separate distribution
+  matcore-db.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
