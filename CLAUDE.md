@@ -252,7 +252,7 @@ validates the examples in CI (status step 7).
   node --test tests of the graph and pointer mapping; CI builds the bundle and runs them. Decided by the human: the
   human installs Node.js (not installed on this Mac), then the session installs the npm packages; the built bundle is
   committed and CI checks it is current (0089's second amendment, committed on main 7363e62).
-  [in progress, branch matcore-viewer, pushed up to the server part] The parts that need no Node.js, done while Node.js builds from
+  [done, PR #167 merged 2026-11-29; its CI passed before the merge] The parts that need no Node.js, done while Node.js builds from
   source (Homebrew has no binaries for this Intel Mac): src/matcore/viewer/ (serve(): a ThreadingHTTPServer on
   127.0.0.1 serving static/ and GET /api/examples, /api/example/NAME, /api/file ({name, text} of FILE, or null), POST
   /api/validate ({findings}); a request whose Host is not 127.0.0.1 or localhost at the server's port is refused, so a
@@ -280,7 +280,8 @@ validates the examples in CI (status step 7).
   npm test, npm run build in viewer/, then git diff on src/matcore/viewer/static, all before pytest; test in
   tests/test_ci.py. Checked: in the browser pane an example loads, validates and draws, a parse error is marked at
   its line and column, an error badge shows, a dangling input draws no edge, a node click selects its JSON; the
-  wheel is py3-none-any and holds the bundle and notices. Next: the human pushes; then the PR.
+  wheel is py3-none-any and holds the bundle and notices. Step 3 is complete. Next (0089): the site's
+  viewer, validating in the browser through Pyodide, in its own PR.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
