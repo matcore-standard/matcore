@@ -12,10 +12,44 @@ import { locate } from './locate.js';
 
 cytoscape.use(dagre);
 
-// The backend: the local server of `matcore view`. The site's page will answer the same calls through Pyodide.
-const api = (path, init) => fetch(`api/${path}`, init)
-  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`The viewer's server answered ${r.status} to ${path}.`))));
-const validate = (text) => api('validate', { method: 'POST', body: text }).then((r) => r.findings);
+// The validator answers the calls of matcore.viewer.calls (examples, example, validate) and file: the local server of
+// `matcore view`, or, on the site's page (marked with data-wheel), the package in a Web Worker through Pyodide (decision
+// 0089, third amendment).
+function server(name, arg) {
+  const path = { examples: 'examples', example: `example/${arg}`, file: 'file', validate: 'validate' }[name];
+  return fetch(`api/${path}`, name === 'validate' ? { method: 'POST', body: arg } : undefined)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`The viewer's server answered ${r.status} to ${path}.`))))
+    .then((r) => (name === 'validate' ? r.findings : r));
+}
+
+function worker(wheel) {
+  const w = new Worker(`worker.js?wheel=${encodeURIComponent(wheel)}`, { type: 'module' });
+  const pending = new Map();
+  let next = 0;
+  let failed;
+  w.onmessage = ({ data: { id, result, error } }) => {
+    const p = pending.get(id);
+    pending.delete(id);
+    if (error === undefined) p.resolve(result);
+    else p.reject(new Error(error));
+  };
+  w.onerror = () => {
+    failed = new Error('The validator could not be loaded; it needs Pyodide from cdn.jsdelivr.net.');
+    for (const p of pending.values()) p.reject(failed);
+    pending.clear();
+  };
+  return (name, arg) => {
+    if (name === 'file') return Promise.resolve(null);
+    if (failed) return Promise.reject(failed);
+    return new Promise((resolve, reject) => {
+      pending.set(next, { resolve, reject });
+      w.postMessage({ id: next++, name, arg });
+    });
+  };
+}
+
+const wheel = document.documentElement.dataset.wheel;
+const call = wheel ? worker(wheel) : server;
 
 const $ = (id) => document.getElementById(id);
 const status = (message) => { $('status').textContent = message; };
@@ -75,7 +109,7 @@ function draw(record) {
 async function evaluate() {
   status('Evaluating…');
   const current = text();
-  findings = await validate(current);
+  findings = await call('validate', current);
   editor.dispatch(setDiagnostics(editor.state, findings.map((f) => ({ ...locate(current, f.pointer),
     severity: f.severity, message: f.message, source: f.rule }))));
   $('findings').replaceChildren(...findings.map((f) => {
@@ -108,7 +142,7 @@ const failed = (e) => status(e.message);
 $('evaluate').onclick = () => evaluate().catch(failed);
 $('examples').onchange = (e) => {
   const example = e.target.value;
-  if (example) api(`example/${example}`).then((r) => load(JSON.stringify(r, null, 2), `${example}.json`)).catch(failed);
+  if (example) call('example', example).then((r) => load(JSON.stringify(r, null, 2), `${example}.json`)).catch(failed);
 };
 $('upload').onchange = async (e) => {
   const [file] = e.target.files;
@@ -123,7 +157,8 @@ $('download').onclick = () => {
   URL.revokeObjectURL(link.href);
 };
 
-Promise.all([api('examples'), api('file')]).then(([examples, opened]) => {
+if (wheel) status('Loading the validator…');
+Promise.all([call('examples'), call('file')]).then(([examples, opened]) => {
   $('examples').append(...examples.map((x) => new Option(x.title, x.name)));
   if (opened) return load(opened.text, opened.name);
   status('Choose an example or upload a record.');
