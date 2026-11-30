@@ -339,6 +339,12 @@ validates the examples in CI (status step 7).
   keys, marks, unfolding on a finding's click) and an assembled gh-pages copy (dev/ built by mkdocs, viewer/ by
   site.js with a fresh wheel: Pyodide loads inside the site page with its menu). Until the next package release
   (0.3.0) the dev site's Viewer page loads the 0.2.0 script and stays blank; viewer/index.html keeps working.
+  Requested by the human 2026-11-30, after the branch's first commits (committed on viewer-site-page, not pushed): (1) the local
+  site (mkdocs serve) showed a blank Viewer page, having no viewer/ folder; docs/viewer.md's script tag now replaces
+  the container with a notice (deployed with each package release, not part of a local build; run `matcore view`)
+  when the script fails to load, tested in tests/test_viewer.py; (2) the left menu on wide screens is a light grey
+  pane (#f2f2f2 on the sidebar's scroll area and the menu title; the narrow-screen drawer unchanged), in
+  docs/assets/matcore/layout.css. Both checked in the browser pane on mkdocs serve.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
