@@ -1,0 +1,24 @@
+{
+  "name": "matcore-viewer",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/viewer.js --bundle --minify --format=esm --outfile=../src/matcore/viewer/static/viewer.js && node notices.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@codemirror/lang-json": "6.0.2",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "codemirror": "6.0.2",
+    "cytoscape": "3.35.0",
+    "cytoscape-dagre": "4.1.0",
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": {
+    "@dagrejs/dagre": "3.1.4",
+    "esbuild": "0.28.2"
+  }
+}
