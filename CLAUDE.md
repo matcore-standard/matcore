@@ -305,13 +305,20 @@ validates the examples in CI (status step 7).
   Not verifiable before a package release: the deploy job on GitHub. Until matcore 0.2.0 is released the dev site's
   Viewer entry leads to a missing page. Step 3 is complete. Next (0089 item 11): release matcore 0.2.0 (examples, viewer),
   which deploys the site's viewer; then step 4, the local database and the MCP server.
-  [done, PR #169 merged 2026-11-29 as 606a568; its CI passed before the merge; awaiting the human's tag matcore-v0.2.0] matcore 0.2.0: pyproject.toml and uv.lock at 0.2.0 (uv
+  [done, PR #169 merged 2026-11-29 as 606a568; its CI passed before the merge; released] matcore 0.2.0: pyproject.toml and uv.lock at 0.2.0 (uv
   version); src/matcore/README.md (the PyPI page) drops "This first release validates a record" and gains Validate,
   View (local, and the site's address) and Examples sections, checked against the commands and the dellmify linter.
   Checked: the publish and package tests; every example validates with no error or warning; uv build gives a wheel
   and an sdist that pass twine check; the wheel, installed in a fresh environment with uv.lock's versions, serves the
   viewer with the nine examples and validates. After the merge, the human tags main matcore-v0.2.0 and pushes the
   tag; the workflow then builds, deploys the site's viewer (its first run) and waits for the PyPI approval.
+  Released 2026-11-29: the human tagged 606a568 matcore-v0.2.0; run 46340765678 passed build, publish and
+  deploy-viewer (the upload did not wait, the environment pypi having no required reviewer). Checked: PyPI's index
+  lists matcore-0.2.0's wheel and sdist (its JSON summary still said 0.1.0, a cache); gh-pages holds viewer/ with the
+  0.2.0 wheel and versions.json is unchanged; the live viewer loads Pyodide, lists the nine examples and validates
+  (the Raman example: its one note, as on the command line); dev's menu links to it, 0.10.0's will with the next
+  release of the standard. Next (0089 item 11): step 4, the local database and the MCP server, in the separate
+  distribution matcore-db.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
