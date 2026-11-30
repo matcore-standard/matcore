@@ -80,7 +80,9 @@ def test_the_site_menu_leads_to_the_viewer():
     page = (ROOT / 'docs/viewer.md').read_text()
     assert '<div id="mc-viewer"></div>' in page
     assert '<link rel="stylesheet" href="../../viewer/style.css">' in page
-    assert '<script type="module" src="../../viewer/viewer.js"></script>' in page
+    script = re.search(r'<script type="module" src="\.\./\.\./viewer/viewer\.js" onerror="([^"]*)"></script>', page)
+    # A local build of the site (mkdocs serve) has no viewer/ folder: the page says so instead of staying blank.
+    assert 'matcore view' in script.group(1)
 
 
 def test_the_browser_checks_the_files_each_time(viewer):
