@@ -12,8 +12,9 @@
   font-family: system-ui, sans-serif; font-size: .8rem; color: var(--mc-charcoal);
   border: 1px solid var(--mc-blue);
 }
-/* The site's page: the theme's content column is narrow; the viewer takes the full width beside the menu. */
-body:has(#mc-viewer) .md-grid { max-width: none; }
+/* The site's page: the theme centres a 61rem grid holding the menu and the content. The grid, and so the menu, stays
+   where it is on every page; the viewer alone reaches right into the margin, to 1.5rem from the window's edge. */
+.md-content #mc-viewer { margin-right: min(0px, calc((61rem - 100vw) / 2 + 1.5rem)); }
 #mc-viewer .mc-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 1em; padding: .4em .8em;
   border-bottom: 2px solid var(--mc-blue); }
 #mc-viewer #examples { max-width: 20em; }
@@ -21,10 +22,11 @@ body:has(#mc-viewer) .md-grid { max-width: none; }
   border-radius: 3px; background: none; color: inherit; font: inherit; }
 #mc-viewer #status { margin-left: auto; }
 #mc-viewer .mc-panes { flex: 1; display: flex; min-height: 0; }
-#mc-viewer .mc-left { flex: 0 0 30%; display: flex; flex-direction: column; border-right: 2px solid var(--mc-blue);
+#mc-viewer .mc-left { flex: 0 0 40%; display: flex; flex-direction: column; border-right: 2px solid var(--mc-blue);
   min-width: 0; }
+#mc-viewer .mc-hint { margin: 0; padding: .4em .8em; border-bottom: 1px solid var(--mc-blue); }
 #mc-viewer #graph { flex: 1; min-height: 0; }
-#mc-viewer .mc-legend { display: grid; grid-template-columns: 2.2em 1fr; gap: .2em .5em; align-items: center;
+#mc-viewer .mc-legend { display: grid; grid-template-columns: 2.2em 1fr 2.2em 1fr; gap: .2em .5em; align-items: center;
   margin: 0; padding: .5em .8em; border-top: 1px solid var(--mc-blue); font-size: .9em; }
 #mc-viewer .mc-legend dd { margin: 0; }
 #mc-viewer .mc-legend .node { display: block; width: 2em; height: 1em; border: 1px solid var(--mc-charcoal);
@@ -40,7 +42,7 @@ body:has(#mc-viewer) .md-grid { max-width: none; }
 #mc-viewer .mc-record { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 #mc-viewer #editor { flex: 1; overflow: auto; min-height: 0; }
 #mc-viewer #editor .cm-editor { height: 100%; }
-#mc-viewer .mc-key, #mc-viewer .mc-key * { font-weight: bold; color: #000; }
+#mc-viewer .mc-key, #mc-viewer .mc-key * { color: #000; }
 #mc-viewer .mc-own, #mc-viewer .mc-own * { color: var(--mc-own); }
 #mc-viewer .cm-lintRange-error { background-color: rgba(198, 40, 40, .15); }
 #mc-viewer .cm-lintRange-warning { background-color: rgba(127, 95, 34, .15); }

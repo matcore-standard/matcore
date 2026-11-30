@@ -66,6 +66,7 @@ root.innerHTML = `
   </div>
   <div class="mc-panes">
     <section class="mc-left">
+      <p class="mc-hint">Click on graph elements to navigate JSON.</p>
       <div id="graph" aria-label="Record graph"></div>
       <dl class="mc-legend" aria-label="Legend">
         <dt><span class="node dataset"></span></dt><dd>Dataset (minimal)</dd>
@@ -90,7 +91,7 @@ const status = (message) => { $('status').textContent = message; };
 let name = 'record.json';
 let findings = [];
 
-// Keys marked as the standard's (bold black) or the record's own (bold purple), recomputed on each evaluation and
+// Keys marked as the standard's (black) or the record's own (purple), recomputed on each evaluation and
 // carried through edits in between.
 const setKeys = StateEffect.define();
 const keyMarks = StateField.define({
@@ -104,14 +105,15 @@ const editor = new EditorView({ parent: $('editor'), extensions: [basicSetup, js
 const text = () => editor.state.doc.toString();
 
 /**
- * Unfold, select and scroll to the part of the text a JSON pointer names.
- * @param {string} pointer the JSON pointer. @param {boolean} [atKey] select a property's key whatever its value.
+ * Unfold, put the cursor at and scroll to the part of the text a JSON pointer names. The cursor selects nothing: a
+ * selection would make the editor highlight every other occurrence of the same text, e.g. every {.
+ * @param {string} pointer the JSON pointer. @param {boolean} [atKey] go to a property's key whatever its value.
  */
 function show(pointer, atKey) {
-  const { from, to } = locate(text(), pointer, atKey);
+  const { from } = locate(text(), pointer, atKey);
   const folded = [];
   foldedRanges(editor.state).between(0, editor.state.doc.length, (a, b) => { if (a <= from && from <= b) folded.push({ from: a, to: b }); });
-  editor.dispatch({ selection: EditorSelection.single(from, to),
+  editor.dispatch({ selection: EditorSelection.cursor(from),
     effects: [...folded.map((r) => unfoldEffect.of(r)), EditorView.scrollIntoView(from, { y: 'center' })] });
   editor.focus();
 }
@@ -131,7 +133,7 @@ const cy = cytoscape({
     { selector: 'node[severity="error"]', style: { 'border-width': 3, 'border-color': '#C62828' } },
     { selector: 'edge', style: { 'curve-style': 'bezier', 'target-arrow-shape': 'triangle', width: 1,
       'line-color': '#888', 'target-arrow-color': '#888' } },
-    { selector: 'edge[label]', style: { label: 'data(label)', 'font-size': 9,
+    { selector: 'edge[label]', style: { label: 'data(label)', 'font-size': 10,
       'text-background-color': '#fff', 'text-background-opacity': 1 } },
     { selector: 'edge[kind!="input"]', style: { 'line-style': 'dashed' } },
   ],
@@ -152,7 +154,13 @@ function draw(record) {
     }),
     ...g.edges.map((e, i) => ({ data: { id: `edge${i}`, ...e } })),
   ]);
-  cy.layout({ name: 'dagre', rankDir: 'TB', nodeSep: 15, rankSep: 40 }).run();
+  cy.layout({ name: 'dagre', rankDir: 'TB', nodeSep: 15, rankSep: 40, fit: false }).run();
+  // Shrunk to fit the pane's width, but never below 80% so the text stays readable, and never enlarged; the top of the
+  // graph at the top of its pane, centred across. A graph larger than the pane is dragged to pan.
+  const box = cy.elements().boundingBox();
+  const zoom = Math.min(1, Math.max(0.8, (cy.width() - 24) / box.w));
+  cy.zoom(zoom);
+  cy.pan({ x: (cy.width() - box.w * zoom) / 2 - box.x1 * zoom, y: 12 - box.y1 * zoom });
 }
 
 // A finding about a name itself (an unexpected one) is marked at its key, not at its value.
