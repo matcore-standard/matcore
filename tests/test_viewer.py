@@ -55,6 +55,12 @@ def test_the_page_is_served(viewer):
     assert get(viewer + '/style.css')[0] == 200
 
 
+def test_the_browser_checks_the_files_each_time(viewer):
+    """After an upgrade of the package the browser loads the new viewer, not a copy it kept of the old one."""
+    with urllib.request.urlopen(viewer + '/viewer.js') as r:
+        assert r.headers['Cache-Control'] == 'no-cache'
+
+
 def test_only_the_viewer_files_are_served(viewer):
     """A path outside the viewer's own files reveals nothing else on the machine."""
     assert get(viewer + '/../../validate.py')[0] == 404

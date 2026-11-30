@@ -30,6 +30,11 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_error(403)
         return False
 
+    def end_headers(self):
+        """Ask the browser to check each file before reusing its copy, so an upgraded package's viewer is loaded."""
+        self.send_header('Cache-Control', 'no-cache')
+        super().end_headers()
+
     def send_json(self, value, status=200):
         """Send a value as a JSON response.
 
