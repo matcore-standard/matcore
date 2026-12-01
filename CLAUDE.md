@@ -385,6 +385,13 @@ validates the examples in CI (status step 7).
   at 80% and is cut at both sides until dragged. The 0.10.0 pages gain the Viewer entry with the next release of the
   standard. Next (0089 item 11): step 4, the local database and the MCP server, in the separate distribution
   matcore-db.
+  Requested by the human 2026-11-30: before building matcore-db, a message to the Matterstack agent describing the
+  new tools and the matcore-db plan and asking for feedback, since Matterstack would likely run matcore-db on AWS for
+  its internal database. Drafted in the session scratchpad (REPLY_FROM_MATCORE_4.md; the human forwards it): the
+  validator (and that it covers Matterstack's check_record.py except its rule that a settings block names only
+  computations of its section's method, which the message proposes to add; PROPOSED, NOT DECIDED), the viewer, the
+  examples, 0089's matcore-db plan, and questions D1-D10 (scope records vs rows, volume and versions, AWS services,
+  access control, ingest, their agents' queries, MCP tools, writes, ids, the validator). Step 4 waits for the answer.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
