@@ -3385,6 +3385,13 @@
         "description": "A URI pointing to the dataset in the repository.",
         "type": "string",
         "format": "uri"
+       },
+       "revision": {
+        "description": "The tag, snapshot or commit under which the repository holds this version of the dataset.",
+        "type": "string",
+        "not": {
+         "const": "Unknown"
+        }
        }
       },
       "required": [

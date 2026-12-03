@@ -392,6 +392,64 @@ validates the examples in CI (status step 7).
   computations of its section's method, which the message proposes to add; PROPOSED, NOT DECIDED), the viewer, the
   examples, 0089's matcore-db plan, and questions D1-D10 (scope records vs rows, volume and versions, AWS services,
   access control, ingest, their agents' queries, MCP tools, writes, ids, the validator). Step 4 waits for the answer.
+  Matterstack's answer (MESSAGE_TO_MATCORE_AGENT_4.md in the assessment folder), received 2026-12-01: rows and files in
+  S3 as Iceberg tables, a dataset version an Iceberg snapshot with a tag; one ingest service writes each version's
+  record; a row index of their own; portable beyond AWS; a possible GovCloud enclave with its own catalog. D1 records
+  only, rows reached through dataset-location, x- members stored and full-text searched but not indexed; D2 tens of
+  datasets, a few hundred versions a year; D3 SQLite only, one index file in object storage, MCP over stdio on a local
+  copy, needing (a) records and index read and written by URL through a multi-backend library such as fsspec, (b) no
+  AWS service, (c) the index buildable from a directory or bucket of records; D4 one organization per server, no
+  authentication or filtering in the server, and a public index that never ingests a restricted record or one with a
+  handling-restriction; D5 push ingest, idempotent per (id, dataset-version), refusing a record with an error, every
+  version kept; D6 seven questions (forces for Hf-O systems with a functional; lineage of a model; the version a
+  training used; units and shapes; code and version; temperature; a diff of two versions); D7 list versions, compare
+  two, follow input links both ways, return a computation's included-quantity entries; D8 no writes through MCP; D9
+  ids minted by them with prefix ms-, asking that the id rule allow an organization's prefix; D10 they will move to
+  matcore validate, agree to the settings-block rule, and ask for the rule that an input's computation-label names a
+  local computation only when no dataset is given (already in checks.py, tested in tests/test_checks.py). Their
+  questions: (1) how a record points at one table of a catalog at one tag; (2) whether matcore-db meets D3's three
+  requirements; (3) two Agent Skills shipped with the package and versioned with the standard (a pipeline's record
+  emitter, with per-code tables of input files to fields; helping a person describe a dataset from its files), sharing
+  one reference file of judgments (computation boundaries, where a stored field belongs, when to write Unknown).
+  PROPOSED, NOT DECIDED (recommendations given to the human 2026-12-01): (1) dataset-location gains an optional
+  `revision`, "The tag, snapshot or commit under which the repository holds this version of the dataset.", as software
+  › revision; link names the table; a minor, non-breaking change in the next release; an input naming another record
+  gives that record's address as input › dataset, so lineage resolves in matcore-db without an id scheme; (2) yes,
+  amending 0089 (PostgreSQL deferred until someone needs it; storage by fsspec URL, s3fs an optional extra; one
+  writer, the index written locally and uploaded whole; the index derived from the records, rebuildable); D4's rule
+  for the public index and D5's ingest rules adopted; warnings and notes stored with the record; (3) yes, as one skill
+  with two modes sharing references/, rather than two skills; per-code tables traced to each code's documentation;
+  after matcore-db's first version; a test that the skill names the current standard version, as the examples do.
+  (Superseded: decided by 0090.)
+  Ruling 0090 (docs/decisions/0090-matterstack-database-answers.md; the human chose each recommendation 2026-12-02;
+  amends 0089 items 8, 10, 11): (1) dataset-location gains an optional `revision` after link, "The tag, snapshot or
+  commit under which the repository holds this version of the dataset.", in the next minor release (a change to the
+  standard; no record breaks); links between records use the other record's address in input › dataset; (2)
+  matcore-db is SQLite only (PostgreSQL deferred, 0089 step 5 waiting), storage by URL through fsspec with backends as
+  optional extras, the index derived from the records and rebuildable, one writer uploading the whole index, x-
+  members stored and searched, not indexed; (3) ingest refuses a record with an error, stores warnings and notes,
+  keeps every version, and is idempotent per (id, dataset-version), a different record under a stored pair refused
+  (judgment call: a published version does not change, 0087 item 1); (4) the public index never ingests a restricted
+  or handling-restricted record; (5) one Agent Skill in the matcore package with two modes (pipeline emitter; helping
+  a person describe a dataset) sharing reference files, per-code tables traced to each code's documentation, tied to
+  the current release by a test, written after matcore-db's first version. PROPOSED, NOT DECIDED (0090): the MCP
+  tools of D7; the settings-block validator rule; the skill's name and installation; an organization's own id prefix
+  (D9, for 0084's open point). Ruling committed on main; the reply to Matterstack drafted in the scratchpad
+  (REPLY_FROM_MATCORE_5.md; the human forwards it). Next: the revision PR, then matcore-db (0089 step 4).
+  Matterstack's answer (MESSAGE_TO_MATCORE_AGENT_5.md, now in /Users/tadmor/ArqOff/MATTERSTACK/DATABASE/mud/matcore/
+  correspondence/), 2026-12-02: one skill accepted; asks how a stored record is corrected when its version's data do
+  not change (0090 item 3 refused it), and the interim x- name for the tag. 0090's amendment (decided by the human
+  2026-12-02, after a proposal): no change to the standard, provenance's Metadata update already keeping the version;
+  matcore-db accepts a different record under a stored (id, dataset-version) as a new revision when its provenance adds
+  a Metadata update or Admin update event (no more Version update events) and its matcore › creation-date is later,
+  keeps every revision numbered from 1, serves the latest and says which; only id and dataset-version are closed to
+  change; input › dataset addresses name the version, resolved to its latest revision; until the release adding
+  revision, the tag goes in an x-revision member of each dataset-location entry. Reply drafted in the scratchpad
+  (REPLY_FROM_MATCORE_6.md; the human forwards it).
+  [in progress, branch dataset-location-revision, committed, not pushed] 0090 item 1: schema/minimal.yaml
+  (dataset-location › revision after link, optional string, the ruling's description, values null as software ›
+  revision), tests/test_properties.py (the dataset-location test), 02-minimal and the JSON Schema regenerated; examples
+  unchanged (the whole-record examples name 0.10.0, which has no revision). Next: the human pushes, then the PR.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -538,7 +596,8 @@ record or marked PROPOSED, NOT DECIDED.
      Schema answer at matcore-standard.github.io/matcore/0.10.0/. Next: the notice to Matterstack (P3, A17, the tag),
      drafted in the session scratchpad, which the human forwards; the open point on access › right refusing Unknown
      (PR #160).
-   - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: none yet.
+   - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: minimal dataset-location gains
+     an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks).
    - Changes to the standard from 0.9.0 to 0.10.0 (released in 0.10.0, its entry in releases.yaml summarizing them;
      0087 and 0088, PRs #157-#160): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
      repeated condition noting how its qualified entries combine and its qualifier saying "the run" (breaks 0.9.0
