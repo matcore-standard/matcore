@@ -2841,6 +2841,15 @@ properties:
       format: uri
       examples: ['https://www.repository.cam.ac.uk/handle/1810/317974']
     repeatable: false
+  - name: revision
+    required: false
+    description: The tag, snapshot or commit under which the repository holds this version of the dataset.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values: null
+    repeatable: false
 - name: funding
   required: false
   description: >-

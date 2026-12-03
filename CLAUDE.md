@@ -446,6 +446,10 @@ validates the examples in CI (status step 7).
   change; input › dataset addresses name the version, resolved to its latest revision; until the release adding
   revision, the tag goes in an x-revision member of each dataset-location entry. Reply drafted in the scratchpad
   (REPLY_FROM_MATCORE_6.md; the human forwards it).
+  [in progress, branch dataset-location-revision, committed, not pushed] 0090 item 1: schema/minimal.yaml
+  (dataset-location › revision after link, optional string, the ruling's description, values null as software ›
+  revision), tests/test_properties.py (the dataset-location test), 02-minimal and the JSON Schema regenerated; examples
+  unchanged (the whole-record examples name 0.10.0, which has no revision). Next: the human pushes, then the PR.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -592,7 +596,8 @@ record or marked PROPOSED, NOT DECIDED.
      Schema answer at matcore-standard.github.io/matcore/0.10.0/. Next: the notice to Matterstack (P3, A17, the tag),
      drafted in the session scratchpad, which the human forwards; the open point on access › right refusing Unknown
      (PR #160).
-   - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: none yet.
+   - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: minimal dataset-location gains
+     an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks).
    - Changes to the standard from 0.9.0 to 0.10.0 (released in 0.10.0, its entry in releases.yaml summarizing them;
      0087 and 0088, PRs #157-#160): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
      repeated condition noting how its qualified entries combine and its qualifier saying "the run" (breaks 0.9.0

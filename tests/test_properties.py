@@ -403,14 +403,18 @@ def test_related_content_structure():
 def test_dataset_location_says_where_the_dataset_is_stored():
     """A dataset may be stored in, or mirrored across, repositories; each location names its repository and
     gives the dataset's DOI there and a required link. The property is optional, since metadata may
-    accompany the dataset itself (0029)."""
+    accompany the dataset itself (0029). An optional revision names the version within the repository, e.g. a tag
+    of a table, as software › revision does for code (0090 item 1)."""
     d = minimal('dataset-location')
     names = [p['name'] for p in yaml.safe_load(open(ROOT / 'schema/minimal.yaml'))['properties']]
     assert names.index('dataset-location') == names.index('publication') + 1
     assert tree(d) == ('dataset-location', False, True, None, (), (
         ('repository', False, False, 'string', (), ()),
         ('doi', False, False, 'string', (), ()),
-        ('link', True, False, 'string', (), ())))
+        ('link', True, False, 'string', (), ()),
+        ('revision', False, False, 'string', (), ())))
+    assert sub(d, 'revision')['description'] == (
+        'The tag, snapshot or commit under which the repository holds this version of the dataset.')
     assert d['notes'] == ['Note: Omit when the metadata accompanies the dataset itself.']
     assert sub(d, 'link')['values']['format'] == 'uri'
     assert sub(d, 'doi')['values']['examples'] == ['https://doi.org/10.17863/CAM.65004']
