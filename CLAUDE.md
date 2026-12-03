@@ -446,10 +446,10 @@ validates the examples in CI (status step 7).
   change; input › dataset addresses name the version, resolved to its latest revision; until the release adding
   revision, the tag goes in an x-revision member of each dataset-location entry. Reply drafted in the scratchpad
   (REPLY_FROM_MATCORE_6.md; the human forwards it).
-  [in progress, branch dataset-location-revision, committed, not pushed] 0090 item 1: schema/minimal.yaml
+  [done, PR #173 merged 2026-12-02 as 894b985; its CI passed before the merge] 0090 item 1: schema/minimal.yaml
   (dataset-location › revision after link, optional string, the ruling's description, values null as software ›
   revision), tests/test_properties.py (the dataset-location test), 02-minimal and the JSON Schema regenerated; examples
-  unchanged (the whole-record examples name 0.10.0, which has no revision). Next: the human pushes, then the PR.
+  unchanged (the whole-record examples name 0.10.0, which has no revision). Next: matcore-db (0089 step 4), to 0090.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
