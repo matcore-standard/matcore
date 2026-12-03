@@ -49,3 +49,20 @@ It also asked that ingest be idempotent per `(id, dataset-version)`, that a reco
   - the validator rule that a method section's settings block names only computations of that method (Matterstack agrees to it);
   - how the skill is installed from the package, and its name;
   - Matterstack's request (D9) that the rule for MatCore ids allow an organization's own prefix, for the decision on how ids are assigned (0084).
+
+## Amendment (2026-12-02, from Matterstack's message of the same day)
+Decided by the human after a proposal (amends item 3).
+
+Matterstack raised a case item 3 blocks: the data of a version are final, but its record is wrong or incomplete, e.g. a 2π convention given as `Unknown` and answered later by the producer. A new dataset version would show two versions with identical data; leaving the record uncorrected keeps `Unknown` for a known fact.
+
+The standard already covers the case. `provenance › event-type` has the term Metadata update, a change to the metadata and not to the dataset, which keeps `dataset-version` (its note). No change to the standard follows.
+
+1. **A corrected record is a new revision of the record** under the same `(id, dataset-version)`. `matcore-db` accepts a different record under a stored pair when:
+   - its provenance holds one more Metadata update or Admin update event than the stored record's, and no more Version update events; and
+   - its `matcore › creation-date` is later than the stored record's.
+
+   Otherwise the record is refused, as before. Ingesting a record identical to a stored revision still changes nothing.
+2. **Revisions are kept.** `matcore-db` numbers each pair's revisions from 1 in the order it stores them, serves the latest by default, and reports which revision it served. An earlier revision can be asked for by number.
+3. **Only the key is closed to correction.** A correction cannot change `id` or `dataset-version`. Whether the data changed cannot be checked from the record; the record's author answers for choosing Metadata update over Version update.
+4. **Links name the version, not the revision.** An address that `input › dataset` gives for another record names its dataset version, and `matcore-db` resolves it to the latest revision. A correction therefore breaks no link.
+5. **Interim name for `revision`.** Until the release that adds `dataset-location › revision` (item 1), a record gives the tag in an `x-revision` member of each `dataset-location` entry (0079), so that moving to the release renames the member.

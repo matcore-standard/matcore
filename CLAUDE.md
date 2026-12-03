@@ -436,6 +436,16 @@ validates the examples in CI (status step 7).
   tools of D7; the settings-block validator rule; the skill's name and installation; an organization's own id prefix
   (D9, for 0084's open point). Ruling committed on main; the reply to Matterstack drafted in the scratchpad
   (REPLY_FROM_MATCORE_5.md; the human forwards it). Next: the revision PR, then matcore-db (0089 step 4).
+  Matterstack's answer (MESSAGE_TO_MATCORE_AGENT_5.md, now in /Users/tadmor/ArqOff/MATTERSTACK/DATABASE/mud/matcore/
+  correspondence/), 2026-12-02: one skill accepted; asks how a stored record is corrected when its version's data do
+  not change (0090 item 3 refused it), and the interim x- name for the tag. 0090's amendment (decided by the human
+  2026-12-02, after a proposal): no change to the standard, provenance's Metadata update already keeping the version;
+  matcore-db accepts a different record under a stored (id, dataset-version) as a new revision when its provenance adds
+  a Metadata update or Admin update event (no more Version update events) and its matcore › creation-date is later,
+  keeps every revision numbered from 1, serves the latest and says which; only id and dataset-version are closed to
+  change; input › dataset addresses name the version, resolved to its latest revision; until the release adding
+  revision, the tag goes in an x-revision member of each dataset-location entry. Reply drafted in the scratchpad
+  (REPLY_FROM_MATCORE_6.md; the human forwards it).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
