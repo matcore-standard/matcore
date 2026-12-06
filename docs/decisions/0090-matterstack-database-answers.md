@@ -66,3 +66,32 @@ The standard already covers the case. `provenance › event-type` has the term M
 3. **Only the key is closed to correction.** A correction cannot change `id` or `dataset-version`. Whether the data changed cannot be checked from the record; the record's author answers for choosing Metadata update over Version update.
 4. **Links name the version, not the revision.** An address that `input › dataset` gives for another record names its dataset version, and `matcore-db` resolves it to the latest revision. A correction therefore breaks no link.
 5. **Interim name for `revision`.** Until the release that adds `dataset-location › revision` (item 1), a record gives the tag in an `x-revision` member of each `dataset-location` entry (0079), so that moving to the release renames the member.
+
+## Second amendment (2026-12-06, from Matterstack's message of the same day)
+Decided by the human after explanations of the options (amends item 2 and the first amendment's item 4; amends 0089 items 8 and 9).
+
+Matterstack will run one central `matcore-db` server that answers queries over HTTP, its agents connecting through MCP over HTTP; nobody downloads the index. It withdraws its earlier answers that SQLite alone was enough (D3), that the index be one file kept in object storage, and that the server need no authentication (D4). The server still serves one organization; restricted data still get their own server. Its ingest service stays the only writer, and the record files stay in object storage as the source from which the index is rebuilt.
+
+A national MatCore repository, the intent if MatCore succeeds, needs a shared server as well, larger than any one organization's.
+
+1. **Two engines** (replaces item 2's first bullet). `matcore-db` supports SQLite, for repositories run locally, and PostgreSQL, for larger deployments. Both sit behind one interface and pass the same tests. SQLite is built first; PostgreSQL follows, no longer waiting for a deployment to need it (0089 step 5). A SQLite index on a server lives on the server's own disk, never on a network file system.
+2. **The index belongs to the server** (replaces item 2's fourth bullet). The server holds the index and writes it; no whole index file is uploaded or downloaded. Records are still read and written by URL through fsspec, the index is still derived from them and can be rebuilt from them, and `x-` members are still stored with the record.
+3. **Record files.** Under a configured root, `matcore-db` writes each record at `<root>/<id>/<dataset-version>/<revision>.json`, `<revision>` being the number it assigns from 1 (first amendment, item 2).
+4. **Names resolved by the index** (amends the first amendment's item 4). A deployment configures a list of name prefixes, e.g. `tag:matterstack.ai,2026:matcore/`. An `input › dataset` value that begins with one of them and continues `<id>/<dataset-version>` names that pair in the index, resolved to its latest revision. Records give such names, not storage addresses, so moving the store changes no record. A value with no configured prefix is an address outside the index.
+5. **Search by any field.** A search filter names any path into the stored record, `*` standing for any entry of a list. It reaches Properties added by later releases and `x-` members without a change to the server or a re-ingest. The fixed parts are the operators (equal, not equal, less, greater, at most, at least, contains text, exists) and their combination by and, or, not. A group of conditions can be required to hold within one entry of a list, e.g. one `dft › settings` entry both naming PBE and giving a cutoff above 500 eV.
+   - Where a path ends at a `value` beside a `unit`, a limit given with a unit is compared after both sides are converted to SI by Annex U's factors. An entry whose unit is of another Kind, or an `x-gnu:` expression, is not compared, and the answer says how many were left out.
+   - A path with no derived table is searched by reading the stored records: always possible, slower at scale.
+   - The same filters are accepted by the HTTP interface and by the MCP search tool.
+6. **Authentication: two modes, one authorization layer.**
+   - Both modes yield the same caller record: an identity, the mode that authenticated it, and its permissions. Each operation checks `db:read` or `db:ingest` against that record, whatever the mode.
+   - Static tokens, for local and self-hosted deployments without an identity service: issued per person or workload, stored as hashes, each with an expiry and revocable on its own.
+   - OAuth: tokens issued by a configurable external authorization server are validated through the MCP SDK's support, with MCP's discovery metadata and authentication challenges. Login and token issuance stay outside `matcore-db`, which depends on no particular identity provider.
+   - The mode is chosen per deployment; both are accepted at once only when configured so. An invalid credential is refused, never retried in the other mode. Missing configuration never opens the server to anonymous network access.
+   - Use in the same process, and stdio launched locally, rely on the operating system's process and file permissions. HTTP on the local machine is a deployment like any other and needs a configured mode.
+   - Storage credentials belong to the storage backend's configuration, not to authentication, and the core package requires nothing specific to one cloud provider.
+   - Built in this order: the caller record and permission checks, static tokens, then OAuth through the same interface. Both modes stay supported.
+7. **Ingest over HTTP.** An ingest service adds a record through an HTTP endpoint that requires `db:ingest`, called by a `matcore-db ingest` command; the rules of item 3 and of the first amendment apply unchanged. MCP gives no write tool (D8).
+
+Consequences:
+- `matcore-db` is built to these items; its pull requests test each rule, the authorization checks for both modes.
+- PROPOSED, NOT DECIDED: the written form of a filter (its path syntax and how a group is scoped to one list entry), settled in the first search pull request with a worked example for each of Matterstack's questions (D6).

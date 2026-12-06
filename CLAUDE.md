@@ -427,7 +427,8 @@ validates the examples in CI (status step 7).
   standard; no record breaks); links between records use the other record's address in input › dataset; (2)
   matcore-db is SQLite only (PostgreSQL deferred, 0089 step 5 waiting), storage by URL through fsspec with backends as
   optional extras, the index derived from the records and rebuildable, one writer uploading the whole index, x-
-  members stored and searched, not indexed; (3) ingest refuses a record with an error, stores warnings and notes,
+  members stored and searched, not indexed (Superseded in part by 0090's second amendment, 2026-12-06: SQLite and
+  PostgreSQL, the index held by a server, search by any path; tag: names in input › dataset); (3) ingest refuses a record with an error, stores warnings and notes,
   keeps every version, and is idempotent per (id, dataset-version), a different record under a stored pair refused
   (judgment call: a published version does not change, 0087 item 1); (4) the public index never ingests a restricted
   or handling-restricted record; (5) one Agent Skill in the matcore package with two modes (pipeline emitter; helping
@@ -450,6 +451,38 @@ validates the examples in CI (status step 7).
   (dataset-location › revision after link, optional string, the ruling's description, values null as software ›
   revision), tests/test_properties.py (the dataset-location test), 02-minimal and the JSON Schema regenerated; examples
   unchanged (the whole-record examples name 0.10.0, which has no revision). Next: matcore-db (0089 step 4), to 0090.
+  Matterstack's message 6 (MESSAGE_TO_MATCORE_AGENT_6.md in the correspondence folder), received 2026-12-06, asks to
+  hold work resting on the downloaded-file design: one central matcore-db server over HTTP, agents through MCP over
+  HTTP, nobody downloading the index (withdraws D3's SQLite-only and one-file-in-object-storage, and D4's no
+  authentication; reopens 0090 item 2's single uploaded index); the server authenticates clients, one organization per
+  server, the ingest service the only writer, record files staying in object storage via fsspec as the source; records
+  stored whole and searchable on any field, x- members included, without re-ingest; their store layout
+  <archive>/matcore/records/<id>/<dataset-version>/<revision>.json; input › dataset links give tag: URIs (RFC 4151),
+  e.g. tag:matterstack.ai,2026:matcore/ms-vulcan-dft-inorganic/1, never storage addresses. Four questions: engine,
+  any-field search, authentication and ingest, layout and tag: prefixes. Decided by the human 2026-12-06: matcore-db
+  writes <root>/<id>/<dataset-version>/<revision>.json under a configured root and numbers the revisions; a configured
+  list of name prefixes (e.g. tag:matterstack.ai,2026:matcore/) marks links that resolve to (id, dataset-version) in
+  the index. Decided by the human 2026-12-06, after explanations: (engine) matcore-db supports both SQLite, for
+  local repositories, and PostgreSQL, for larger deployments, a national MatCore repository needing the latter
+  whatever Matterstack's needs; (authentication) two permanent, configurable modes, static tokens and OAuth, behind
+  one authorization layer: each mode yields the same caller record (identity, authentication source, permissions),
+  and db:read and db:ingest are enforced at each operation whatever the mode; static tokens are issued per person or
+  workload, stored as hashes, with expiry and individual revocation, for local and self-hosted deployments without
+  an identity service; OAuth validates tokens from a configurable external authorization server through the MCP
+  SDK's support, with MCP discovery metadata and authentication challenges, login and token issuance staying outside
+  matcore-db, tied to no identity provider; the mode is chosen per deployment, both at once only when configured so,
+  an invalid credential refused without falling back to the other mode, and missing configuration never enabling
+  anonymous network access; in-process and locally launched stdio use rely on the process and file-system boundary,
+  local HTTP being a deployment that needs an explicit policy; authentication is kept apart from the storage
+  backends, whose credentials are backend configuration, with no AWS dependency in the core package; implementation
+  order: the caller record and permission checks, static tokens, then OAuth through the same interface. Then decided
+  (2026-12-06): SQLite first, PostgreSQL through the same interface; search filters on any path into the record (*
+  for any list entry, x- members and later Properties included), fixed operators and and/or/not, a group held within
+  one list entry, a limit with a unit compared after conversion to SI by Annex U's factors (none has an offset;
+  another Kind or x-gnu: left out and counted); ingest through an HTTP endpoint requiring db:ingest. All recorded as
+  0090's second amendment (uncommitted, awaiting approval). PROPOSED, NOT DECIDED (0090, second amendment): the
+  written form of a filter, settled in the first search PR. Reply drafted in the scratchpad (REPLY_FROM_MATCORE_7.md;
+  the human forwards it). Next: matcore-db (0089 step 4), to 0090 and its amendments.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
