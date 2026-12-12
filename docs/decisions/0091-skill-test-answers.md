@@ -32,5 +32,11 @@ Each claim was checked against the 0.10.0 schema, Annex U and the skill as insta
 
 ## Consequences
 - The skill and validator pull request carries items 3 and 4 and reaches users with the next release of `matcore`.
-- PROPOSED, NOT DECIDED: Annex U Kinds Area and Diffusivity, with units for a mean squared displacement (e.g. `angstrom^2`) and a diffusion coefficient (e.g. `m^2/s`, `cm^2/s`), each unit traced to QUDT, GNU Units and CODATA as 0086's were; a change to the standard, drafted as a proposal for the human.
-- PROPOSED, NOT DECIDED: whether Annex U Rule 4 covers `minimal › computation › included-quantity › unit`, which has no Kind; the JSON Schema accepts an `x-gnu:` unit there.
+- PROPOSED, NOT DECIDED: Annex U Kinds Area and Diffusivity, with units for a mean squared displacement (e.g. `angstrom^2`) and a diffusion coefficient (e.g. `m^2/s`, `cm^2/s`), each unit traced to QUDT, GNU Units and CODATA as 0086's were; a change to the standard, drafted as a proposal for the human. (Superseded in part: Area decided by the amendment below.)
+- PROPOSED, NOT DECIDED: whether Annex U Rule 4 covers `minimal › computation › included-quantity › unit`, which has no Kind; the JSON Schema accepts an `x-gnu:` unit there. (Superseded: Area added instead, by the amendment below.)
+
+## Amendment (2026-12-12)
+Decided by Ellad Tadmor, in place of a reading of Rule 4 for `included-quantity › unit`:
+1. **Annex U gains the Kind Area** (QUDT quantity kind Area, dimension A0E0L2I0M0H0T0D0, SI unit m²) with the units `m^2` (QUDT M2, factor 1), `angstrom^2` (no QUDT unit, factor 1e-20) and `nm^2` (QUDT NanoM2, factor 1e-18), each field traced to QUDT v3.3.0 and GNU Units 2.23 (`definitions.units` 3.19). A mean squared displacement is then given in an Annex U unit. The Kind reaches records with the next release of the standard; until then a record naming 0.10.0 gives such a unit as `x-gnu:angstrom^2`, which its JSON Schema accepts.
+2. **The Annex U change and the changes to the skill and validator (items 3 and 4) go in one pull request.**
+3. Diffusivity stays PROPOSED, NOT DECIDED. Whether Rule 4 covers `included-quantity › unit` is not decided; the skill states what the 0.10.0 JSON Schema accepts.

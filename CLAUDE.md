@@ -604,7 +604,12 @@ validates the examples in CI (status step 7).
   on stages, LAMMPS and VASP rows traced to the manuals; (4) no Unknown note where an error is at the same path; (5) an
   MD example storing diffusion when a published source is found. PROPOSED, NOT DECIDED (0091): Annex U Kinds Area and
   Diffusivity (a proposal to draft); whether Annex U Rule 4 covers included-quantity › unit, which has no Kind.
-  Next: commit 0091 on main, then the skill and validator PR, then the Annex U proposal.
+  Next: commit 0091 on main, then the skill and validator PR, then the Annex U proposal. (Superseded: 0091's amendment.)
+  0091 amended 2026-12-12 (decided by the human): Annex U gains the Kind Area (QUDT Area, L²) with m^2 (QUDT M2),
+  angstrom^2 (no QUDT unit, Note 7) and nm^2 (QUDT NanoM2), traced to QUDT v3.3.0 and GNU Units 2.23 (downloaded with
+  the human's permission to the session scratchpad); one PR carries Area and 0091 items 3-4; Diffusivity stays
+  PROPOSED, NOT DECIDED; Rule 4 for included-quantity › unit not decided, the skill stating what 0.10.0's JSON Schema
+  accepts. Area reaches records with the next release of the standard. Next: commit the amendment on main, then the PR.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
