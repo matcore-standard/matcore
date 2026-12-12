@@ -591,7 +591,20 @@ validates the examples in CI (status step 7).
   Reply to Matterstack drafted 2026-12-12 in the session scratchpad (REPLY_FROM_MATCORE_8.md; the human forwards it):
   matcore 0.4.0 (the skill, Save), the nine MCP tools, the settings-block check (on main, in the next package
   release; their six records pass), the id-prefix constraint, the filter's form still pending with the element test.
-  Next: matcore-db (0089 step 4).
+  Next: matcore-db (0089 step 4). (Superseded in order: 0091 first, below.)
+  Matterstack's test of the skill (MESSAGE_TO_MATCORE_AGENT_7.md in the correspondence folder), received 2026-12-12:
+  both modes left errors only for values the producer alone gives; seven requested changes and two rulings, every
+  claim checked against 0.10.0 and the installed skill. Ruling 0091 (docs/decisions/0091-skill-test-answers.md;
+  decided by the human 2026-12-12 after explanations): (1) a stage whose data the dataset neither holds nor depends
+  on, e.g. an equilibration under the same settings, is left out and mentioned with its length in the description of
+  the computation it prepares; (2) the computation that produced stored configurations is named in input › dataset by
+  address when its output is published elsewhere, else it is a computation of the record (Unknown where not known,
+  selection, its positions as included quantities), each with role Initial configuration; (3) the skill changes:
+  dates and dataset-version in the steps, the values Unknown cannot fill, x-gnu: for units Annex U lacks, judgments.md
+  on stages, LAMMPS and VASP rows traced to the manuals; (4) no Unknown note where an error is at the same path; (5) an
+  MD example storing diffusion when a published source is found. PROPOSED, NOT DECIDED (0091): Annex U Kinds Area and
+  Diffusivity (a proposal to draft); whether Annex U Rule 4 covers included-quantity › unit, which has no Kind.
+  Next: commit 0091 on main, then the skill and validator PR, then the Annex U proposal.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
