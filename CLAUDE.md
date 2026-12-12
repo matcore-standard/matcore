@@ -552,6 +552,14 @@ validates the examples in CI (status step 7).
   (isSecureContext true), as the specification treats localhost; the browser pane itself has no showOpenFilePicker, so
   the picker path is not checked here (it needs Chrome or Edge). Found, not changed: the no-cache test closes its
   connection after the headers, so the server logs a broken pipe sending viewer.js (harmless, already on main).
+  matcore 0.4.0 (decided by the human 2026-12-12) [in progress, branch matcore-0.4.0, committed, not pushed]: the skill
+  (PR #174) and the viewer's Save (PR #175) in one release, as 0090's fourth amendment requires; pyproject.toml and
+  uv.lock at 0.4.0 (uv version); src/matcore/README.md's opening names editing and saving and the skill. Checked: the
+  full suite; uv build gives a wheel and an sdist that pass twine check, the wheel holding the skill and the new
+  viewer bundle; installed in a fresh environment with uv.lock's versions, `matcore skill install` copies the skill
+  and refuses a second copy without --force, the viewer serves the page and the nine examples and saves FILE through
+  its token, and `matcore validate` runs. After the merge, the human tags main matcore-v0.4.0 and pushes the tag; the
+  workflow deploys the site's viewer/ (there Save writes back an upload in Chrome and Edge, else downloads a copy; the site has no FILE) and uploads to PyPI.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

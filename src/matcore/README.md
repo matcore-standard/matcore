@@ -3,8 +3,8 @@
 Tools for MatCore metadata records. MatCore (Material Core Metadata) is a reporting standard for the metadata of
 computational materials science datasets.
 
-The package validates a record, shows it in a viewer, and carries example records, all but one drawn from published
-datasets.
+The package validates a record and opens it in a viewer where you can edit and save it. It carries example records,
+all but one drawn from published datasets, and a skill that teaches coding agents to write records.
 
 ## Validate
 
