@@ -580,6 +580,14 @@ validates the examples in CI (status step 7).
   matcore › id unchanged. The filter's written form stays for the first search PR, which must also give D6's Hf-and-O
   question an element test (an operator, or a path into the index's elements from formulas), "contains text" matching
   H in Hf. Next: the validator rule PR; a reply to Matterstack if the human wants one; then matcore-db.
+  [in progress, branch settings-block-rule, committed, not pushed] 0090's fifth amendment item 2: src/matcore/checks.py
+  (block_findings(): an error when a dft, mbpt, pim, ps, gc, pf or ml settings entry's computation-label names a
+  computation of the record whose method is not the section's term; derived exempt; a label naming nothing left to
+  the label check; rule "settings blocks name computations of their method (0090, fifth amendment)"); the rule applies
+  to every bundled release, 0.8.0 on, whose introductions already state it; src/matcore/README.md (Validate lists it);
+  tests/test_checks.py (one test per section and derived, eight cases, six failing before the change; a label naming
+  nothing gives one error, not two). Checked: Matterstack's six records (read only) give no error or warning, as
+  before. Reaches users with the next package release.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).

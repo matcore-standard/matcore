@@ -13,6 +13,8 @@ The validator checks a record against the version of the standard the record nam
 - the record's JSON Schema: structure, types, shapes, values and units;
 - the checks a JSON Schema cannot make:
   - labels that name no structure or computation of the record;
+  - a method section's settings block naming a computation of another method, e.g. a `dft` block naming an ML
+    computation;
   - chemical formulas;
   - identifier check digits;
   - terms outside a vocabulary, as user-specified values or possible typos;

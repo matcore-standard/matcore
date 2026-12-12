@@ -1,7 +1,8 @@
 """The checks a JSON Schema cannot make (decision 0089 item 3, amended 2026-11-29).
 
 Each check reads the property definitions of the release a record names and pairs them with the record's values:
-labels refer to structures and computations of the record and are unique; formulas follow their grammar; identifiers
+labels refer to structures and computations of the record and are unique; a method section's settings block names
+computations of that method (0090, fifth amendment); formulas follow their grammar; identifiers
 pass their scheme's check digit (Annex I); a value outside an open vocabulary is user-specified, or a possible typo
 when it is close to a listed term (0013); a chemical potential's qualified entries combine per species (0087 item 2);
 each Unknown is counted (§1.3); an x-gnu: unit is read by GNU Units where it is installed.
@@ -67,6 +68,29 @@ def label_findings(found):
         if kind and not (kind == 'computation' and 'dataset' in container):
             out += [(where, 'error', rule, f'No {kind} of the record has the label {s!r}.')
                     for s, where in scalars(v, at) if s not in names[kind]]
+    return out
+
+
+# The method term of each section whose settings describe one method's computations; derived names any (0076).
+METHOD = {'dft': 'DFT', 'mbpt': 'MBPT', 'pim': 'PIM', 'ps': 'PS', 'gc': 'GC', 'pf': 'PF', 'ml': 'ML'}
+
+
+def block_findings(found):
+    """Return (path, severity, rule, message) for a settings block that names a computation of another method.
+
+    found (list[tuple]): the nodes of the record. A label naming no computation is left to label_findings().
+    """
+    method = {}
+    for p, v, at, container in found:
+        if p['name'] == 'label' and at[:2] == ('minimal', 'computation') and len(at) == 4 and isinstance(v, str):
+            method[v] = container.get('method')
+    rule = 'settings blocks name computations of their method (0090, fifth amendment)'
+    out = []
+    for p, v, at, _ in found:
+        if p['name'] == 'computation-label' and at[0] in METHOD and at[1] == 'settings':
+            out += [(where, 'error', rule, f'The {at[0]} settings describe {METHOD[at[0]]} computations, but '
+                     f'{s!r} has method {method[s]!r}.')
+                    for s, where in scalars(v, at) if s in method and method[s] != METHOD[at[0]]]
     return out
 
 
@@ -194,5 +218,6 @@ def check(record, sections, schemes):
     """
     found = [n for key, props in sections.items() if isinstance(record.get(key), dict)
              for n in nodes(props, record[key], (key,))]
-    return (label_findings(found) + formula_findings(found) + identifier_findings(found, schemes)
+    return (label_findings(found) + block_findings(found) + formula_findings(found)
+            + identifier_findings(found, schemes)
             + term_findings(found) + qualifier_findings(found) + unknown_findings(found) + gnu_findings(found))
