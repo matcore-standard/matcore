@@ -539,7 +539,7 @@ validates the examples in CI (status step 7).
   criteria (Force difference; Wavefunction residual, unit x-gnu:hartree^2), pawecutdg and spinat in comments,
   strtarget converted to GPa by the entry's factor, nshiftk > 1 in a comment. SKILL.md's step 9 describes Save,
   which the separate viewer PR adds; both go into the next package release (0090, fourth amendment).
-  [in progress, PR #175 open 2026-12-12, branch viewer-save] 0090 item 7, Save replacing Download in the viewer:
+  [done, PR #175 merged 2026-12-12; its CI passed before the merge] 0090 item 7, Save replacing Download in the viewer:
   src/matcore/viewer/__init__.py (GET /api/file adds a random token; POST /api/save writes the body to FILE only,
   refused (403) without the token or with an Origin other than the server's own 127.0.0.1 or localhost address, 404
   without FILE; written through a temporary file beside FILE given FILE's mode, then os.replace); viewer/src/viewer.js
