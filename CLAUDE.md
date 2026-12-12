@@ -830,6 +830,10 @@ record or marked PROPOSED, NOT DECIDED.
      and the bundle both revalidate it (failed before). Checked: npm test 22 passed; the viewer tests; in the browser
      pane, a no-cache fetch of the live site.json gave the current wheel where the plain fetch gave the cached one.
      Reaches the site with the next package release.
+     Reply to Matterstack drafted 2026-12-12 in the session scratchpad (REPLY_FROM_MATCORE_9.md; the human forwards
+     it): 0091's rulings, the seven skill changes and the validator fix, standard 0.11.0 and matcore 0.6.0 to install,
+     the one field their six records need (standard-version 0.11.0, then no error or warning), revision for their
+     tag, Area; still open: Diffusivity, Save untested by them. Next: matcore-db (0089 step 4).
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
