@@ -4,10 +4,14 @@ matcore validate [--json] FILE...   prints the findings of each record; exits 1 
 matcore examples                    lists the bundled example records with their titles.
 matcore example NAME                prints an example record as JSON.
 matcore view [FILE]                 opens the viewer in the browser, served from this machine.
+matcore skill install DIR           copies the skill for writing records to DIR/writing-matcore-records/.
 """
 import argparse
 import json
+import shutil
 import sys
+from importlib.resources import as_file, files
+from pathlib import Path
 
 from . import examples
 from .validate import Finding, validate
@@ -55,6 +59,27 @@ def view_record(file, port, browser):
     return 0
 
 
+SKILL = 'writing-matcore-records'
+
+
+def install_skill(directory, force):
+    """Copy the bundled skill to DIR/writing-matcore-records/, print that path and return 0, or return 1 when the
+    folder exists and force is false (decision 0090, third amendment).
+
+    directory (str): the folder an agent reads skills from; force (bool): whether to replace an existing copy.
+    """
+    target = Path(directory) / SKILL
+    if target.exists() and not force:
+        print(f'{target} exists; give --force to replace it.', file=sys.stderr)
+        return 1
+    with as_file(files(__package__).joinpath('skills', SKILL)) as source:
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns('__pycache__'))
+    print(target)
+    return 0
+
+
 def main(argv=None):
     """Run the command line and return its exit status.
 
@@ -72,7 +97,14 @@ def main(argv=None):
     view.add_argument('file', nargs='?', metavar='FILE', help='a record to open')
     view.add_argument('--port', type=int, default=0, help='the port to serve on (default: any free one)')
     view.add_argument('--no-browser', action='store_true', help='print the address without opening it')
+    skill = commands.add_parser('skill', help='the skill for writing MatCore records').add_subparsers(
+        dest='action', required=True)
+    install = skill.add_parser('install', help=f'copy the skill to DIR/{SKILL}/')
+    install.add_argument('directory', metavar='DIR', help='the folder your agent reads skills from')
+    install.add_argument('--force', action='store_true', help='replace a copy already there')
     args = parser.parse_args(argv)
+    if args.command == 'skill':
+        return install_skill(args.directory, args.force)
     if args.command == 'view':
         return view_record(args.file, args.port, not args.no_browser)
     if args.command == 'examples':
