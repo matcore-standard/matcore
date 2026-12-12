@@ -803,7 +803,7 @@ record or marked PROPOSED, NOT DECIDED.
      Version 0.11.0 and dataset-location › revision; Annex U lists angstrom^2. Next: matcore 0.6.0, whose bundled
      0.11.0 and skill reach users; then the reply to Matterstack on 0091 (their 0.10.0 records will get the
      current-version warning).
-  - matcore 0.6.0 (decided by the human 2026-12-12) [in progress, branch release-0.6.0, committed, not pushed]: the standard's
+  - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
      that pass twine check, the wheel holding releases/0.11.0; installed in a fresh environment it supports 0.8.0 to
@@ -812,6 +812,17 @@ record or marked PROPOSED, NOT DECIDED.
      examples. Matterstack's six records (read only) give one warning each, that they follow 0.10.0, and none when
      their standard-version is read as 0.11.0. After the merge, the human tags the merge commit matcore-v0.6.0 by its
      hash and pushes the tag.
+     Released 2026-12-12 (merge commit 23afc41): the first tag was made on cddb69e, the commit before the merge, and run
+     49032359489 stopped at the version check (pyproject 0.5.0), nothing published; the human moved the tag to 23afc41,
+     and run 49032491756 passed build, publish and deploy-viewer. Checked: PyPI's JSON for 0.6.0 lists its wheel and
+     sdist; gh-pages viewer/ holds site.json naming the 0.6.0 wheel, viewer.js and style.css identical to main's,
+     versions.json unchanged; the live latest (0.11.0) Viewer page loads 0.6.0 through Pyodide, shows Evaluate and
+     Save, lists the nine examples and validates the Raman example (its one note).
+     Found: GitHub Pages serves viewer/site.json with Cache-Control max-age=600, and viewer.js fetches it without
+     revalidating, so for up to ten minutes after a package release a browser that loaded the viewer before it keeps
+     the old site.json, asks for the removed wheel (404) and the viewer does not load; seen in the browser pane (the
+     cached copy named 0.5.0, a no-cache fetch 0.6.0). PROPOSED, NOT DECIDED: viewer.js fetches site.json with
+     {cache: 'no-cache'}, in the next package release. Next: the reply to Matterstack on 0091 and 0.11.0.
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
