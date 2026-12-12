@@ -17,6 +17,9 @@
 | `1/bohr` | InverseLength | — | 1/bohrradius | 1.889 726 125 91 × 10¹⁰ m⁻¹ | CODATA 2022 |
 | `1/nm` | InverseLength | PER-NanoM | 1/nm | 1 × 10⁹ m⁻¹ | exact |
 | `1/m` | InverseLength | PER-M | 1/m | 1 | exact |
+| `angstrom^2` | Area | — | angstrom^2 | 1 × 10⁻²⁰ m² | exact |
+| `nm^2` | Area | NanoM2 | nm^2 | 1 × 10⁻¹⁸ m² | exact |
+| `m^2` | Area | M2 | m^2 | 1 | exact |
 | `angstrom^3` | Volume | ANGSTROM3 | angstrom^3 | 1 × 10⁻³⁰ m³ | exact |
 | `bohr^3` | Volume | — | bohrradius^3 | 1.481 847 111 7 × 10⁻³¹ m³ | CODATA 2022 |
 | `nm^3` | Volume | — | nm^3 | 1 × 10⁻²⁷ m³ | exact |

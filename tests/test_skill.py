@@ -129,6 +129,39 @@ def test_interview_mode_shows_the_record_in_the_viewer():
     assert 'matcore view' in body and 'Save' in body
 
 
+def test_the_skill_says_what_only_the_producer_can_give():
+    """The dataset's own date and version are required and cannot be Unknown, nor can any value with a pattern or a
+    format, so the agent asks for them instead of finding out from the validator (0091 item 3)."""
+    _, body = frontmatter()
+    for text in ('`minimal › creation-date`', '`minimal › matcore › dataset-version`', 'a pattern or a format'):
+        assert text in body, text
+
+
+def test_the_skill_gives_the_route_for_a_unit_annex_u_lacks():
+    """A unit with no Annex U symbol is given in GNU Units syntax where the schema does not fix the Kind (Annex U
+    Rule 4), not dropped (0091 item 3)."""
+    _, body = frontmatter()
+    assert 'x-gnu:' in body and 'Rule 4' in body
+
+
+def test_the_judgments_name_which_stages_and_upstream_computations_a_record_gives():
+    """A stage is a computation only when the dataset holds or depends on its data; the computation that produced
+    stored configurations is named, by address or in the record (0091 items 1, 2)."""
+    text = (SKILL / 'references/judgments.md').read_text(encoding='utf-8')
+    for phrase in ('whose data the dataset contains or depends on', 'is always named', '`selection`'):
+        assert phrase in text, phrase
+
+
+@pytest.mark.parametrize('name, inputs', [
+    ('lammps', ['bonding-type', 'compute msd', 'fix ave/time', 'mom', 'rot']),
+    ('vasp', ['LCALCEPS', 'LBERRY', 'LREAL', 'NCORE'])])
+def test_the_tables_map_the_inputs_a_test_found_missing(name, inputs):
+    """Each input a producer's record needed is mapped, traced to the code's documentation (0091 item 3)."""
+    text = (SKILL / f'references/{name}.md').read_text(encoding='utf-8')
+    for word in inputs:
+        assert word in text, word
+
+
 def run(*args):
     """Run the matcore command line and return the completed process.
 

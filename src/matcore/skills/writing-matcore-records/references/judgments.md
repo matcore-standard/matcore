@@ -28,13 +28,17 @@ Split into separate computations:
   point, and a PS computation of task Dynamics naming it in `minimal › computation › input` with the role
   Interaction model;
 - stages of one simulation whose method, settings or conditions differ, e.g. heating, equilibration and a
-  quench. Each stage names the stage before it with the role Initial configuration;
+  quench, and whose data the dataset contains or depends on. Each stage names the stage before it with the role
+  Initial configuration;
 - a model's training, its evaluation and its use. A machine-learned interatomic potential trained in the record
   is a PIM computation of task Training; the PIM computation that evaluates it names the training with the role
   Parameters; an MD run names that evaluation with the role Interaction model.
 
 A step that only prepares another and adds nothing a reader needs, e.g. a relaxation that fixes the cell for later
-single points, may be left out; mention it in the description of the computation it prepares.
+single points, may be left out; mention it in the description of the computation it prepares. An equilibration run
+under the same settings as the production run that follows it, its data not stored, is such a step: say in the
+production computation's description how long it ran, e.g. "after 20,000 steps of NPT equilibration under the same
+settings", and give only the production run's step count as a parameter.
 
 Inputs name what a computation's data cannot be understood without. The role says what flows in:
 
@@ -48,6 +52,17 @@ Inputs name what a computation's data cannot be understood without. The role say
 | Results from which it obtains a property | Source data |
 
 An input from outside the record gives the other dataset's address in `minimal › computation › input › dataset`.
+
+The calculation that produced the configurations a computation evaluates is always named, e.g. the machine-learned
+MD run whose frames a DFT computation labels:
+
+- when its output is published elsewhere, give that dataset's address in `minimal › computation › input › dataset`,
+  with the role Initial configuration;
+- otherwise make it a computation of the record and name it with the role Initial configuration. Write `Unknown` in
+  the required strings its producer cannot give, leave out its optional Properties, give how its frames were chosen
+  in `selection`, and list the stored positions as its included quantities.
+
+A mention in the dataset's description is not enough: a reader needs to know how the configurations were sampled.
 
 ## Where a stored field belongs
 

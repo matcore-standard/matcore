@@ -22,6 +22,8 @@ naming it with the role Interaction model; the MD tags fill that PS computation'
 | IBRION = 1, 2 or 3 | `minimal › computation › task` | Optimization (relaxation). |
 | IBRION = 0 | `minimal › computation › task` | Dynamics, on the PS computation. |
 | IBRION = 5, 6, 7 or 8 | `minimal › computation › task` | Property calculation (phonons by finite differences or DFPT). |
+| LCALCEPS = .TRUE. | `minimal › computation › task` | Property calculation: the ion-clamped static dielectric tensor, Born effective charges and piezoelectric tensor, computed as the self-consistent response to a finite electric field. Default .FALSE.. List each stored tensor as an included quantity. |
+| LBERRY = .TRUE., LCALCPOL = .TRUE. | `minimal › computation › task` | Property calculation: the Berry-phase electronic polarization of an insulator. The wiki marks LBERRY deprecated in favour of LCALCPOL. Default .FALSE.. |
 | ISIF | `minimal › computation › conditions › cell` | ISIF 0-2 keep the cell fixed: give it as a condition. ISIF 3 and above move the cell, which is then a result, not a condition. |
 
 ## Electrons
@@ -60,12 +62,15 @@ naming it with the role Interaction model; the MD tags fill that PS computation'
 
 ## Convergence
 
+NCORE, how many MPI ranks work on one band, is left out: it sets how the work is shared, not what is computed.
+
 | Input | Property | How |
 |---|---|---|
-| EDIFF | `dft › settings › self-consistent-field-convergence › tolerance` | `criterion` Energy, unit eV. Default 1e-4. |
+| EDIFF | `dft › settings › self-consistent-field-convergence › tolerance` | An object `{"criterion": "Energy", "value": 1e-6, "unit": "eV"}`: `criterion` sits inside `tolerance`. Default 1e-4. |
 | EDIFFG > 0 | `dft › settings › relaxation-tolerance-energy` | Task Optimization only. The page states no unit. |
 | EDIFFG < 0 | `dft › settings › relaxation-tolerance-forces` | Its absolute value. Task Optimization only. The page states no unit. |
-| ALGO | `dft › settings › self-consistent-field-convergence › method-diagonalization` | Normal (the default) is Davidson method; VeryFast is RMM-DIIS; All or Conjugate is Conjugate gradient. Other values: in a comment. |
+| ALGO | `dft › settings › self-consistent-field-convergence › method-diagonalization` | A list, e.g. `["Davidson method"]`. Normal (the default) is Davidson method; Fast is Davidson then RMM-DIIS, `["Davidson method", "RMM-DIIS"]`; VeryFast is RMM-DIIS; All or Conjugate is Conjugate gradient. Other values: in a comment. |
+| LREAL | `dft › settings › comment` | Whether the projection operators are evaluated in real space (.TRUE., Auto, On) or reciprocal space (.FALSE., the default). Real-space evaluation adds a small error, so give its value. |
 | IMIX = 4 | `dft › settings › self-consistent-field-convergence › method-density` | Broyden mixing when WC = 0, Pulay mixing when WC > 0. |
 
 ## Molecular dynamics (the PS computation)

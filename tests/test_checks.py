@@ -146,6 +146,14 @@ def test_each_unknown_value_is_counted():
     assert not [f for f in validate(r) if f.severity != 'info']
 
 
+def test_an_unknown_the_schema_refuses_is_reported_once_as_the_error():
+    """A date, a link or an optional string cannot be Unknown; one error says so, without a note beside it that
+    reads as if the value were acceptable (0091 item 4)."""
+    r = record()
+    r['minimal']['creation-date'] = 'Unknown'
+    assert {(f.pointer, f.severity) for f in validate(r)} == {('/minimal/creation-date', 'error')}
+
+
 FAKE = '''#!/usr/bin/env python3
 import sys
 args = sys.argv[1:]
