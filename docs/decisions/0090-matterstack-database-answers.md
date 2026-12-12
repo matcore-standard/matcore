@@ -95,3 +95,10 @@ A national MatCore repository, the intent if MatCore succeeds, needs a shared se
 Consequences:
 - `matcore-db` is built to these items; its pull requests test each rule, the authorization checks for both modes.
 - PROPOSED, NOT DECIDED: the written form of a filter (its path syntax and how a group is scoped to one list entry), settled in the first search pull request with a worked example for each of Matterstack's questions (D6).
+
+## Third amendment (2026-12-12)
+Decided by the human, after an explanation of the installation (amends item 5 and 0089 item 11).
+
+1. **Order.** The skill is written before `matcore-db`, so that the `matcore` package is complete first. Item 5's "after the first version of `matcore-db`" no longer holds.
+2. **Name.** The skill is named `writing-matcore-records`, its folder of the same name, as the Agent Skills specification requires.
+3. **Installation.** The package carries the skill's folder. `matcore skill install DIR` copies it to `DIR/writing-matcore-records/` and prints that path. An existing folder is left unchanged and reported, unless `--force` is given, which replaces it. DIR has no default, since each agent reads skills from its own folder; the package README names the folders of Claude Code and Codex. After an upgrade of the package, the user installs again with `--force`.

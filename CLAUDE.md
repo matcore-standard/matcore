@@ -480,9 +480,16 @@ validates the examples in CI (status step 7).
   for any list entry, x- members and later Properties included), fixed operators and and/or/not, a group held within
   one list entry, a limit with a unit compared after conversion to SI by Annex U's factors (none has an offset;
   another Kind or x-gnu: left out and counted); ingest through an HTTP endpoint requiring db:ingest. All recorded as
-  0090's second amendment (uncommitted, awaiting approval). PROPOSED, NOT DECIDED (0090, second amendment): the
+  0090's second amendment (committed on main 0ea96b6). PROPOSED, NOT DECIDED (0090, second amendment): the
   written form of a filter, settled in the first search PR. Reply drafted in the scratchpad (REPLY_FROM_MATCORE_7.md;
-  the human forwards it). Next: matcore-db (0089 step 4), to 0090 and its amendments.
+  the human forwards it). Next: matcore-db (0089 step 4), to 0090 and its amendments. (Superseded in order: the skill
+  comes first, below.)
+  Decided by the human 2026-12-12 (amends 0090 item 5's "written after the first version of matcore-db"): the skill
+  is written before matcore-db, so that the matcore package is complete first; its name is writing-matcore-records.
+  Installation decided by the human 2026-12-12, after an explanation: `matcore skill install DIR` copies the bundled
+  folder to DIR/writing-matcore-records/ and prints the path, an existing folder left and reported unless --force; DIR
+  has no default, the README naming Claude Code's and Codex's folders. All three recorded as 0090's third amendment.
+  Next: the skill, in one pull request.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
