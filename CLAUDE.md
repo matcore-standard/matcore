@@ -519,6 +519,19 @@ validates the examples in CI (status step 7).
   the local server, or to an uploaded file through the File System Access API where the browser has it (Chrome, Edge),
   else a downloaded copy; an ABINIT table. Approved by the human and committed on main 2026-12-12. Next: the skill PR
   extended (items 1-6, the ABINIT table), then a separate Save PR, both in the next package release.)
+  [in progress, branch viewer-save, committed, not pushed] 0090 item 7, Save replacing Download in the viewer:
+  src/matcore/viewer/__init__.py (GET /api/file adds a random token; POST /api/save writes the body to FILE only,
+  refused (403) without the token or with an Origin other than the server's own 127.0.0.1 or localhost address, 404
+  without FILE; written through a temporary file beside FILE given FILE's mode, then os.replace); viewer/src/viewer.js
+  (Save in place of Download: FILE through the server, an upload opened with showOpenFilePicker through its handle
+  where the browser has the picker, else a download under the file's name with a status saying so; whatever the
+  findings) and the bundle; src/matcore/README.md (View: Save); tests/test_viewer.py (five tests: write back, mode
+  kept, token, origin, no other path, no FILE). Checked in the browser pane (Chrome 156) on a scratch copy: Save wrote
+  the edit, kept mode 644, left no temporary file; an example's Save downloaded a copy (the click intercepted) and left
+  FILE alone. Found, settling 0090's open point: the page at http://localhost:PORT is a secure context
+  (isSecureContext true), as the specification treats localhost; the browser pane itself has no showOpenFilePicker, so
+  the picker path is not checked here (it needs Chrome or Edge). Found, not changed: the no-cache test closes its
+  connection after the headers, so the server logs a broken pipe sending viewer.js (harmless, already on main).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
