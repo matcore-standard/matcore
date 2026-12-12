@@ -102,3 +102,33 @@ Decided by the human, after an explanation of the installation (amends item 5 an
 1. **Order.** The skill is written before `matcore-db`, so that the `matcore` package is complete first. Item 5's "after the first version of `matcore-db`" no longer holds.
 2. **Name.** The skill is named `writing-matcore-records`, its folder of the same name, as the Agent Skills specification requires.
 3. **Installation.** The package carries the skill's folder. `matcore skill install DIR` copies it to `DIR/writing-matcore-records/` and prints that path. An existing folder is left unchanged and reported, unless `--force` is given, which replaces it. DIR has no default, since each agent reads skills from its own folder; the package README names the folders of Claude Code and Codex. After an upgrade of the package, the user installs again with `--force`.
+
+## Fourth amendment (2026-12-12)
+Decided by the human, after a review of the skill's first draft (amends item 5, the third amendment, and 0089 item 4).
+
+1. **The skill follows the standard.** The skill, its reference files and its table of examples are kept current as the standard changes, as the examples are (0012). A change to `schema/` reviews them in the same pull request. A release updates the version the skill names (0086 item 15). A test fails when the skill cites a Property the current release does not define, or when its table of examples differs from the examples the package carries.
+2. **The examples come first.** SKILL.md lists the bundled examples with the method, the codes and the judgment each one shows. Before writing, the agent lists them (`matcore examples`) and reads the one to three closest in full. It copies their structure and their judgments, never their values. For a code without a table, an example that uses the code is the first pattern.
+3. **Code tables.** The skill carries a table for each of VASP, Quantum ESPRESSO, LAMMPS and ABINIT. Every table has one form, checked by a test: a header naming the documentation's address and the version of the code read, then rows of input, Property and how. Each row is traced to that documentation. A unit the documentation does not state is marked as such.
+4. **Codes without a table.** A reference file, `references/new-code.md`, gives the rules for mapping a code the skill does not cover:
+   - read only the code's own documentation, for the version that was run;
+   - match the standard's terms by their definitions, not their names; a code's concept with no matching term is a user-specified term, a setting with no matching Property a comment or an `x-` member;
+   - keep the code's unit where Annex U has it; convert only where it does not, with an exact factor, and say so; never assume a unit the documentation does not state;
+   - write a default as its documented value for that version;
+   - check every convention: 2π in reciprocal lengths, the sign of stress and pressure, a smearing width as an energy, shifts as fractions of the grid step, a magnetization as a moment or a fraction, the sign of a charge, the order of tensor components;
+   - give the values a preset sets, the preset itself in a comment;
+   - map each run mode of the code to a computation and a task, by `references/judgments.md`;
+   - tell conditions from settings, results and post-processing parameters;
+   - leave out what does not change the data, such as parallelization and input and output;
+   - leave out a row the documentation leaves unclear;
+   - test the mappings on a real input, writing the record and validating it.
+   As it works, the agent writes its mappings in the tables' form, and at the end offers the draft to the person to propose to the repository. The agent files nothing itself.
+5. **New and refreshed tables.** A table is added or refreshed by pull request, each row traced to the code's documentation, and reviewed by the committee member of the section concerned (0083 item 4). It reaches users with the next release of the package, through `matcore skill install --force`. A table names the version of the code read, so a later version is a refresh.
+6. **The record in the viewer.** In interview mode, the agent shows the finished record to the person with `matcore view FILE`, run in the background. The person edits it and saves it. The agent then reads the file again, validates it, reports what changed and stops the viewer.
+7. **Save in the viewer** (amends 0089 item 4). Save replaces Download.
+   - With `matcore view FILE`, Save writes the edited text back to FILE through the local server, in any browser. The server writes FILE and no other path. It accepts a save only from its own page: the request carries a token the server gave the page, and the server refuses a request from another origin, which the Host check alone does not prevent.
+   - For a file the person uploads, Save writes back to that file where the browser allows it. A page opened with the File System Access API's picker holds a handle to the file and can write to it once the person grants permission. MDN marks the picker experimental, supported in Chrome and Edge, not in Firefox or Safari, and available only in secure contexts (read 2026-12-12). Elsewhere, and for an example or a new record, Save offers a copy through the browser's download, under the file's name, and says so.
+   - Save writes the record whatever its findings. The findings stay shown.
+
+Consequences:
+- The skill's pull request (branch `writing-matcore-records`) carries items 1 to 6, with the ABINIT table. The viewer's Save is a separate pull request, with tests of the server's write and its refusals. Both go into the next package release, since item 6 relies on Save.
+- PROPOSED, NOT DECIDED: whether the local server's address, 127.0.0.1, counts as a secure context for the picker; checked in the Save pull request.

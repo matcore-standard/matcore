@@ -490,6 +490,35 @@ validates the examples in CI (status step 7).
   folder to DIR/writing-matcore-records/ and prints the path, an existing folder left and reported unless --force; DIR
   has no default, the README naming Claude Code's and Codex's folders. All three recorded as 0090's third amendment.
   Next: the skill, in one pull request.
+  Raised by the human 2026-12-12: the skill covers only VASP, QE and LAMMPS (0090 item 5's "first") and charts no
+  path for later tables. PROPOSED, NOT DECIDED (recommendation): (1) a schema-change rule like 0012's: a change to
+  schema/ reviews the skill too, test_skill.py already failing on a removed path; (2) one fixed table format
+  (header naming the documentation's URL and the code version read; rows Input | Property | How), checked by a test
+  for every references/<code>.md, so a new table is one file plus a link in SKILL.md; (3) for an unlisted code, the
+  skill has the agent read that code's documentation, write its mappings in that format as it works, and offer the
+  draft to the human to propose to the repository (an issue or pull request); (4) a table is added or refreshed by
+  pull request, each row traced to the documentation, reviewed by the section's committee member (0083 item 4),
+  released with the next package version and reaching users by `matcore skill install --force`; (5) tables name the
+  code version read, so a later version's changes are a refresh, not a silent drift. The human approved (1)-(5)
+  2026-12-12 ("sound good"); to be written as 0090's fourth amendment before implementing. PROPOSED, NOT DECIDED:
+  a reference file references/new-code.md giving the rules for writing a table for a new code (primary
+  documentation of the version run; the standard's Properties and terms by definition, not by name; units and
+  conversions; documented defaults; conventions; presets; computation boundaries per run mode; scope; ambiguity;
+  testing on a real input).
+  Raised by the human 2026-12-12, before the amendment: (a) the agent reviews the bundled examples before writing;
+  (b) in interview mode the agent shows the final record in the viewer and lets the person edit it. PROPOSED, NOT
+  DECIDED (recommendation): (a) SKILL.md gets a table of the nine examples by method, code and what each shows; the
+  agent lists them (`matcore examples`), reads the one to three closest in full, copies their shape and judgments,
+  never their values; for an unlisted code an example using it (CP2K, Yambo, CASTEP, FiPy) is the first pattern;
+  (b) the agent runs `matcore view record.json` in the background (it serves until stopped), tells the person the
+  address, and after they edit, Evaluate and Download, reads the downloaded file, validates it, reports what changed
+  and stops the server; the viewer saves nothing back to FILE (it has Download only), so a Save to FILE in `matcore
+  view` is a separate, later change to the package if the round trip proves clumsy.
+  (Superseded: decided by 0090's fourth amendment, drafted 2026-12-12 with the human's additions: the skill and its
+  examples table kept current with the standard; Save replacing Download in the viewer, writing back to FILE through
+  the local server, or to an uploaded file through the File System Access API where the browser has it (Chrome, Edge),
+  else a downloaded copy; an ABINIT table. Approved by the human and committed on main 2026-12-12. Next: the skill PR
+  extended (items 1-6, the ABINIT table), then a separate Save PR, both in the next package release.)
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
