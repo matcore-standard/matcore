@@ -588,6 +588,10 @@ validates the examples in CI (status step 7).
   tests/test_checks.py (one test per section and derived, eight cases, six failing before the change; a label naming
   nothing gives one error, not two). Checked: Matterstack's six records (read only) give no error or warning, as
   before. Reaches users with the next package release.
+  Reply to Matterstack drafted 2026-12-12 in the session scratchpad (REPLY_FROM_MATCORE_8.md; the human forwards it):
+  matcore 0.4.0 (the skill, Save), the nine MCP tools, the settings-block check (on main, in the next package
+  release; their six records pass), the id-prefix constraint, the filter's form still pending with the element test.
+  Next: matcore-db (0089 step 4).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
