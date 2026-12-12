@@ -520,7 +520,7 @@ validates the examples in CI (status step 7).
   the local server, or to an uploaded file through the File System Access API where the browser has it (Chrome, Edge),
   else a downloaded copy; an ABINIT table. Approved by the human and committed on main 2026-12-12. Next: the skill PR
   extended (items 1-6, the ABINIT table), then a separate Save PR, both in the next package release.)
-  [in progress, branch writing-matcore-records, committed, not pushed] The skill, to 0090's fourth amendment:
+  [in progress, PR #174 open 2026-12-12, branch writing-matcore-records] The skill, to 0090's fourth amendment:
   src/matcore/skills/writing-matcore-records/ (SKILL.md: two modes, nine steps (examples first; the viewer and Save
   last, in interview mode), a table of the nine examples, values and units, Unknown; references/judgments.md:
   computation boundaries, input roles, where a stored field belongs, when to write Unknown; references/new-code.md:
