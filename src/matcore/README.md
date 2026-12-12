@@ -73,6 +73,20 @@ matcore example dft-relaxation-in2ses4 > record.json
 In Python, after `from matcore import examples`, `examples.names()` lists them and `examples.load(name)` returns one,
 parsed.
 
+## Skill for agents
+
+The package carries an Agent Skill, writing-matcore-records, that teaches a coding agent to write a record: from
+a pipeline's code, or with a person from a dataset's input files. It covers VASP, Quantum ESPRESSO, LAMMPS and ABINIT
+inputs. Copy it to the folder your agent reads skills from:
+
+```bash
+matcore skill install ~/.claude/skills    # Claude Code, for all your projects
+matcore skill install .claude/skills      # Claude Code, for this project
+matcore skill install ~/.agents/skills    # Codex
+```
+
+An existing copy is left alone; after upgrading the package, install again with `--force`.
+
 ## Licences
 
 All code in this package is licensed under Apache-2.0. The bundled releases of the standard (matcore/releases/) are

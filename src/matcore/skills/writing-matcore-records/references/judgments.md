@@ -1,0 +1,84 @@
+# Judgments
+
+Three questions decide most of a record: where one computation ends and the next begins, which computation a
+stored field belongs to, and when to write `Unknown`. The standard's notes on `minimal › computation` state the
+rules; this file applies them to the cases that come up.
+
+## Computation boundaries
+
+A computation is a set of calculations that a reader can understand under one description: one method, one task,
+one set of settings or one rule that sets them. Give a computation for calculations whose results are in the
+dataset, or whose method or settings a reader needs to understand the data.
+
+Keep together as one computation:
+
+- calculations whose settings follow one rule, e.g. a k-point mesh set by a spacing. Give the rule, here
+  `dft › settings › k-point-mesh › rule`, not each mesh;
+- runs that differ only in the output requested. Each output is an entry of
+  `minimal › computation › included-quantity`;
+- runs that differ only in imposed values, e.g. one MD protocol at 300 K and at 600 K. Give one entry of
+  `minimal › computation › conditions` for each distinct set of values: 100 structures at those two temperatures
+  give two entries, not two hundred;
+- post-processing steps that serve one purpose, e.g. phonon modes and then a Raman spectrum, as one computation
+  of method DP.
+
+Split into separate computations:
+
+- different methods. An MD run whose forces come from DFT is two computations: a DFT computation of task Single
+  point, and a PS computation of task Dynamics naming it in `minimal › computation › input` with the role
+  Interaction model;
+- stages of one simulation whose method, settings or conditions differ, e.g. heating, equilibration and a
+  quench. Each stage names the stage before it with the role Initial configuration;
+- a model's training, its evaluation and its use. A machine-learned interatomic potential trained in the record
+  is a PIM computation of task Training; the PIM computation that evaluates it names the training with the role
+  Parameters; an MD run names that evaluation with the role Interaction model.
+
+A step that only prepares another and adds nothing a reader needs, e.g. a relaxation that fixes the cell for later
+single points, may be left out; mention it in the description of the computation it prepares.
+
+Inputs name what a computation's data cannot be understood without. The role says what flows in:
+
+| What the computation takes from the other | Role |
+|---|---|
+| Energies and forces of the configurations it evaluates | Interaction model |
+| Configurations it starts from or evaluates, with any carried-over state | Initial configuration |
+| An electronic ground state, e.g. for GW | Starting point |
+| Data a model is fitted to | Training data |
+| A trained model's parameters | Parameters |
+| Results from which it obtains a property | Source data |
+
+An input from outside the record gives the other dataset's address in `minimal › computation › input › dataset`.
+
+## Where a stored field belongs
+
+A stored field belongs to the computation that produced its value. A generated structure's source file and its
+position in that file are included quantities of the computation that generated it, not of the DFT computation
+that later took it as input. A stored setting, e.g. the number of k-points of each calculation, is an included
+quantity of the computation that used it, and the setting is still described in that computation's settings
+block.
+
+A row id or a timestamp has no scientific meaning: it goes in an `x-` member, or nowhere.
+
+A value used only in post-processing, e.g. a temperature for transport coefficients, is a parameter of that
+procedure, here `derived › settings › derived-property › calculation-parameter`, not a condition. A quantity a
+simulation measures, e.g. the temperature of a microcanonical run, is a result, not a condition.
+
+How the results kept in the dataset were chosen from all those produced goes in `minimal › computation › selection`.
+
+## When to write Unknown
+
+Write `Unknown` only for a required string whose information is not available to you. Before writing it, ask
+whether the producers of the data can supply it; in interview mode, ask the person. An `Unknown` should remain
+only for what was never recorded.
+
+- A required string, including a required vocabulary Property such as `minimal › computation › task`, may be
+  `Unknown`. So may `minimal › structure › material-component › formula`, when the composition is not available.
+- A note that asks for a Property in a given case ("Give it when `type` is GW") makes it required there.
+- An optional Property is left out, never `Unknown`.
+- Numbers have no `Unknown` form, so a record missing a required number cannot be completed until someone supplies
+  it; say so to whoever asked for the record.
+- A value known only in part is written in prose, e.g. in a description or comment. `Unknown` stands for the
+  whole value.
+
+Never guess. Even a plausible default, e.g. a code's default cutoff, is written only when the input file shows that
+the default was used and the code's documentation states its value.

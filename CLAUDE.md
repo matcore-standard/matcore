@@ -174,7 +174,8 @@ validates the examples in CI (status step 7).
   of committee decisions), never per change.
 - A release commit also updates the standard-version and standard-link of examples/minimal.json and of every
   whole-record example in src/matcore/examples/ to the new version; a test
-  fails otherwise (0086 item 15).
+  fails otherwise (0086 item 15). It also updates the skill's metadata standard-version and its "MatCore X.Y.Z" in
+  src/matcore/skills/writing-matcore-records/SKILL.md (tests/test_skill.py; 0090 item 5).
 - A release commit also copies the release whole into the package: schema/*.yaml to src/matcore/releases/X.Y.Z/schema/
   and docs/standard/matcore.schema.json to src/matcore/releases/X.Y.Z/; tests/test_package.py fails otherwise (0089
   item 3, amended 2026-11-29).
@@ -519,7 +520,26 @@ validates the examples in CI (status step 7).
   the local server, or to an uploaded file through the File System Access API where the browser has it (Chrome, Edge),
   else a downloaded copy; an ABINIT table. Approved by the human and committed on main 2026-12-12. Next: the skill PR
   extended (items 1-6, the ABINIT table), then a separate Save PR, both in the next package release.)
-  [in progress, branch viewer-save, committed, not pushed] 0090 item 7, Save replacing Download in the viewer:
+  [in progress, PR #174 open 2026-12-12, branch writing-matcore-records] The skill, to 0090's fourth amendment:
+  src/matcore/skills/writing-matcore-records/ (SKILL.md: two modes, nine steps (examples first; the viewer and Save
+  last, in interview mode), a table of the nine examples, values and units, Unknown; references/judgments.md:
+  computation boundaries, input roles, where a stored field belongs, when to write Unknown; references/new-code.md:
+  the eleven rules for a code without a table and the draft table's form; code tables, each opening with a Source
+  line naming the documentation and the version read: vasp.md (VASP Wiki, 6.6.1 by its Changelog),
+  quantum-espresso.md (pw.x INPUT_PW, 7.5), lammps.md (the LAMMPS manual, 13Nov2026), abinit.md (ABINIT variables,
+  10.8.3; tsmear, the SCF tolerances, spinat, so_psp, occopt read in the browser pane, the fetch tool truncating the
+  long pages); units the pages do not state marked as such); src/matcore/cli.py (`matcore skill install [--force]
+  DIR`); src/matcore/README.md (a Skill section naming the Claude Code and Codex folders); tests/test_skill.py
+  (new: the specification's rules, the current release, every Property path cited resolving in that release, the
+  four tables and new-code.md linked, each table's Source line and rows, the examples table equal to the bundled
+  examples, the viewer step, install and --force). Judgment calls: one judgments file; licence Apache-2.0 in the
+  frontmatter; QE forc_conv_thr given in hartree/bohr (Ry/bohr not in Annex U); LAMMPS lj values in conditions ›
+  description; VASP KSPACING as convention 2pi included (N = ceiling(2π|b|/KSPACING)); QE K_POINTS automatic without
+  offsets as Regular gamma-centered, as the in2ses4 example gives it; ABINIT toldff and tolwfr as user-specified
+  criteria (Force difference; Wavefunction residual, unit x-gnu:hartree^2), pawecutdg and spinat in comments,
+  strtarget converted to GPa by the entry's factor, nshiftk > 1 in a comment. SKILL.md's step 9 describes Save,
+  which the separate viewer PR adds; both go into the next package release (0090, fourth amendment).
+  [in progress, PR #175 open 2026-12-12, branch viewer-save] 0090 item 7, Save replacing Download in the viewer:
   src/matcore/viewer/__init__.py (GET /api/file adds a random token; POST /api/save writes the body to FILE only,
   refused (403) without the token or with an Origin other than the server's own 127.0.0.1 or localhost address, 404
   without FILE; written through a temporary file beside FILE given FILE's mode, then os.replace); viewer/src/viewer.js
