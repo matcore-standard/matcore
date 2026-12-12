@@ -786,7 +786,8 @@ record or marked PROPOSED, NOT DECIDED.
      Schema answer at matcore-standard.github.io/matcore/0.10.0/. Next: the notice to Matterstack (P3, A17, the tag),
      drafted in the session scratchpad, which the human forwards; the open point on access › right refusing Unknown
      (PR #160).
-   - 0.11.0, released in one commit on main (decided by the human 2026-12-12; [committed, not pushed or tagged]): its entry in
+   - 0.11.0 released 2026-12-12 (tag v0.11.0 on 8a4134d; main's run 49031300948 and the tag's run 49031309149 both
+     succeeded; decided by the human 2026-12-12): its entry in
      releases.yaml (Minor (Breaking), the label 0010 item 1 gives every MINOR release, though no record breaks;
      sections Minimal, Annex U); examples/minimal.json and the nine whole-record examples name 0.11.0 and the v0.11.0
      link; the skill's metadata, "MatCore 0.11.0" and step 2 name 0.11.0, and an area takes Annex U's angstrom^2, nm^2
@@ -797,6 +798,11 @@ record or marked PROPOSED, NOT DECIDED.
      current version is 0.11.0 (from the next package release). After the commit, the human tags it v0.11.0 and
      pushes main and the tag; CI deploys 0.11.0 as latest. The skill's change reaches users with the next package
      release (0.6.0).
+     Checked after the deploy: gh-pages versions.json lists 0.11.0 with alias latest; the 0.11.0 pages, latest, the
+     JSON Schema (title "MatCore record, standard version 0.11.0") and the Viewer page answer 200; 02-minimal shows
+     Version 0.11.0 and dataset-location › revision; Annex U lists angstrom^2. Next: matcore 0.6.0, whose bundled
+     0.11.0 and skill reach users; then the reply to Matterstack on 0091 (their 0.10.0 records will get the
+     current-version warning).
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
