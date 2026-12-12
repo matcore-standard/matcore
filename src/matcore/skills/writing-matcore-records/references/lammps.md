@@ -89,7 +89,7 @@ Each constraint names its group in words in `ps › settings › particle-constr
 | Input | Property | How |
 |---|---|---|
 | compute heat/flux | `minimal › computation › included-quantity` | A heat flux, stored by the PS computation. Its unit is energy times velocity; divided by the volume it is a flux. |
-| compute msd | `minimal › computation › included-quantity` | A mean squared displacement from each atom's position when the compute was issued (keyword com yes subtracts the centre-of-mass drift; say so in `description`). A vector of four: the x, y and z parts and the total. Its unit is distance squared: angstrom^2 for metal and real, m^2 for si, cm^2 for cgs, nm^2 for nano, given as `x-gnu:` units where Annex U lacks them. |
+| compute msd | `minimal › computation › included-quantity` | A mean squared displacement from each atom's position when the compute was issued (keyword com yes subtracts the centre-of-mass drift; say so in `description`). A vector of four: the x, y and z parts and the total. Its unit is distance squared: angstrom^2 for metal and real, m^2 for si, nm^2 for nano, and `x-gnu:cm^2` for cgs, which Annex U lacks. |
 | fix ave/time | `minimal › computation › included-quantity` | Time averages of the quantities it names, written to its file keyword's file. One entry for each stored average, with Nevery, Nrepeat and Nfreq in its `description`, e.g. "averaged over 100 samples every 10 steps, written every 1000 steps". |
 
 ## Software

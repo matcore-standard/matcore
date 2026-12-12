@@ -1,8 +1,8 @@
 {
   "minimal": {
     "matcore": {
-      "standard-version": "0.10.0",
-      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.10.0/schema",
+      "standard-version": "0.11.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.11.0/schema",
       "id": "example-aimd-molten-na-nacl",
       "dataset-version": 1,
       "record-author": [

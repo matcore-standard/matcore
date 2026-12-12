@@ -786,7 +786,19 @@ record or marked PROPOSED, NOT DECIDED.
      Schema answer at matcore-standard.github.io/matcore/0.10.0/. Next: the notice to Matterstack (P3, A17, the tag),
      drafted in the session scratchpad, which the human forwards; the open point on access › right refusing Unknown
      (PR #160).
-   - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: minimal dataset-location gains
+   - 0.11.0, released in one commit on main (decided by the human 2026-12-12; [committed, not pushed or tagged]): its entry in
+     releases.yaml (Minor (Breaking), the label 0010 item 1 gives every MINOR release, though no record breaks;
+     sections Minimal, Annex U); examples/minimal.json and the nine whole-record examples name 0.11.0 and the v0.11.0
+     link; the skill's metadata, "MatCore 0.11.0" and step 2 name 0.11.0, and an area takes Annex U's angstrom^2, nm^2
+     or m^2 (x-gnu: kept for units Annex U lacks, e.g. x-gnu:cm^2/s; LAMMPS cgs's cm^2 as x-gnu:cm^2); the release
+     bundled whole in src/matcore/releases/0.11.0/ (0089 item 3); pages, Revision History and the JSON Schema
+     regenerated. Checked: every whole-record example validates against 0.11.0 with no error or warning;
+     angstrom^2 in included-quantity › unit passes under 0.11.0. A record naming 0.10.0 now gets the warning that the
+     current version is 0.11.0 (from the next package release). After the commit, the human tags it v0.11.0 and
+     pushes main and the tag; CI deploys 0.11.0 as latest. The skill's change reaches users with the next package
+     release (0.6.0).
+  - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
+  - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
      the units angstrom^2, nm^2 and m^2 (0091, amendment; no record breaks).
    - Changes to the standard from 0.9.0 to 0.10.0 (released in 0.10.0, its entry in releases.yaml summarizing them;

@@ -3,14 +3,14 @@ name: writing-matcore-records
 description: Write or check a MatCore metadata record for a computational materials science dataset (DFT, MBPT, interatomic models, MD and other particle simulations, phase field, ML). Use when emitting a record from a pipeline, or when helping a person describe a dataset from its input files, e.g. VASP, Quantum ESPRESSO or LAMMPS inputs.
 license: Apache-2.0
 metadata:
-  standard-version: "0.10.0"
+  standard-version: "0.11.0"
 ---
 
 # Writing MatCore records
 
 A MatCore record is one JSON document that describes a whole dataset: who made it, which structures it holds,
 which computations produced its data, and the settings of each. It describes the data; it does not retrace the
-workflow. This skill follows MatCore 0.10.0. The standard itself, at https://matcore.org, defines every Property;
+workflow. This skill follows MatCore 0.11.0. The standard itself, at https://matcore.org, defines every Property;
 this skill tells you how to fill them in and points to the standard instead of restating it.
 
 The `matcore` package that installed this skill also checks records. Run it after every change:
@@ -39,7 +39,7 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 1. Read the closest bundled examples first. `matcore examples` lists them, and the table below says what each
    shows; read the one to three closest in full with `matcore example NAME`. Copy their structure and their
    judgments, never their values.
-2. Fill `minimal › matcore`: the standard version 0.10.0, the dataset's id, its version
+2. Fill `minimal › matcore`: the standard version 0.11.0, the dataset's id, its version
    (`minimal › matcore › dataset-version`), the record's author and the date the record was written
    (`minimal › matcore › creation-date`).
 3. Fill the dataset's description: `minimal › title`, `minimal › description`, the date the dataset was created
@@ -86,8 +86,8 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 - Every dimensioned value is an object with `value` and `unit`, and the unit is a symbol of the standard's
   Annex U, e.g. `eV`, `Ry`, `angstrom`, `fs`, `kbar`. Write the value in the unit the code used, when Annex U has
   that unit; convert only when it does not, and say so in a comment.
-- When Annex U has no unit for a quantity, e.g. an area for a mean squared displacement, write the unit in GNU
-  Units syntax with the prefix `x-gnu:`, e.g. `x-gnu:angstrom^2`, where the schema does not fix the Kind (Annex U
+- When Annex U has no unit for a quantity, e.g. a diffusion coefficient, write the unit in GNU Units syntax with
+  the prefix `x-gnu:`, e.g. `x-gnu:cm^2/s`, where the schema does not fix the Kind (Annex U
   Rule 4): the `unit` of a generic parameter, or `minimal › computation › included-quantity › unit`, but never
   beside a value of fixed Kind.
 - A dimensionless value is a bare number, with no unit.
