@@ -91,6 +91,16 @@ def test_the_browser_checks_the_files_each_time(viewer):
         assert r.headers['Cache-Control'] == 'no-cache'
 
 
+def test_the_site_viewer_asks_for_the_current_wheel():
+    """GitHub Pages lets a browser keep site.json for ten minutes, and each package release replaces the wheel it
+    names; the page revalidates site.json, so after a release it never asks for a wheel that is gone."""
+    for path in ('viewer/src/viewer.js', 'src/matcore/viewer/static/viewer.js'):
+        text = (ROOT / path).read_text(encoding='utf-8')
+        q = "['\"]"  # the source quotes with ', the minified bundle with "
+        assert re.search(rf"fetch\(new URL\({q}site\.json{q}, ?import\.meta\.url\), ?\{{ ?cache: ?{q}no-cache{q} ?\}}\)",
+                         text), path
+
+
 def test_only_the_viewer_files_are_served(viewer):
     """A path outside the viewer's own files reveals nothing else on the machine."""
     assert get(viewer + '/../../validate.py')[0] == 404

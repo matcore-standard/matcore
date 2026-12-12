@@ -822,7 +822,14 @@ record or marked PROPOSED, NOT DECIDED.
      revalidating, so for up to ten minutes after a package release a browser that loaded the viewer before it keeps
      the old site.json, asks for the removed wheel (404) and the viewer does not load; seen in the browser pane (the
      cached copy named 0.5.0, a no-cache fetch 0.6.0). PROPOSED, NOT DECIDED: viewer.js fetches site.json with
-     {cache: 'no-cache'}, in the next package release. Next: the reply to Matterstack on 0091 and 0.11.0.
+     {cache: 'no-cache'}, in the next package release. (Superseded: decided by the human 2026-12-12, below.) Next: the
+     reply to Matterstack on 0091 and 0.11.0.
+     The fix (decided by the human 2026-12-12) [in progress, branch viewer-site-json-cache, committed, not pushed]:
+     viewer/src/viewer.js fetches site.json with {cache: 'no-cache'}, so the browser revalidates it (a 304 when
+     unchanged); the bundle static/viewer.js rebuilt (npm run build); tests/test_viewer.py gains a test that the source
+     and the bundle both revalidate it (failed before). Checked: npm test 22 passed; the viewer tests; in the browser
+     pane, a no-cache fetch of the live site.json gave the current wheel where the plain fetch gave the cached one.
+     Reaches the site with the next package release.
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with

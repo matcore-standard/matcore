@@ -52,7 +52,8 @@ function worker(wheel) {
   };
 }
 
-const site = await fetch(new URL('site.json', import.meta.url)).then((r) => (r.ok ? r.json() : undefined), () => undefined);
+// GitHub Pages lets a browser keep site.json for ten minutes; a package release replaces the wheel it names.
+const site = await fetch(new URL('site.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : undefined), () => undefined);
 const call = site ? worker(site.wheel) : server;
 
 const root = document.getElementById('mc-viewer');
