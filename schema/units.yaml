@@ -13,6 +13,7 @@ kinds:
   MolarEnergy:         {qudt: MolarEnergy,              dimension: A-1E0L2I0M1H0T-2D0, si_unit: 'J·mol⁻¹', si_dimension: 'kg·m²·s⁻²·mol⁻¹'}
   Length:              {qudt: Length,                   dimension: A0E0L1I0M0H0T0D0, si_unit: 'm', si_dimension: 'm'}
   InverseLength:       {qudt: InverseLength,            dimension: A0E0L-1I0M0H0T0D0, si_unit: 'm⁻¹', si_dimension: 'm⁻¹'}
+  Area:                {qudt: Area,                     dimension: A0E0L2I0M0H0T0D0, si_unit: 'm²', si_dimension: 'm²'}
   Volume:              {qudt: Volume,                   dimension: A0E0L3I0M0H0T0D0, si_unit: 'm³', si_dimension: 'm³'}
   Time:                {qudt: Time,                     dimension: A0E0L0I0M0H0T1D0, si_unit: 's', si_dimension: 's'}
   InverseTime:         {qudt: InverseTime,              dimension: A0E0L0I0M0H0T-1D0, si_unit: 's⁻¹', si_dimension: 's⁻¹'}
@@ -59,6 +60,9 @@ units:
   1/bohr:        {kind: InverseLength, qudt: null, gnu: 1/bohrradius, si_factor: "1.88972612591e10", source: CODATA 2022}
   1/nm:          {kind: InverseLength, qudt: PER-NanoM, gnu: 1/nm, si_factor: "1e9", source: exact}
   1/m:           {kind: InverseLength, qudt: PER-M, gnu: 1/m, si_factor: "1", source: exact}
+  angstrom^2:    {kind: Area, qudt: null, gnu: angstrom^2, si_factor: "1e-20", source: exact}
+  nm^2:          {kind: Area, qudt: NanoM2, gnu: nm^2, si_factor: "1e-18", source: exact}
+  m^2:           {kind: Area, qudt: M2, gnu: m^2, si_factor: "1", source: exact}
   angstrom^3:    {kind: Volume, qudt: ANGSTROM3, gnu: angstrom^3, si_factor: "1e-30", source: exact}
   bohr^3:        {kind: Volume, qudt: null, gnu: bohrradius^3, si_factor: "1.4818471117e-31", source: CODATA 2022}
   nm^3:          {kind: Volume, qudt: null, gnu: nm^3, si_factor: "1e-27", source: exact}

@@ -179,12 +179,15 @@ def qualifier_findings(found):
     return out
 
 
+UNKNOWN = 'Unknown (§1.3)'
+
+
 def unknown_findings(found):
     """Return an info finding for each Unknown, so a validator counts what a record leaves unknown (§1.3).
 
     found (list[tuple]): the nodes of the record.
     """
-    return [(where, 'info', 'Unknown (§1.3)', "The information was not available to the record's author.")
+    return [(where, 'info', UNKNOWN, "The information was not available to the record's author.")
             for p, v, at, _ in found if not p.get('subproperties')
             for s, where in scalars(v, at) if s == 'Unknown']
 

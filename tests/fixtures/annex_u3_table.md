@@ -4,6 +4,7 @@
 | MolarEnergy | MolarEnergy | A-1E0L2I0M1H0T-2D0 | kg·m²·s⁻²·mol⁻¹ |
 | Length | Length | A0E0L1I0M0H0T0D0 | m |
 | InverseLength | InverseLength | A0E0L-1I0M0H0T0D0 | m⁻¹ |
+| Area | Area | A0E0L2I0M0H0T0D0 | m² |
 | Volume | Volume | A0E0L3I0M0H0T0D0 | m³ |
 | Time | Time | A0E0L0I0M0H0T1D0 | s |
 | InverseTime | InverseTime | A0E0L0I0M0H0T-1D0 | s⁻¹ |

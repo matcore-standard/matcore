@@ -610,6 +610,20 @@ validates the examples in CI (status step 7).
   the human's permission to the session scratchpad); one PR carries Area and 0091 items 3-4; Diffusivity stays
   PROPOSED, NOT DECIDED; Rule 4 for included-quantity › unit not decided, the skill stating what 0.10.0's JSON Schema
   accepts. Area reaches records with the next release of the standard. Next: commit the amendment on main, then the PR.
+  [in progress, branch skill-test-0091, committed, not pushed] 0091 items 3-4 and its amendment: schema/units.yaml (Kind Area;
+  angstrom^2, nm^2, m^2); annex-u-units.md (Note 7 gains angstrom^2; Tables U.3, U.4 and the JSON Schema
+  regenerated); src/matcore/validate.py and checks.py (an Unknown note is dropped where the JSON Schema reports an
+  error at the same pointer; checks.UNKNOWN names the rule); the skill: SKILL.md (the dataset's creation-date and
+  dataset-version in the steps and the interview list; values that cannot be Unknown; interview errors kept until
+  answered; x-gnu: under Rule 4 for a generic parameter's unit or included-quantity › unit), judgments.md (stages
+  whose data the dataset holds or depends on; the equilibration example; the computation that produced evaluated
+  configurations always named), lammps.md (bonding-type; the potential file's description; velocity mom and rot;
+  fix nvt/npt/nph as Velocity Verlet; compute msd; fix ave/time), vasp.md (LCALCEPS; LBERRY and LCALCPOL; EDIFF's
+  object; ALGO's list with Fast; LREAL in a comment; NCORE left out), each row read on the LAMMPS manual and VASP
+  Wiki pages 2026-12-12; tests: test_units_0091.py (new), test_checks.py, test_skill.py (nine failing before), the
+  hand-typed Table U.3/U.4 fixtures gain the rows.
+  Not stated, unverified: fix nh's tchain default. Checked: under 0.10.0 x-gnu:angstrom^2 in included-quantity ›
+  unit gives one note and angstrom^2 an error; the working-tree JSON Schema accepts angstrom^2, nm^2, m^2.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -757,7 +771,8 @@ record or marked PROPOSED, NOT DECIDED.
      drafted in the session scratchpad, which the human forwards; the open point on access › right refusing Unknown
      (PR #160).
    - Changes to the standard since 0.10.0, for the next release's entry in releases.yaml: minimal dataset-location gains
-     an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks).
+     an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
+     the units angstrom^2, nm^2 and m^2 (0091, amendment; no record breaks).
    - Changes to the standard from 0.9.0 to 0.10.0 (released in 0.10.0, its entry in releases.yaml summarizing them;
      0087 and 0088, PRs #157-#160): minimal `conditions` is a list, one entry for each distinct set of imposed values, each
      repeated condition noting how its qualified entries combine and its qualifier saying "the run" (breaks 0.9.0

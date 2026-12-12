@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 
 from jsonschema import Draft202012Validator
 
-from .checks import check
+from .checks import UNKNOWN, check
 from .releases import load, load_schema, sections, supported_versions
 
 VERSION = '/minimal/matcore/standard-version'
@@ -64,9 +64,12 @@ def conformance(record, schema, sections, schemes):
     validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
     errors = sorted(validator.iter_errors(record), key=lambda e: (list(map(str, e.absolute_path)), e.message))
     findings = [f for e in errors for f in schema_findings(e)]
+    refused = {f.pointer for f in findings if f.severity == 'error'}
     if isinstance(record, dict):
+        # An Unknown the schema refuses is reported once, as the error (0091 item 4).
         findings += sorted((Finding(pointer(path), severity, rule, message)
-                            for path, severity, rule, message in check(record, sections, schemes)),
+                            for path, severity, rule, message in check(record, sections, schemes)
+                            if not (rule == UNKNOWN and pointer(path) in refused)),
                            key=lambda f: f.pointer)
     return findings
 
