@@ -803,6 +803,15 @@ record or marked PROPOSED, NOT DECIDED.
      Version 0.11.0 and dataset-location › revision; Annex U lists angstrom^2. Next: matcore 0.6.0, whose bundled
      0.11.0 and skill reach users; then the reply to Matterstack on 0091 (their 0.10.0 records will get the
      current-version warning).
+  - matcore 0.6.0 (decided by the human 2026-12-12) [in progress, branch release-0.6.0, committed, not pushed]: the standard's
+     0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
+     (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
+     that pass twine check, the wheel holding releases/0.11.0; installed in a fresh environment it supports 0.8.0 to
+     0.11.0, validates the minimal example with no findings and the nine examples with no error or warning, accepts
+     angstrom^2 in included-quantity › unit, installs the skill naming 0.11.0 and serves the viewer with the nine
+     examples. Matterstack's six records (read only) give one warning each, that they follow 0.10.0, and none when
+     their standard-version is read as 0.11.0. After the merge, the human tags the merge commit matcore-v0.6.0 by its
+     hash and pushes the tag.
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
