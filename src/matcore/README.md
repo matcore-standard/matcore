@@ -49,8 +49,12 @@ This opens the viewer in your browser, served from your own machine. On the left
 structures, computations and settings blocks, and how they link, with a legend below it; click one to jump to its
 JSON. On the right, you can edit the record, which opens with only its sections showing and unfolds one level per
 click. Keys are black where the standard defines them and purple where they are the record's own. Findings are
-marked in place and listed below the editor. You can also load an example or upload a file, re-check with Evaluate,
-and download the edited record; without a file, the viewer opens empty.
+marked in place and listed below the editor. You can also load an example or upload a file and re-check with Evaluate;
+without a file, the viewer opens empty.
+
+Save writes the record back to `record.json`, whatever its findings. A file you upload is written back too in
+Chrome and Edge, which let a page write to a file you opened (the browser asks you first). In other browsers, and
+for an example, Save downloads a copy under the file's name.
 
 The same viewer runs on the MatCore site, under Viewer in its menu, and on a page of its own at
 https://matcore-standard.github.io/matcore/viewer/. There it validates in your browser, and the record never leaves

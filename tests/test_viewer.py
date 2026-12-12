@@ -128,9 +128,11 @@ def test_text_that_is_not_json_is_one_error_at_its_line_and_column(viewer):
 
 @pytest.mark.parametrize('viewer', [str(ROOT / 'examples/minimal.json')], indirect=True)
 def test_the_file_named_on_the_command_line_opens_first(viewer):
-    """`matcore view FILE` opens with that file's text, as written, and its name for the download."""
+    """`matcore view FILE` opens with that file's text, as written, its name, and the token its Save sends back."""
     status, body = get(viewer + '/api/file')
-    assert status == 200 and json.loads(body) == {'name': 'minimal.json', 'text': RECORD_TEXT}
+    body = json.loads(body)
+    assert status == 200 and {k: body[k] for k in ('name', 'text')} == {'name': 'minimal.json', 'text': RECORD_TEXT}
+    assert len(body['token']) >= 32
 
 
 def test_without_a_file_the_viewer_opens_empty(viewer):
@@ -144,6 +146,78 @@ def test_a_page_from_another_host_is_refused(viewer):
     viewer's own host are answered."""
     assert get(viewer + '/api/file', {'Host': 'attacker.example'})[0] == 403
     assert get(viewer.replace('127.0.0.1', 'localhost') + '/api/examples')[0] == 200
+
+
+@pytest.fixture
+def opened(tmp_path):
+    """Start a viewer on a copy of a record; yield its address, the copy's path and the page's save token."""
+    path = tmp_path / 'record.json'
+    path.write_text(RECORD_TEXT, encoding='utf-8')
+    server = serve(str(path), port=0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    address = f'http://127.0.0.1:{server.server_address[1]}'
+    yield address, path, json.loads(get(address + '/api/file')[1])['token']
+    server.shutdown()
+    server.server_close()
+
+
+def save(address, text, token, origin=None, path='/api/save'):
+    """Return the status of a save request as the page sends it.
+
+    address (str): the viewer; text (str): the record; token (str | None): the token sent; origin (str | None): the
+    Origin header, the viewer's own address when None; path (str): where the request goes.
+    """
+    headers = {'Origin': origin or address, 'Content-Type': 'application/json'}
+    if token is not None:
+        headers['X-MatCore-Token'] = token
+    request = urllib.request.Request(address + path, data=text.encode('utf-8'), method='POST', headers=headers)
+    try:
+        with urllib.request.urlopen(request) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+
+
+def test_save_writes_the_edited_record_back_to_the_file(opened):
+    """Save replaces Download (0090, fourth amendment): the record opened by `matcore view FILE` is written back to FILE,
+    whatever its findings, so the person and an agent both read the edited file where it was."""
+    address, path, token = opened
+    path.chmod(0o644)
+    edited = RECORD_TEXT.replace('"minimal"', '"minimal" ', 1) + '\n'
+    assert save(address, edited, token) == 200
+    assert path.read_text(encoding='utf-8') == edited
+    assert path.stat().st_mode & 0o777 == 0o644
+    assert save(address, '{"not": "a record"', token) == 200
+    assert path.read_text(encoding='utf-8') == '{"not": "a record"'
+
+
+def test_save_is_refused_without_the_pages_token(opened):
+    """Only the viewer's own page, which received the token, may write the file."""
+    address, path, token = opened
+    assert save(address, '{}', None) == 403
+    assert save(address, '{}', token + 'x') == 403
+    assert path.read_text(encoding='utf-8') == RECORD_TEXT
+
+
+def test_save_is_refused_from_another_origin(opened):
+    """A page elsewhere that posts to 127.0.0.1 carries the viewer's Host header, so the Host check alone would let it
+    through; its Origin header gives it away."""
+    address, path, token = opened
+    assert save(address, '{}', token, origin='https://attacker.example') == 403
+    assert save(address, '{}', token, origin='null') == 403
+    assert path.read_text(encoding='utf-8') == RECORD_TEXT
+
+
+def test_save_writes_no_other_path(opened):
+    """The request names no file: the server writes FILE and nothing else."""
+    address, path, token = opened
+    assert save(address, '{}', token, path='/api/save?file=../other.json') == 404
+    assert sorted(p.name for p in path.parent.iterdir()) == ['record.json']
+
+
+def test_without_a_file_there_is_nothing_to_save(viewer):
+    """With no FILE the page has no token and the server has no file to write: Save offers a downloaded copy."""
+    assert save(viewer, '{}', '') == 404
 
 
 def test_the_command_line_starts_the_viewer():

@@ -61,7 +61,7 @@ root.innerHTML = `
     <label>Example <select id="examples"><option value="">Choose…</option></select></label>
     <label class="button">Upload <input id="upload" type="file" accept=".json,application/json" hidden></label>
     <button id="evaluate" type="button">Evaluate</button>
-    <button id="download" type="button">Download</button>
+    <button id="save" type="button">Save</button>
     <span id="status" role="status"></span>
   </div>
   <div class="mc-panes">
@@ -90,6 +90,9 @@ const $ = (id) => document.getElementById(id);
 const status = (message) => { $('status').textContent = message; };
 let name = 'record.json';
 let findings = [];
+// Where Save writes (decision 0090, fourth amendment): FILE of `matcore view FILE` through the local server, with the
+// token it gave this page; a file opened with the browser's picker, through its handle; else a downloaded copy.
+let target = { kind: 'copy' };
 
 // Keys marked as the standard's (black) or the record's own (purple), recomputed on each evaluation and
 // carried through edits in between.
@@ -193,9 +196,13 @@ async function evaluate() {
   status(findings.length ? `${n('error')} errors, ${n('warning')} warnings, ${n('info')} notes` : 'No findings');
 }
 
-/** Put a record's text in the editor and evaluate it. @param {string} value the text. @param {string} file its name. */
-function load(value, file) {
+/**
+ * Put a record's text in the editor and evaluate it.
+ * @param {string} value the text. @param {string} file its name. @param {object} [where] where Save writes it.
+ */
+function load(value, file, where = { kind: 'copy' }) {
   name = file;
+  target = where;
   editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: value } });
   editor.dispatch({ effects: sectionFolds(value).map((r) => foldEffect.of(r)) });
   return evaluate();
@@ -212,17 +219,50 @@ $('upload').onchange = async (e) => {
   e.target.value = '';
   if (file) load(await file.text(), file.name).catch(failed);
 };
-$('download').onclick = () => {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([text()], { type: 'application/json' }));
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(link.href);
-};
+// Where the browser has the File System Access API's picker (Chrome, Edge), Upload opens the file through it, so that
+// Save can write back to the same file; elsewhere the plain file input gives only the file's contents.
+if ('showOpenFilePicker' in window) {
+  $('upload').parentElement.onclick = async (e) => {
+    e.preventDefault();
+    let handle;
+    try {
+      [handle] = await window.showOpenFilePicker({ types: [{ description: 'MatCore record', accept: { 'application/json': ['.json'] } }] });
+    } catch (error) {
+      if (error.name !== 'AbortError') failed(error);
+      return;
+    }
+    const file = await handle.getFile();
+    load(await file.text(), file.name, { kind: 'handle', handle }).catch(failed);
+  };
+}
+
+/** Write the editor's text where it came from, whatever its findings, or else offer a copy as a download. */
+async function save() {
+  const value = text();
+  if (target.kind === 'server') {
+    const r = await fetch('api/save', { method: 'POST', body: value,
+      headers: { 'Content-Type': 'application/json', 'X-MatCore-Token': target.token } });
+    if (!r.ok) throw new Error(`The viewer's server did not save ${name} (${r.status}).`);
+  } else if (target.kind === 'handle') {
+    const writable = await target.handle.createWritable(); // the browser asks the person's permission the first time
+    await writable.write(value);
+    await writable.close();
+  } else {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([value], { type: 'application/json' }));
+    link.download = name;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    status(`This record has no file to write back to; a copy named ${name} was downloaded.`);
+    return;
+  }
+  status(`Saved to ${name}.`);
+}
+$('save').onclick = () => save().catch(failed);
 
 if (site) status('Loading the validator…');
 Promise.all([call('examples'), call('file')]).then(([examples, opened]) => {
   $('examples').append(...examples.map((x) => new Option(x.title, x.name)));
-  if (opened) return load(opened.text, opened.name);
+  if (opened) return load(opened.text, opened.name, { kind: 'server', token: opened.token });
   status('Choose an example or upload a record.');
 }).catch(failed);

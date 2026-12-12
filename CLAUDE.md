@@ -539,6 +539,19 @@ validates the examples in CI (status step 7).
   criteria (Force difference; Wavefunction residual, unit x-gnu:hartree^2), pawecutdg and spinat in comments,
   strtarget converted to GPa by the entry's factor, nshiftk > 1 in a comment. SKILL.md's step 9 describes Save,
   which the separate viewer PR adds; both go into the next package release (0090, fourth amendment).
+  [in progress, PR #175 open 2026-12-12, branch viewer-save] 0090 item 7, Save replacing Download in the viewer:
+  src/matcore/viewer/__init__.py (GET /api/file adds a random token; POST /api/save writes the body to FILE only,
+  refused (403) without the token or with an Origin other than the server's own 127.0.0.1 or localhost address, 404
+  without FILE; written through a temporary file beside FILE given FILE's mode, then os.replace); viewer/src/viewer.js
+  (Save in place of Download: FILE through the server, an upload opened with showOpenFilePicker through its handle
+  where the browser has the picker, else a download under the file's name with a status saying so; whatever the
+  findings) and the bundle; src/matcore/README.md (View: Save); tests/test_viewer.py (five tests: write back, mode
+  kept, token, origin, no other path, no FILE). Checked in the browser pane (Chrome 156) on a scratch copy: Save wrote
+  the edit, kept mode 644, left no temporary file; an example's Save downloaded a copy (the click intercepted) and left
+  FILE alone. Found, settling 0090's open point: the page at http://localhost:PORT is a secure context
+  (isSecureContext true), as the specification treats localhost; the browser pane itself has no showOpenFilePicker, so
+  the picker path is not checked here (it needs Chrome or Edge). Found, not changed: the no-cache test closes its
+  connection after the headers, so the server logs a broken pipe sending viewer.js (harmless, already on main).
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
