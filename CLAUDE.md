@@ -552,7 +552,7 @@ validates the examples in CI (status step 7).
   (isSecureContext true), as the specification treats localhost; the browser pane itself has no showOpenFilePicker, so
   the picker path is not checked here (it needs Chrome or Edge). Found, not changed: the no-cache test closes its
   connection after the headers, so the server logs a broken pipe sending viewer.js (harmless, already on main).
-  matcore 0.4.0 (decided by the human 2026-12-12) [in progress, branch matcore-0.4.0, committed, not pushed]: the skill
+  matcore 0.4.0 (decided by the human 2026-12-12) [done, PR #176 merged 2026-12-12; its CI passed before the merge; released]: the skill
   (PR #174) and the viewer's Save (PR #175) in one release, as 0090's fourth amendment requires; pyproject.toml and
   uv.lock at 0.4.0 (uv version); src/matcore/README.md's opening names editing and saving and the skill. Checked: the
   full suite; uv build gives a wheel and an sdist that pass twine check, the wheel holding the skill and the new
@@ -560,6 +560,15 @@ validates the examples in CI (status step 7).
   and refuses a second copy without --force, the viewer serves the page and the nine examples and saves FILE through
   its token, and `matcore validate` runs. After the merge, the human tags main matcore-v0.4.0 and pushes the tag; the
   workflow deploys the site's viewer/ (there Save writes back an upload in Chrome and Edge, else downloads a copy; the site has no FILE) and uploads to PyPI.
+  Released 2026-12-12: the human tagged 92f3004 matcore-v0.4.0 (a first push of the tag failed, the PR not yet
+  merged and the tag not created); run 49018925680 passed build, publish and deploy-viewer. Checked: PyPI's JSON for
+  0.4.0 lists its wheel and sdist (License-Expression Apache-2.0 AND CC-BY-4.0; the simple index lagged, a cache);
+  gh-pages viewer/ holds the 0.4.0 wheel and site.json, its viewer.js and style.css identical to main's, versions.json
+  unchanged; the live dev Viewer page loads 0.4.0 through Pyodide, shows Evaluate and Save (no Download), lists the
+  nine examples and validates the Raman example (its one note). Not checked: Save writing back an upload, which needs
+  Chrome or Edge (the browser pane has no showOpenFilePicker). Next (0089 item 11, 0090): the open points of 0090
+  (the MCP tools of D7, the settings-block rule, an organization's id prefix, the written form of a filter), then
+  matcore-db.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
