@@ -624,14 +624,22 @@ validates the examples in CI (status step 7).
   hand-typed Table U.3/U.4 fixtures gain the rows.
   Not stated, unverified: fix nh's tchain default. Checked: under 0.10.0 x-gnu:angstrom^2 in included-quantity ›
   unit gives one note and angstrom^2 an error; the working-tree JSON Schema accepts angstrom^2, nm^2, m^2.
-  matcore 0.5.0 (decided by the human 2026-12-12, before the standard's 0.11.0) [in progress, branch release-0.5.0,
-  committed, not pushed]: the settings-block check (PR #177), the Unknown fix and the revised skill (PR #178); pyproject.toml
+  matcore 0.5.0 (decided by the human 2026-12-12, before the standard's 0.11.0) [done, PR #179 merged 2026-12-12;
+  released]: the settings-block check (PR #177), the Unknown fix and the revised skill (PR #178); pyproject.toml
   and uv.lock at 0.5.0 (uv version); README unchanged (Validate already lists the check). The skill still names
   0.10.0 and points to x-gnu: for an area, until the standard's 0.11.0 and a package release after it. Checked: the
   publish, package and skill tests; uv build gives a wheel and an sdist that pass twine check; the wheel, installed
   in a fresh environment, validates the minimal example with no findings, reports an Unknown creation-date once as an
   error and a dft computation named by an ml block as an error, installs the skill, lists the nine examples and
   serves the viewer. After the merge, the human tags main matcore-v0.5.0 and pushes the tag.
+  Released 2026-12-12 (PR #179 merged as 78f86d8; its CI passed before the merge): the first tag was made on
+  fc0203e, the commit before the merge, and run 49029853772 stopped at the version check (pyproject 0.4.0), nothing
+  published or deployed; the human moved the tag to 78f86d8, and run 49030223679 passed build, publish and
+  deploy-viewer. Checked: PyPI's JSON for 0.5.0 lists its wheel and sdist (License-Expression Apache-2.0 AND
+  CC-BY-4.0); gh-pages viewer/ holds the 0.5.0 wheel and site.json, its viewer.js and style.css identical to main's,
+  versions.json unchanged; the live dev Viewer page loads 0.5.0 through Pyodide, shows Evaluate and Save, lists the
+  nine examples and validates the Raman example (its one note). Next: the standard's 0.11.0 (dataset-location ›
+  revision, the Kind Area), then a package release whose skill names it; a reply to Matterstack on 0091.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
