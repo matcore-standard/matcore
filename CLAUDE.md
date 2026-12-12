@@ -824,7 +824,7 @@ record or marked PROPOSED, NOT DECIDED.
      cached copy named 0.5.0, a no-cache fetch 0.6.0). PROPOSED, NOT DECIDED: viewer.js fetches site.json with
      {cache: 'no-cache'}, in the next package release. (Superseded: decided by the human 2026-12-12, below.) Next: the
      reply to Matterstack on 0091 and 0.11.0.
-     The fix (decided by the human 2026-12-12) [in progress, branch viewer-site-json-cache, committed, not pushed]:
+     The fix (decided by the human 2026-12-12) [done, PR #181 merged 2026-12-12; its CI passed before the merge]:
      viewer/src/viewer.js fetches site.json with {cache: 'no-cache'}, so the browser revalidates it (a 304 when
      unchanged); the bundle static/viewer.js rebuilt (npm run build); tests/test_viewer.py gains a test that the source
      and the bundle both revalidate it (failed before). Checked: npm test 22 passed; the viewer tests; in the browser
