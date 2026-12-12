@@ -610,7 +610,7 @@ validates the examples in CI (status step 7).
   the human's permission to the session scratchpad); one PR carries Area and 0091 items 3-4; Diffusivity stays
   PROPOSED, NOT DECIDED; Rule 4 for included-quantity › unit not decided, the skill stating what 0.10.0's JSON Schema
   accepts. Area reaches records with the next release of the standard. Next: commit the amendment on main, then the PR.
-  [in progress, branch skill-test-0091, committed, not pushed] 0091 items 3-4 and its amendment: schema/units.yaml (Kind Area;
+  [done, PR #178 merged 2026-12-12; its CI passed before the merge] 0091 items 3-4 and its amendment: schema/units.yaml (Kind Area;
   angstrom^2, nm^2, m^2); annex-u-units.md (Note 7 gains angstrom^2; Tables U.3, U.4 and the JSON Schema
   regenerated); src/matcore/validate.py and checks.py (an Unknown note is dropped where the JSON Schema reports an
   error at the same pointer; checks.UNKNOWN names the rule); the skill: SKILL.md (the dataset's creation-date and
