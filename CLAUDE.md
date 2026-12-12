@@ -390,7 +390,7 @@ validates the examples in CI (status step 7).
   new tools and the matcore-db plan and asking for feedback, since Matterstack would likely run matcore-db on AWS for
   its internal database. Drafted in the session scratchpad (REPLY_FROM_MATCORE_4.md; the human forwards it): the
   validator (and that it covers Matterstack's check_record.py except its rule that a settings block names only
-  computations of its section's method, which the message proposes to add; PROPOSED, NOT DECIDED), the viewer, the
+  computations of its section's method, which the message proposes to add; PROPOSED, NOT DECIDED; Superseded: decided by 0090's fifth amendment), the viewer, the
   examples, 0089's matcore-db plan, and questions D1-D10 (scope records vs rows, volume and versions, AWS services,
   access control, ingest, their agents' queries, MCP tools, writes, ids, the validator). Step 4 waits for the answer.
   Matterstack's answer (MESSAGE_TO_MATCORE_AGENT_4.md in the assessment folder), received 2026-12-01: rows and files in
@@ -436,7 +436,8 @@ validates the examples in CI (status step 7).
   a person describe a dataset) sharing reference files, per-code tables traced to each code's documentation, tied to
   the current release by a test, written after matcore-db's first version. PROPOSED, NOT DECIDED (0090): the MCP
   tools of D7; the settings-block validator rule; the skill's name and installation; an organization's own id prefix
-  (D9, for 0084's open point). Ruling committed on main; the reply to Matterstack drafted in the scratchpad
+  (D9, for 0084's open point). (Superseded: the name and installation decided by 0090's third amendment; D7, the
+  settings-block rule and D9 by its fifth.) Ruling committed on main; the reply to Matterstack drafted in the scratchpad
   (REPLY_FROM_MATCORE_5.md; the human forwards it). Next: the revision PR, then matcore-db (0089 step 4).
   Matterstack's answer (MESSAGE_TO_MATCORE_AGENT_5.md, now in /Users/tadmor/ArqOff/MATTERSTACK/DATABASE/mud/matcore/
   correspondence/), 2026-12-02: one skill accepted; asks how a stored record is corrected when its version's data do
@@ -568,7 +569,17 @@ validates the examples in CI (status step 7).
   nine examples and validates the Raman example (its one note). Not checked: Save writing back an upload, which needs
   Chrome or Edge (the browser pane has no showOpenFilePicker). Next (0089 item 11, 0090): the open points of 0090
   (the MCP tools of D7, the settings-block rule, an organization's id prefix, the written form of a filter), then
-  matcore-db.
+  matcore-db. (Superseded: decided below.)
+  0090's fifth amendment (decided by the human 2026-12-12, after explanations): (1) matcore-db's MCP server gives
+  nine read-only tools: search, get_record, get_computation, list_versions, compare_versions (path, before, after,
+  and the provenance events between), lineage (input links both ways, to a depth; replaces 0089's related records),
+  included_quantities, facets, validate; (2) `matcore validate` reports an error when a dft, mbpt, pim, ps, gc, pf or
+  ml settings block names a computation of the record whose method is not that section's term, derived exempt (0076);
+  the standard already states the rule, all 17 such links in the examples conform; (3) whatever rule 0084 adopts for
+  ids must let an organization mint ids under its own prefix, unique within it, and accept ids already published;
+  matcore › id unchanged. The filter's written form stays for the first search PR, which must also give D6's Hf-and-O
+  question an element test (an operator, or a path into the index's elements from formulas), "contains text" matching
+  H in Hf. Next: the validator rule PR; a reply to Matterstack if the human wants one; then matcore-db.
 - A version is cut only for a change to the standard: its schema files or its normative text (Preamble, Annexes,
   section introductions); website presentation, tools, tests and CI never warrant one, and reach a released version's
   pages only with the next release (0085, amending 0010).
@@ -2369,7 +2380,8 @@ record or marked PROPOSED, NOT DECIDED.
    parameter. The human corrected (c): the reviewer asks how MatCore ids are assigned (e.g. minted by a central service
    through a software tool, or another way); that process is undecided, and no note is added to matcore › id.
    PROPOSED, NOT DECIDED: how MatCore ids are assigned (replaces the earlier step 6 point on the MatCore ID's form and
-   issuer). Ruling committed on main (4d1f109).
+   issuer). (Constrained by 0090's fifth amendment: the rule must let an organization mint ids under its own prefix,
+   unique within it, and accept ids already published.) Ruling committed on main (4d1f109).
    [done, PR #146 merged 2026-11-23] 0084: (1)
    scripts/check_generic.py (UNIT_GIVEN; unit not required, with that note), the ten generic parameters' unit in dft,
    ps, pf, ml and derived (required false, the note; by script), scripts/build_json_schema.py (unit required for float

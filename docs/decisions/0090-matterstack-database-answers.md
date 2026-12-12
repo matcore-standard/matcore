@@ -132,3 +132,24 @@ Decided by the human, after a review of the skill's first draft (amends item 5, 
 Consequences:
 - The skill's pull request (branch `writing-matcore-records`) carries items 1 to 6, with the ABINIT table. The viewer's Save is a separate pull request, with tests of the server's write and its refusals. Both go into the next package release, since item 6 relies on Save.
 - PROPOSED, NOT DECIDED: whether the local server's address, 127.0.0.1, counts as a secure context for the picker; checked in the Save pull request.
+
+## Fifth amendment (2026-12-12)
+Decided by the human after explanations of the options. Settles the open points of item 5's consequences (D7, the settings-block rule, D9).
+
+1. **The MCP tools of `matcore-db`** (D7; amends 0089 item 9). The MCP server gives nine tools, all read-only, each checking `db:read` (second amendment, item 6); adding records stays with the ingest endpoint (D8). A record is named by `<id>/<dataset-version>` or by a configured name prefix (second amendment, item 4).
+   - `search(filter, limit)`: the matching records, by id, version and title, with the count of entries left out for a unit of another Kind.
+   - `get_record(name, revision)`: a whole record, the latest revision unless one is asked for, saying which it served.
+   - `get_computation(name, label)`: one computation with the settings blocks that name it.
+   - `list_versions(id)`: each version of a dataset with its revisions, their creation dates and their provenance events.
+   - `compare_versions(id, a, b)`: every difference between the records of two versions, as path (a JSON pointer), value before and value after, with the provenance events between them. It compares records, not the data's rows.
+   - `lineage(name, direction, depth)`: the records and computations reached by following `input` links upstream or downstream, `input › dataset` names across records and `computation-label` within one, to the depth given. It replaces the tool for related records in 0089.
+   - `included_quantities(name, label)`: the `included-quantity` entries of one computation, or of all.
+   - `facets(filter)`: counts of the values of the main fields (method, task, code and version, element, functional) across the matching records.
+   - `validate(text)`: the findings of `matcore validate` for a record that is not stored.
+2. **Settings blocks name computations of their method.** `matcore validate` reports an error when a `settings` block of dft, mbpt, pim, ps, gc, pf or ml names, in `computation-label`, a computation of the record whose `method` is not that section's term (DFT, MBPT, PIM, PS, GC, PF, ML). The standard already states the rule: those sections' introductions say a block names that method's computations, and `method` names the section that describes its settings. A derived block is exempt, since it may name a computation of any method that obtains a property (0076). No change to the standard.
+3. **An organization's own id prefix** (D9; constrains 0084's open point). Whatever rule is adopted for MatCore ids must let an organization mint ids under a prefix of its own, e.g. `ms-`, unique within that organization, and must accept ids already published in records. `matcore › id` is unchanged: a string with no pattern.
+
+Consequences:
+- The validator rule of item 2 is a pull request to the `matcore` package, with a test of each section and of derived's exemption; it reaches users with the next package release.
+- The tools of item 1 are built with `matcore-db`'s MCP server.
+- The written form of a filter remains for the first search pull request (second amendment). That pull request must also give D6's first question, datasets with Hf and O, a test for chemical elements: "contains text" on a formula cannot serve, since H would match the H in Hf. It proposes either an operator for elements or a path into the elements the index derives from formulas (0089 item 8).
