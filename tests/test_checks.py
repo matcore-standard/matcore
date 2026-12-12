@@ -43,6 +43,26 @@ def test_a_label_must_name_a_structure_or_computation_of_the_record():
                                  ('/dft/settings/0/computation-label/1', 'error')}
 
 
+@pytest.mark.parametrize('section, allowed', [('dft', True), ('mbpt', False), ('pim', False), ('ps', False),
+                                              ('gc', False), ('pf', False), ('ml', False), ('derived', True)])
+def test_a_settings_block_names_computations_of_its_method(section, allowed):
+    """A method section's settings describe that method's computations (its introduction; minimal `method` names the
+    section), so a dft block cannot describe an ML computation; a derived block may name a computation of any method
+    that obtains a property (0076). Decided in 0090's fifth amendment."""
+    r = record()  # its one computation, dft-single-points, has method DFT
+    r[section] = {'settings': [{'computation-label': ['dft-single-points']}]}
+    expected = set() if allowed else {(f'/{section}/settings/0/computation-label/0', 'error')}
+    assert found(r, 'settings block') == expected
+
+
+def test_the_settings_block_rule_leaves_a_label_naming_nothing_to_the_label_check():
+    """A label that names no computation is one error, from the label check, not a second one about its method."""
+    r = record()
+    r['ml'] = {'settings': [{'computation-label': ['no-such-computation']}]}
+    assert found(r, 'settings block') == set()
+    assert ('/ml/settings/0/computation-label/0', 'error') in found(r, 'label')
+
+
 def test_labels_are_unique_among_structures_and_computations():
     """A label names one thing, so a reference is never ambiguous (computation › label's note)."""
     r = record()
