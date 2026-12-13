@@ -854,6 +854,20 @@ record or marked PROPOSED, NOT DECIDED.
      standard, the skill now; (6) a run average has per Structure, one value per structure and conditions entry; (7) the
      LAMMPS version as its log prints it, e.g. 12 Jun 2025. Ruling committed on main. Next: the skill PR and the
      standard PR.
+     The skill PR (0092 items 1-3, 6, 7 and the skill's statements of 4 and 5) [in progress, branch skill-0092,
+     committed, not pushed]: SKILL.md (pipeline mode: constants from a configuration file the emitter refuses to run without, asked
+     for before writing it, never Unknown; validate --json failing on Unknown outside an upstream computation;
+     interview mode asks for the id and writes Unknown only after the person says the information is unavailable,
+     the description saying why; step 2 the id (never minted) and the record's author; step 3 the dataset's date as
+     the first version's, later versions in provenance Version update events; the Unknown section: leaving a
+     required string out is an error, a licence identifier is free text, a pointer to the table); judgments.md (the
+     table of minimal's ten always-given strings that accept Unknown, by mode, with examples, and the five that never
+     do, plus dataset-version; the task rule beside runs differing only in the output requested); vasp.md (LCALCEPS
+     with a single point of the same frames is one computation, Property calculation); lammps.md (fix ave/time: per
+     Structure, one value per structure and conditions entry; version as LAMMPS prints it, e.g. 13 Nov 2026, read on
+     the manual's first page and its version page 2026-12-13); tests/test_skill.py (five new tests, all failing
+     before; the table's paths computed from the current release's minimal). Reaches users with the next package
+     release.
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with

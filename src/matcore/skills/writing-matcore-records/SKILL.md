@@ -25,14 +25,19 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 ## Choose the mode
 
 - In pipeline mode you write code that emits a record for each version of a dataset that a pipeline
-  produces. Values that never change (people, licence, method choices) are constants in the emitter; values that
-  change between versions or runs are read from the pipeline's own input files, through the code tables below. The
-  emitter writes one record per dataset version, never one per row or per calculation, and runs
-  `matcore validate` on its output before the record is published.
+  produces. Values that change between versions or runs are read from the pipeline's own input files, through the
+  code tables below. Values that never change (method choices, and the dataset's id, title, description, record
+  authors, creators and licence) are decided before the pipeline runs: ask the person for them before writing the
+  emitter, never fill them with `Unknown`. The emitter reads them from a configuration file and refuses to run,
+  naming what is missing, when any of them is missing, empty or `Unknown`. It writes one record per dataset version,
+  never one per row or per calculation, runs `matcore validate --json` on it before it is published, and fails
+  the run on any `Unknown` finding outside a computation the configuration marks as upstream, i.e. run by another
+  party.
 - In interview mode a person hands you files and wants a record. Read the files first, fill in everything they
   state, and only then ask the person, in one short list, for what the files cannot give: the dataset's title and
-  description, the date it was created, its version, its people, its licence and where it is stored. Never invent a
-  value to fill a gap.
+  description, its id, the date it was created, its version, its people, its licence and where it is stored. Never
+  invent a value to fill a gap, and write `Unknown` only after the person says the information is not available;
+  say why in the dataset's description, e.g. "Inherited from a former group member; no licence statement was found."
 
 ## Steps
 
@@ -41,10 +46,16 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
    judgments, never their values.
 2. Fill `minimal › matcore`: the standard version 0.11.0, the dataset's id, its version
    (`minimal › matcore › dataset-version`), the record's author and the date the record was written
-   (`minimal › matcore › creation-date`).
+   (`minimal › matcore › creation-date`). The id is the one the producer or its organization gives the dataset,
+   the same for every version, e.g. `ms-vulcan-dft-inorganic`. Never mint one.
+   In interview mode the record's author is the person, who reviews and saves the record; in pipeline mode it is
+   the person or team that runs the emitter.
 3. Fill the dataset's description: `minimal › title`, `minimal › description`, the date the dataset was created
    (`minimal › creation-date`, not the record's date), `minimal › creator`, `minimal › license`,
-   `minimal › dataset-location` and, where there are papers, `minimal › publication`.
+   `minimal › dataset-location` and, where there are papers, `minimal › publication`. The dataset's date is that of
+   its first version, the same in every version's record. Each later version adds a `minimal › provenance` entry
+   with `event-type` "Version update", dated when that version was fixed, e.g. its snapshot; never a run's date or a
+   file's time.
 4. Describe the structures in `minimal › structure`: one entry per material system, with a `label`, each
    material component with its `formula` and `form`. For many structures of varied composition described
    together, give a `population` instead of material components.
@@ -98,9 +109,11 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 
 ## When information is missing
 
-A required string whose information is not available to you is written `Unknown`. An optional Property is left
-out instead, and a number has no `Unknown` form. Neither has a string with a pattern or a format (dates, links,
-versions, labels, checksums), nor a term from a closed list; ask the producer. The two most often missed are the
-dataset's date, `minimal › creation-date`, and its version, `minimal › matcore › dataset-version`. Location unknown?
-Leave out `minimal › dataset-location`. [judgments.md](references/judgments.md) says when `Unknown` is
-right and when it hides a value you should ask for.
+A required string whose information is not available to you is written `Unknown`; leaving it out is an error. An
+optional Property is left out instead, and a number has no `Unknown` form. Neither has a string with
+a pattern or a format (dates, links, versions, labels, checksums), nor a term from a closed list, e.g.
+`minimal › access › right`; ask the producer. A licence identifier is free text, an SPDX expression, not a closed list. The two most often
+missed are the dataset's date, `minimal › creation-date`, and its version, `minimal › matcore › dataset-version`.
+Location unknown? Leave out `minimal › dataset-location`. [judgments.md](references/judgments.md) has a table of the
+strings of `minimal` that accept `Unknown`, with when a party responsible for the dataset can legitimately not know
+each; in pipeline mode, nothing about the producer's own computations is unknown.

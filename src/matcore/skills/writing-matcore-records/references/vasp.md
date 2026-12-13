@@ -22,7 +22,7 @@ naming it with the role Interaction model; the MD tags fill that PS computation'
 | IBRION = 1, 2 or 3 | `minimal › computation › task` | Optimization (relaxation). |
 | IBRION = 0 | `minimal › computation › task` | Dynamics, on the PS computation. |
 | IBRION = 5, 6, 7 or 8 | `minimal › computation › task` | Property calculation (phonons by finite differences or DFPT). |
-| LCALCEPS = .TRUE. | `minimal › computation › task` | Property calculation: the ion-clamped static dielectric tensor, Born effective charges and piezoelectric tensor, computed as the self-consistent response to a finite electric field. Default .FALSE.. List each stored tensor as an included quantity. |
+| LCALCEPS = .TRUE. | `minimal › computation › task` | Property calculation: the ion-clamped static dielectric tensor, Born effective charges and piezoelectric tensor, computed as the self-consistent response to a finite electric field. Default .FALSE.. List each stored tensor as an included quantity. A single point of the same structures under the same settings, run beside it, is one computation with it, of task Property calculation. |
 | LBERRY = .TRUE., LCALCPOL = .TRUE. | `minimal › computation › task` | Property calculation: the Berry-phase electronic polarization of an insulator. The wiki marks LBERRY deprecated in favour of LCALCPOL. Default .FALSE.. |
 | ISIF | `minimal › computation › conditions › cell` | ISIF 0-2 keep the cell fixed: give it as a condition. ISIF 3 and above move the cell, which is then a result, not a condition. |
 
