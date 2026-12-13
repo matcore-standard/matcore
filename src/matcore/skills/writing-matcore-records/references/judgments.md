@@ -15,7 +15,10 @@ Keep together as one computation:
 - calculations whose settings follow one rule, e.g. a k-point mesh set by a spacing. Give the rule, here
   `dft › settings › k-point-mesh › rule`, not each mesh;
 - runs that differ only in the output requested. Each output is an entry of
-  `minimal › computation › included-quantity`;
+  `minimal › computation › included-quantity`. The task is Single point when the computation gives energies, forces or stress only, and
+  Property calculation when it gives any other property of its configurations, e.g. a single point and a Born-charge
+  run of the same frames. The evaluations another computation requests of an interaction model stay Single point,
+  whatever the model returns, e.g. charges;
 - runs that differ only in imposed values, e.g. one MD protocol at 300 K and at 600 K. Give one entry of
   `minimal › computation › conditions` for each distinct set of values: 100 structures at those two temperatures
   give two entries, not two hundred;
@@ -84,7 +87,30 @@ How the results kept in the dataset were chosen from all those produced goes in 
 
 Write `Unknown` only for a required string whose information is not available to you. Before writing it, ask
 whether the producers of the data can supply it; in interview mode, ask the person. An `Unknown` should remain
-only for what was never recorded.
+only for what was never recorded. That the standard accepts `Unknown` in a field does not make the field
+unknowable: a process that creates a dataset decides most of these values before it runs.
+
+The table names the strings of `minimal` that every record gives and that accept `Unknown`, and says when a party
+responsible for the dataset can legitimately not know each one. Pipeline mode is a producer describing its own
+work; the third column is someone describing a dataset after the fact.
+
+| Property | Pipeline | Describing an existing dataset |
+|---|---|---|
+| `minimal › matcore › id` | Never: the producer or its organization assigns it. | Only when none was ever assigned, e.g. a 2019 dataset on a lab server, and the person's organization has no rule for minting one. |
+| `minimal › matcore › record-author › name` | Never: whoever writes the record knows who that is. | Never. |
+| `minimal › title` | Never: the producer names its dataset. | Never: whoever writes the record can always give a descriptive title. |
+| `minimal › description` | Never. | Never: whoever can write the record can say what the dataset holds. |
+| `minimal › creator › name` | Never: the pipeline's owners are known before it runs. | When nothing names the makers, e.g. an archive left by a former group member, with no README. |
+| `minimal › license › identifier` | Never: publishing without a licence is a failure of the process, not missing information. | When the data carry no licence statement; the person describing them does not hold the rights and cannot choose one. |
+| `minimal › computation › method-class`, `minimal › computation › method` | Never for the producer's own computations; for a computation another party ran, e.g. the upstream MD whose frames the producer labels, when that party did not say. | When only results survive, e.g. formation energies downloaded with no input files and no paper. |
+| `minimal › computation › task` | As for the method: never for its own computations, and for another party's only when that party did not say. | Rarely: output files almost always show what a run did. |
+| `minimal › computation › software › name` | As for the method, e.g. frames published without the code that made them. | As for the method. |
+
+These strings never accept `Unknown`, through their pattern or format: `minimal › matcore › standard-version`,
+`minimal › matcore › creation-date`, `minimal › creation-date`, `minimal › structure › label` and
+`minimal › computation › label`.
+
+Nor does `minimal › matcore › dataset-version`, a number. Ask for all six.
 
 - A required string, including a required vocabulary Property such as `minimal › computation › task`, may be
   `Unknown`. So may `minimal › structure › material-component › formula`, when the composition is not available.

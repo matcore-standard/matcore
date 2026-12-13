@@ -152,6 +152,83 @@ def test_the_judgments_name_which_stages_and_upstream_computations_a_record_give
         assert phrase in text, phrase
 
 
+def always_required_strings(version):
+    """Return two sets of minimal's string Properties that every record gives: those that accept Unknown, and those
+    whose pattern, format or closed list refuses it.
+
+    version (str): the release whose minimal section is read.
+    """
+    accepts, refuses = set(), set()
+
+    def walk(properties, path):
+        for p in properties or []:
+            if not p['required']:
+                continue
+            here = f'{path} › {p["name"]}'
+            if p.get('subproperties'):
+                walk(p['subproperties'], here)
+            elif p['type'] == 'string':
+                closed = any(k in (p.get('values') or {}) for k in ('enum', 'pattern', 'format'))
+                (refuses if closed else accepts).add(here)
+    walk(releases.load(version, 'minimal')['properties'], 'minimal')
+    return accepts, refuses
+
+
+def test_the_unknown_table_covers_each_required_string_of_the_current_release():
+    """An agent must not leave out a required string nor write Unknown where a responsible party knows the answer: the
+    table names, for every string of minimal each record gives, when Unknown can be legitimate, and lists the strings
+    that never take it. Computed from the current release, so a change to the standard fails here until the table
+    follows it (0092 item 1)."""
+    accepts, refuses = always_required_strings(CURRENT)
+    assert len(accepts) >= 10 and len(refuses) >= 5
+    text = (SKILL / 'references/judgments.md').read_text(encoding='utf-8')
+    section = text.split('## When to write Unknown', 1)[1].split('\n## ', 1)[0]
+    rows = [line.split(' | ') for line in section.splitlines() if line.startswith('| `minimal')]
+    assert all(len(cells) == 3 and all(c.strip(' |') for c in cells) for cells in rows), 'three filled columns'
+    tabled = {p for cells in rows for p in re.findall(r'`([a-z]+(?: › [a-z0-9-]+)+)`', cells[0])}
+    assert tabled == accepts
+    never = next(par for par in section.split('\n\n') if 'never accept `Unknown`' in par)
+    assert set(re.findall(r'`([a-z]+(?: › [a-z0-9-]+)+)`', never)) == refuses
+
+
+def test_a_process_never_writes_unknown_on_its_own():
+    """An Unknown in place of a value the producer must decide is a decision nobody made: the emitter refuses to run
+    without its constants and fails on an Unknown outside an upstream computation; in interview mode the person says
+    the information is lost before the agent writes it (0092 item 2)."""
+    _, body = frontmatter()
+    for phrase in ('configuration file', 'refuses to run', 'upstream', 'only after the person says'):
+        assert phrase in body, phrase
+
+
+def test_the_skill_says_where_the_id_and_the_records_author_come_from():
+    """The agent asks for the dataset's id and never mints one, and names who answers for the record (0092 item 3)."""
+    _, body = frontmatter()
+    for phrase in ('its id', 'Never mint', 'record\'s author is the person'):
+        assert phrase in body, phrase
+
+
+def test_the_skill_states_the_task_and_date_rules_of_0092():
+    """A computation giving any property beyond energies, forces and stress has task Property calculation, the
+    dataset's date is its first version's, and a run average is per Structure (0092 items 4-6)."""
+    judgments = (SKILL / 'references/judgments.md').read_text(encoding='utf-8')
+    vasp = (SKILL / 'references/vasp.md').read_text(encoding='utf-8')
+    lammps = (SKILL / 'references/lammps.md').read_text(encoding='utf-8')
+    _, body = frontmatter()
+    assert 'energies, forces or stress' in judgments and 'one computation' in vasp
+    assert 'first version' in body and '"Version update"' in body
+    assert '`per` Structure' in lammps
+
+
+def test_the_lammps_version_takes_the_form_of_the_bundled_example():
+    """LAMMPS prints its version as a date with spaces, e.g. 13 Nov 2026; the table and the example agree (0092 item 7)."""
+    software = (SKILL / 'references/lammps.md').read_text(encoding='utf-8').split('## Software', 1)[1]
+    record = examples.load('md-thermal-conductivity-cu')
+    versions = {s['version'] for c in record['minimal']['computation'] for s in c['software'] if 'version' in s}
+    pattern = r'\d{1,2} [A-Z][a-z]{2} \d{4}'
+    assert versions and all(re.fullmatch(pattern, v) for v in versions)
+    assert re.search(pattern, software) and not re.search(r'\d[A-Z][a-z]{2}\d{4}', software)
+
+
 @pytest.mark.parametrize('name, inputs', [
     ('lammps', ['bonding-type', 'compute msd', 'fix ave/time', 'mom', 'rot']),
     ('vasp', ['LCALCEPS', 'LBERRY', 'LREAL', 'NCORE'])])
