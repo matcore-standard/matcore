@@ -833,7 +833,27 @@ record or marked PROPOSED, NOT DECIDED.
      Reply to Matterstack drafted 2026-12-12 in the session scratchpad (REPLY_FROM_MATCORE_9.md; the human forwards
      it): 0091's rulings, the seven skill changes and the validator fix, standard 0.11.0 and matcore 0.6.0 to install,
      the one field their six records need (standard-version 0.11.0, then no error or warning), revision for their
-     tag, Area; still open: Diffusivity, Save untested by them. Next: matcore-db (0089 step 4).
+     tag, Area; still open: Diffusivity, Save untested by them. Next: matcore-db (0089 step 4). (Superseded in order:
+     0092 first, below.)
+     Matterstack's second test of the skill (MESSAGE_TO_MATCORE_AGENT_8.md in the correspondence folder), received
+     2026-12-13: every 0091 change showed, but agents left out required minimal fields (id, record-author, creator,
+     license) instead of writing Unknown, the 0.6.0 sentence on closed lists read as covering the licence; five
+     requests, each checked against 0.11.0. Ruling 0092 (docs/decisions/0092-skill-second-test-answers.md; decided by
+     the human 2026-12-13 after explanations): (1) the skill holds a table of minimal's required strings that accept
+     Unknown, by mode, with an example where a responsible party can legitimately not know each (record-author name,
+     title, description never; in pipeline mode only computations the producer did not run), and the strings that never
+     accept it, both lists checked by a test against the current release; (2) a pipeline emitter reads id, title,
+     description, record authors, creators and licence from a configuration and refuses to run without them, and fails a
+     run on an Unknown finding outside an upstream computation; in interview mode Unknown only after the person says the
+     information is unavailable, the description saying why; (3) the id is the producer's or organization's, never
+     minted by the agent (0084 still open); the record's author is the person (interview) or the emitter's owner
+     (pipeline); (4) Single point is energies, forces or stress, plus whatever an interaction model returns on another
+     computation's request; any other property makes the task Property calculation (Matterstack's single point plus
+     LCALCEPS: one computation, Property calculation); a change to the standard; (5) minimal creation-date is the first
+     version's date, later versions' dates in provenance Version update events; a note on creation-date in the
+     standard, the skill now; (6) a run average has per Structure, one value per structure and conditions entry; (7) the
+     LAMMPS version as its log prints it, e.g. 12 Jun 2025. Ruling committed on main. Next: the skill PR and the
+     standard PR.
   - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
