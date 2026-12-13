@@ -852,7 +852,7 @@ record or marked PROPOSED, NOT DECIDED.
      number always has a unit; who supplies the never-Unknown values; settings converted, included quantities keep
      the stored unit (x-gnu:); defaults written when the input leaves a variable unset; the input files govern method
      choices. Decided by the human: all in one pull request.
-     [in progress, branch skill-0093, committed, not pushed] The PR for 0093: src/matcore/checks.py (bare(): terms
+     [done, PR #185 merged 2026-12-13 as f7f0903; its CI passed] The PR for 0093: src/matcore/checks.py (bare(): terms
      compared ignoring case, hyphens, underscores and spaces before difflib; version_findings(): a warning when
      dataset-version is not 1 plus the Version update events), README's Validate list, tests/test_checks.py; the skill:
      SKILL.md (input files govern method choices, the configuration only what no file gives, a draft file; interview
