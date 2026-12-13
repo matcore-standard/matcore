@@ -851,7 +851,18 @@ record or marked PROPOSED, NOT DECIDED.
      published; software › file a list; no table prescribes Unknown (VASP's MD integrator); a generic parameter's
      number always has a unit; who supplies the never-Unknown values; settings converted, included quantities keep
      the stored unit (x-gnu:); defaults written when the input leaves a variable unset; the input files govern method
-     choices. Decided by the human: all in one pull request. Next: commit 0093 on main, then the PR.
+     choices. Decided by the human: all in one pull request.
+     [in progress, branch skill-0093, committed, not pushed] The PR for 0093: src/matcore/checks.py (bare(): terms
+     compared ignoring case, hyphens, underscores and spaces before difflib; version_findings(): a warning when
+     dataset-version is not 1 plus the Version update events), README's Validate list, tests/test_checks.py; the skill:
+     SKILL.md (input files govern method choices, the configuration only what no file gives, a draft file; interview
+     Unknowns wait for the person, draft errors expected; Version update's date and agent; settings converted, stored
+     data keep their unit; a generic parameter's number has a unit), judgments.md (upstream computations' section
+     settings; who writes and who supplies the never-Unknown values; defaults), new-code.md rule 3, vasp.md (MD
+     integrator by MDALGO: 0, 3, 4 Velocity Verlet; 1, 2, 5 Leap frog, from the VASP Wiki's page on time-propagation
+     algorithms, read 2026-12-13; SHA256, a list), quantum-espresso.md (checksums), lammps.md (software file a list);
+     tests/test_skill.py (six tests, failing before). Checked: 685 passed, 1 skipped; the nine examples give no error
+     or warning under the new checks; skill conformance; mkdocs --strict. Reaches users with the next package release.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
