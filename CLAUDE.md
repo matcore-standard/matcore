@@ -834,6 +834,12 @@ record or marked PROPOSED, NOT DECIDED.
      Evaluate and Save, lists the nine examples and validates the Raman example (its one note). Seen: the theme's
      repository widget asks api.github.com for the repository's latest release and gets 404 on every page (no GitHub
      Releases are made); harmless. Next: a reply to Matterstack on 0092, 0.12.0 and matcore 0.7.0.
+     Reply to Matterstack drafted 2026-12-13 in the session scratchpad (REPLY_FROM_MATCORE_10.md; the human forwards
+     it): 0092's answers to the five requests (the Unknown table and the process, id and record author, LAMMPS
+     version, the single point plus LCALCEPS as one Property calculation, the dataset's date and per Structure),
+     standard 0.12.0 and matcore 0.7.0 to install, the one field their six records need (standard-version 0.12.0,
+     then no error or warning) and a check of their tasks and creation dates; still open: Diffusivity, a diffusion
+     example, Save untested by them. Next: matcore-db (0089 step 4).
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
