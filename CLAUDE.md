@@ -854,8 +854,8 @@ record or marked PROPOSED, NOT DECIDED.
      standard, the skill now; (6) a run average has per Structure, one value per structure and conditions entry; (7) the
      LAMMPS version as its log prints it, e.g. 12 Jun 2025. Ruling committed on main. Next: the skill PR and the
      standard PR.
-     The skill PR (0092 items 1-3, 6, 7 and the skill's statements of 4 and 5) [in progress, branch skill-0092,
-     committed, not pushed]: SKILL.md (pipeline mode: constants from a configuration file the emitter refuses to run without, asked
+     The skill PR (0092 items 1-3, 6, 7 and the skill's statements of 4 and 5) [done, PR #182 merged 2026-12-13;
+     its CI passed before the merge]: SKILL.md (pipeline mode: constants from a configuration file the emitter refuses to run without, asked
      for before writing it, never Unknown; validate --json failing on Unknown outside an upstream computation;
      interview mode asks for the id and writes Unknown only after the person says the information is unavailable,
      the description saying why; step 2 the id (never minted) and the record's author; step 3 the dataset's date as
