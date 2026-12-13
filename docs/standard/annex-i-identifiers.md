@@ -1,7 +1,7 @@
 # Annex I — Identifier Schemes
 
 <!-- BEGIN generated: version from schema/releases.yaml by scripts/build_docs.py; do not edit -->
-<p class="mc-version" data-version="0.11.0">Version 0.11.0</p>
+<p class="mc-version" data-version="0.12.0">Version 0.12.0</p>
 <!-- END generated -->
 
 *(Normative)*

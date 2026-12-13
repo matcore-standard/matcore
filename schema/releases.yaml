@@ -3,6 +3,14 @@
 # page from this file. A release adds an entry here in one commit on main, then tags that commit vX.Y.Z.
 # description: one item per line of the history table's cell.
 releases:
+  - version: 0.12.0
+    date: 2026-12-13
+    change_type: Minor (Breaking)
+    sections: Minimal
+    description:
+      - "- A Single point gives energies, forces or stress, or an electronic ground state another computation starts from; a computation giving any other property, with or without energies and forces, is a Property calculation"
+      - "- A dataset's creation date is that of its first version, the same in every version's record; later versions are dated in provenance"
+    approved_by: E. B. Tadmor
   - version: 0.11.0
     date: 2026-12-12
     change_type: Minor (Breaking)

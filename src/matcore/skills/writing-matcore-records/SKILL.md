@@ -3,14 +3,14 @@ name: writing-matcore-records
 description: Write or check a MatCore metadata record for a computational materials science dataset (DFT, MBPT, interatomic models, MD and other particle simulations, phase field, ML). Use when emitting a record from a pipeline, or when helping a person describe a dataset from its input files, e.g. VASP, Quantum ESPRESSO or LAMMPS inputs.
 license: Apache-2.0
 metadata:
-  standard-version: "0.11.0"
+  standard-version: "0.12.0"
 ---
 
 # Writing MatCore records
 
 A MatCore record is one JSON document that describes a whole dataset: who made it, which structures it holds,
 which computations produced its data, and the settings of each. It describes the data; it does not retrace the
-workflow. This skill follows MatCore 0.11.0. The standard itself, at https://matcore.org, defines every Property;
+workflow. This skill follows MatCore 0.12.0. The standard itself, at https://matcore.org, defines every Property;
 this skill tells you how to fill them in and points to the standard instead of restating it.
 
 The `matcore` package that installed this skill also checks records. Run it after every change:
@@ -44,7 +44,7 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 1. Read the closest bundled examples first. `matcore examples` lists them, and the table below says what each
    shows; read the one to three closest in full with `matcore example NAME`. Copy their structure and their
    judgments, never their values.
-2. Fill `minimal › matcore`: the standard version 0.11.0, the dataset's id, its version
+2. Fill `minimal › matcore`: the standard version 0.12.0, the dataset's id, its version
    (`minimal › matcore › dataset-version`), the record's author and the date the record was written
    (`minimal › matcore › creation-date`). The id is the one the producer or its organization gives the dataset,
    the same for every version, e.g. `ms-vulcan-dft-inorganic`. Never mint one.

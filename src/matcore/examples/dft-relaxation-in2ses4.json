@@ -1,8 +1,8 @@
 {
   "minimal": {
     "matcore": {
-      "standard-version": "0.11.0",
-      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.11.0/schema",
+      "standard-version": "0.12.0",
+      "standard-link": "https://github.com/matcore-standard/matcore/tree/v0.12.0/schema",
       "id": "example-dft-relaxation-in2ses4",
       "dataset-version": 1,
       "record-author": [

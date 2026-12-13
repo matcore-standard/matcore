@@ -803,6 +803,15 @@ record or marked PROPOSED, NOT DECIDED.
      Version 0.11.0 and dataset-location › revision; Annex U lists angstrom^2. Next: matcore 0.6.0, whose bundled
      0.11.0 and skill reach users; then the reply to Matterstack on 0091 (their 0.10.0 records will get the
      current-version warning).
+   - 0.12.0 (decided by the human 2026-12-13) [committed on main, not tagged or pushed]: its entry in releases.yaml (Minor
+     (Breaking), the label 0010 item 1 gives every MINOR release, though no record breaks; section Minimal; the
+     Single point definition and the dataset's date, 0092 and its amendment); examples/minimal.json and the nine
+     whole-record examples name 0.12.0 and the v0.12.0 link; the skill's metadata, "MatCore 0.12.0" and step 2 name
+     0.12.0; the release bundled whole in src/matcore/releases/0.12.0/ (0089 item 3); pages, Revision History and the
+     JSON Schema regenerated. Checked: every example validates against 0.12.0 with no error or warning; 670 passed,
+     1 skipped; mkdocs --strict. A record naming 0.11.0 now gets the current-version warning (from the next package
+     release). After the commit, the human tags it v0.12.0 and pushes main and the tag; CI deploys 0.12.0 as latest.
+     Then matcore 0.7.0 bundles it, with the 0092 skill and the site.json fix.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
@@ -882,7 +891,9 @@ record or marked PROPOSED, NOT DECIDED.
      the manual's first page and its version page 2026-12-13); tests/test_skill.py (five new tests, all failing
      before; the table's paths computed from the current release's minimal). Reaches users with the next package
      release.
-  - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: minimal computation › task's
+  - Changes to the standard since 0.12.0, for the next release's entry in releases.yaml: none yet.
+  - Changes to the standard from 0.11.0 to 0.12.0 (released in 0.12.0, its entry in releases.yaml summarizing them):
+     minimal computation › task's
      Single point is energies, forces or stress, or an electronic ground state another computation starts from, without
      modifying the configurations, an interaction model's evaluations for another computation included, and a
      computation giving any other property is a Property calculation, whether or not it also gives energies and forces;
