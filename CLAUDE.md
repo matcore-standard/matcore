@@ -816,6 +816,16 @@ record or marked PROPOSED, NOT DECIDED.
      Checked after the deploy: gh-pages versions.json lists 0.12.0 with alias latest; the 0.12.0 pages, latest, the
      JSON Schema (title "MatCore record, standard version 0.12.0"), the Viewer page and the Revision History answer 200;
      02-minimal shows Version 0.12.0, the amended Single point and the creation-date note. Next: matcore 0.7.0.
+  - matcore 0.7.0 (decided by the human 2026-12-13) [in progress, branch release-0.7.0, committed, not pushed]: the standard's
+     0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
+     pyproject.toml and uv.lock at 0.7.0 (uv version); README unchanged. Checked: the publish, package, viewer and
+     skill tests; uv build gives a wheel and an sdist that pass twine check, the wheel holding releases/0.12.0, the
+     revalidating viewer.js and the revised judgments.md; installed in a fresh environment with uv.lock's versions, it
+     supports 0.8.0 to 0.12.0, validates the minimal example with no findings and the nine examples with no error or
+     warning, warns that a record naming 0.11.0 follows an older version, installs the skill naming 0.12.0 and serves
+     the viewer with the nine examples. Matterstack's six records (read only, naming 0.10.0) give one warning each,
+     that they follow 0.10.0, and none when read as 0.12.0. After the merge, the human tags the merge commit
+     matcore-v0.7.0 by its hash and pushes the tag.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
