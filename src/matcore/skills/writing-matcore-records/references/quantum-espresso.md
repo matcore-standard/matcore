@@ -25,7 +25,7 @@ Dynamics, naming it with the role Interaction model.
 | Input | Property | How |
 |---|---|---|
 | ATOMIC_SPECIES | `dft › settings › core-electron-treatment › pseudopotential-or-paw` | One entry per species: `name` the file name, `species` the element, `type` as the file states it. |
-| pseudopotential file | `dft › settings › core-electron-treatment › pseudopotential-or-paw › file › checksum` | A checksum of each file, e.g. MD5 or SHA-256. |
+| pseudopotential file | `dft › settings › core-electron-treatment › pseudopotential-or-paw › file › checksum` | A checksum of each file, a list of `algorithm` and `value`, e.g. MD5 or SHA256. |
 | (none) | `dft › settings › core-electron-treatment › type` | Frozen core. |
 | ecutwfc | `dft › settings › wavefunction-representation › kinetic-energy-cutoff` | Unit Ry. Required by pw.x. `dft › settings › wavefunction-representation › type` is Plane waves. |
 | ecutrho | `dft › settings › wavefunction-representation › charge-density-cutoff` | Unit Ry. Default 4 × ecutwfc. |

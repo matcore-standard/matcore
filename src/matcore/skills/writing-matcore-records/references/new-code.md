@@ -13,10 +13,11 @@ the mappings down as you go, in the tables' form, so the work outlives the sessi
    word appears in it. A concept of the code with no matching term is a user-specified term under the code's own
    name; a setting with no matching Property goes in a comment, e.g. `dft › settings › comment`, or an `x-`
    member. Never invent a Property.
-3. **Take units from the documentation.** Keep the code's unit when Annex U has it. Convert only when it does
-   not, with an exact factor, and say so in a comment. Where the documentation states no unit, write that it does
-   not and read the unit from the run's output; never assume one. "Atomic units" is not a unit until you know
-   whether the code means Rydberg or Hartree units.
+3. **Take units from the documentation.** Keep the code's unit when Annex U has it. Convert a setting only when it
+   does not, with an exact factor, and say so in a comment. Stored data keep the unit it is stored in,
+   in `minimal › computation › included-quantity › unit`, through `x-gnu:` where Annex U lacks it. Where the
+   documentation states no unit, write that it does not and read the unit from the run's output; never assume one.
+   "Atomic units" is not a unit until you know whether the code means Rydberg or Hartree units.
 4. **Write defaults as values.** An input left unset takes the default the documentation gives for that version.
    Write the value, not the word "default": defaults change between versions.
 5. **Check every convention.** The ones that cause most errors:

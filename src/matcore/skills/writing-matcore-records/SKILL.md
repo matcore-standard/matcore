@@ -26,18 +26,21 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 
 - In pipeline mode you write code that emits a record for each version of a dataset that a pipeline
   produces. Values that change between versions or runs are read from the pipeline's own input files, through the
-  code tables below. Values that never change (method choices, and the dataset's id, title, description, record
-  authors, creators and licence) are decided before the pipeline runs: ask the person for them before writing the
-  emitter, never fill them with `Unknown`. The emitter reads them from a configuration file and refuses to run,
-  naming what is missing, when any of them is missing, empty or `Unknown`. It writes one record per dataset version,
-  never one per row or per calculation, runs `matcore validate --json` on it before it is published, and fails
-  the run on any `Unknown` finding outside a computation the configuration marks as upstream, i.e. run by another
-  party.
+  code tables below. The input files govern every method choice. What no input file gives (the dataset's id, title,
+  description, record authors, creators and licence, and which computations are upstream, i.e. run by another
+  party) is decided before the pipeline runs: ask the person for it before writing the emitter, never fill it with
+  `Unknown`. The emitter reads it from a configuration file and refuses to run, naming what is missing, when any of
+  it is missing, empty or `Unknown`. It writes one record per dataset version, never one per row or per
+  calculation, runs `matcore validate --json` on it before it is published, and fails the run on any `Unknown`
+  finding outside an upstream computation. While the person's answers are awaited, the emitter may run in a draft
+  mode that writes a separate file, e.g. `record.draft.json`, leaving their values out so that the validator's
+  errors list them; a draft is never ingested or published.
 - In interview mode a person hands you files and wants a record. Read the files first, fill in everything they
   state, and only then ask the person, in one short list, for what the files cannot give: the dataset's title and
   description, its id, the date it was created, its version, its people, its licence and where it is stored. Never
   invent a value to fill a gap, and write `Unknown` only after the person says the information is not available;
   say why in the dataset's description, e.g. "Inherited from a former group member; no licence statement was found."
+  In this mode every `Unknown` waits for the person, an upstream computation's included: ask once.
 
 ## Steps
 
@@ -54,8 +57,9 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
    (`minimal › creation-date`, not the record's date), `minimal › creator`, `minimal › license`,
    `minimal › dataset-location` and, where there are papers, `minimal › publication`. The dataset's date is that of
    its first version, the same in every version's record. Each later version adds a `minimal › provenance` entry
-   with `event-type` "Version update", dated when that version was fixed, e.g. its snapshot; never a run's date or a
-   file's time.
+   with `event-type` "Version update", its `date` when that version was fixed, e.g. its snapshot, never a run's date
+   or a file's time, and its `agent` whoever fixed it: in pipeline mode, the emitter's owner. The validator warns
+   when `minimal › matcore › dataset-version` is not 1 plus the number of these events.
 4. Describe the structures in `minimal › structure`: one entry per material system, with a `label`, each
    material component with its `formula` and `form`. For many structures of varied composition described
    together, give a `population` instead of material components.
@@ -72,7 +76,8 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
    per stored quantity, e.g. per column of a table.
 8. Validate, fix, and validate again until no error or warning remains that you cannot explain. In interview
    mode, an error for a value only the person can give, e.g. the dataset's date, stays until they answer. List
-   those errors for them.
+   those errors for them. Such errors are expected in a draft; the rule that leaving a required string out is an
+   error describes the finished record.
 9. In interview mode, show the record to the person. Start `matcore view record.json` in the background (it
    serves until stopped) and give them the address it prints. They read the graph and the findings, edit, and
    press Save, which writes the record back to `record.json`. Then read the file again, validate it, tell them
@@ -95,13 +100,16 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 ## Values and units
 
 - Every dimensioned value is an object with `value` and `unit`, and the unit is a symbol of the standard's
-  Annex U, e.g. `eV`, `Ry`, `angstrom`, `fs`, `kbar`. Write the value in the unit the code used, when Annex U has
-  that unit; convert only when it does not, and say so in a comment.
+  Annex U, e.g. `eV`, `Ry`, `angstrom`, `fs`, `kbar`. Write a setting in the unit the code used, when Annex U has
+  that unit; convert it only when Annex U does not, and say so in a comment. Stored data cannot be converted by the
+  record: `minimal › computation › included-quantity › unit` is the unit it is stored in, through `x-gnu:` where
+  Annex U lacks it, e.g. `x-gnu:rydberg/bohrradius`.
 - When Annex U has no unit for a quantity, e.g. a diffusion coefficient, write the unit in GNU Units syntax with
   the prefix `x-gnu:`, e.g. `x-gnu:cm^2/s`, where the schema does not fix the Kind (Annex U
   Rule 4): the `unit` of a generic parameter, or `minimal › computation › included-quantity › unit`, but never
   beside a value of fixed Kind.
-- A dimensionless value is a bare number, with no unit.
+- A dimensionless Property of the standard is a bare number, with no unit,
+  but a generic parameter's number always carries a unit (`dimensionless` when it has none), e.g. a number of steps.
 - A repeatable Property is always a JSON array, even with one entry.
 - An optional Property you have no value for is left out. Never write `null` or an empty string.
 - A Property of your own, which the standard does not define, is named with the prefix `x-`, e.g.

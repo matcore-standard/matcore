@@ -4,10 +4,12 @@ Each check reads the property definitions of the release a record names and pair
 labels refer to structures and computations of the record and are unique; a method section's settings block names
 computations of that method (0090, fifth amendment); formulas follow their grammar; identifiers
 pass their scheme's check digit (Annex I); a value outside an open vocabulary is user-specified, or a possible typo
-when it is close to a listed term (0013); a chemical potential's qualified entries combine per species (0087 item 2);
-each Unknown is counted (§1.3); an x-gnu: unit is read by GNU Units where it is installed.
+when it is close to a listed term (0013); dataset-version counts the Version update events (0093); a chemical
+potential's qualified entries combine per species (0087 item 2); each Unknown is counted (§1.3); an x-gnu: unit is
+read by GNU Units where it is installed.
 """
 import difflib
+import re
 from collections import Counter, defaultdict
 
 from . import gnu_units
@@ -134,6 +136,14 @@ def terms_of(p, container):
     return values.get('terms')
 
 
+def bare(term):
+    """Return a term in lower case without hyphens, underscores or spaces, so SHA-256 meets SHA256 (0093 item 1).
+
+    term (str): the term.
+    """
+    return re.sub(r'[-_ ]', '', term.lower())
+
+
 def term_findings(found):
     """Return findings for values outside an open vocabulary: a warning when close to a term, else info (0013).
 
@@ -146,7 +156,7 @@ def term_findings(found):
         for s, where in scalars(v, at) if terms else []:
             if s in terms or s == 'Unknown':
                 continue
-            near = [t for t in terms if t.lower() == s.lower()] or difflib.get_close_matches(s, terms, 1, 0.8)
+            near = [t for t in terms if bare(t) == bare(s)] or difflib.get_close_matches(s, terms, 1, 0.8)
             if near:
                 out.append((where, 'warning', rule, f'{s!r} is not a listed term; perhaps {near[0]!r}.'))
             else:
@@ -177,6 +187,19 @@ def qualifier_findings(found):
                             f'each listed qualifier occurs at most once.'))
             before.append(q)
     return out
+
+
+def version_findings(found):
+    """Return a warning when dataset-version is not 1 plus the number of Version update events (0045; 0093 item 3).
+
+    found (list[tuple]): the nodes of the record.
+    """
+    version = [(v, at) for p, v, at, _ in found if at == ('minimal', 'matcore', 'dataset-version')]
+    updates = sum(1 for p, v, at, _ in found
+                  if p['name'] == 'event-type' and at[:2] == ('minimal', 'provenance') and v == 'Version update')
+    return [(at, 'warning', 'dataset-version counts Version update events (0045; 0093 item 3)',
+             f'The dataset-version is {v}, but the record gives {updates} Version update event(s), so {updates + 1}.')
+            for v, at in version if isinstance(v, int) and v != updates + 1]
 
 
 UNKNOWN = 'Unknown (§1.3)'
@@ -223,4 +246,4 @@ def check(record, sections, schemes):
              for n in nodes(props, record[key], (key,))]
     return (label_findings(found) + block_findings(found) + formula_findings(found)
             + identifier_findings(found, schemes)
-            + term_findings(found) + qualifier_findings(found) + unknown_findings(found) + gnu_findings(found))
+            + term_findings(found) + version_findings(found) + qualifier_findings(found) + unknown_findings(found) + gnu_findings(found))
