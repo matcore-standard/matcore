@@ -839,7 +839,19 @@ record or marked PROPOSED, NOT DECIDED.
      version, the single point plus LCALCEPS as one Property calculation, the dataset's date and per Structure),
      standard 0.12.0 and matcore 0.7.0 to install, the one field their six records need (standard-version 0.12.0,
      then no error or warning) and a check of their tasks and creation dates; still open: Diffusivity, a diffusion
-     example, Save untested by them. Next: matcore-db (0089 step 4).
+     example, Save untested by them. Next: matcore-db (0089 step 4). (Superseded in order: 0093 first, below.)
+     Matterstack's third test of the skill (MESSAGE_TO_MATCORE_AGENT_9.md in the correspondence folder), received
+     2026-12-13: no agent wrote Unknown for a producer's value; seven gaps and six contradictions between the skill's
+     files, each checked against matcore 0.7.0 (all hold, apart from the claim that the validator accepts a generic
+     parameter without its unit). Ruling 0093 (docs/decisions/0093-skill-third-test-answers.md; decided by the human
+     2026-12-13 after recommendations; no change to the standard): checksum names as SPDX writes them, and the
+     validator's near miss compares terms ignoring case, hyphens, underscores and spaces; a Version update event's
+     agent; the validator warns when dataset-version differs from 1 plus the Version update events; an upstream
+     computation's section settings apply; interview mode asks before every Unknown; a pipeline draft file, never
+     published; software › file a list; no table prescribes Unknown (VASP's MD integrator); a generic parameter's
+     number always has a unit; who supplies the never-Unknown values; settings converted, included quantities keep
+     the stored unit (x-gnu:); defaults written when the input leaves a variable unset; the input files govern method
+     choices. Decided by the human: all in one pull request. Next: commit 0093 on main, then the PR.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
