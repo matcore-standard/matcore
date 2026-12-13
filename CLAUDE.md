@@ -854,6 +854,12 @@ record or marked PROPOSED, NOT DECIDED.
      standard, the skill now; (6) a run average has per Structure, one value per structure and conditions entry; (7) the
      LAMMPS version as its log prints it, e.g. 12 Jun 2025. Ruling committed on main. Next: the skill PR and the
      standard PR.
+     0092 amended 2026-12-13 (decided by the human, after the example review found the gw-hydrogen-boride DFT ground
+     state fitting neither task): Single point is "Energies, forces or stress, or an electronic ground state that
+     another computation starts from, evaluated for given configurations, without modifying them, including every
+     quantity an interaction model returns when another computation requests its evaluations" ("moving" replaced by
+     "modifying"). Amendment committed on main; the standard PR (branch single-point-0092) applies it, with the skill's
+     sentence in judgments.md.
      The skill PR (0092 items 1-3, 6, 7 and the skill's statements of 4 and 5) [done, PR #182 merged 2026-12-13;
      its CI passed before the merge]: SKILL.md (pipeline mode: constants from a configuration file the emitter refuses to run without, asked
      for before writing it, never Unknown; validate --json failing on Unknown outside an upstream computation;

@@ -36,3 +36,13 @@ A field the schema allows to be `Unknown` is not therefore unknowable. A process
 ## Consequences
 - One pull request changes the skill (items 1, 2, 3, 6 and 7, and the skill's statements of items 4 and 5) with its tests, released with the next version of `matcore`.
 - One pull request changes the standard (items 4 and 5: the Single point definition, the note on `creation-date`), reaching records with the next release of the standard; the skill names that release once it is out.
+
+## Amendment (2026-12-13)
+Decided by Ellad Tadmor, after the review of the examples against item 4. The DFT computation of the bundled example `gw-hydrogen-boride`, a self-consistent and a non-self-consistent run giving the Kohn-Sham ground state that the GW computation names with the role Starting point, gives neither energies, forces or stress nor a property, so it fitted neither task under item 4's wording. Item 4's definition is replaced by:
+
+> "Single point" – Energies, forces or stress, or an electronic ground state that another computation starts from, evaluated for given configurations, without modifying them, including every quantity an interaction model returns when another computation requests its evaluations
+
+1. **An electronic ground state that another computation starts from is a Single point**, as the input role Starting point names it. A property of the configurations, e.g. a band gap, Born effective charges or a dielectric tensor, stays Property calculation.
+2. **"Without moving them" becomes "without modifying them"**: a Single point leaves the given configurations unchanged, their particles, positions and cell alike.
+
+The rest of item 4 stands. The skill's statement of item 4, in `judgments.md`, gains the ground state in the same pull request as the standard's change.
