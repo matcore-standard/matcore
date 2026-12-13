@@ -863,7 +863,7 @@ record or marked PROPOSED, NOT DECIDED.
      algorithms, read 2026-12-13; SHA256, a list), quantum-espresso.md (checksums), lammps.md (software file a list);
      tests/test_skill.py (six tests, failing before). Checked: 685 passed, 1 skipped; the nine examples give no error
      or warning under the new checks; skill conformance; mkdocs --strict. Reaches users with the next package release.
-  - matcore 0.8.0 (decided by the human 2026-12-13) [in progress, branch release-0.8.0, committed, not pushed]: the
+  - matcore 0.8.0 (decided by the human 2026-12-13) [done, PR #186 merged 2026-12-13; its CI passed; released]: the
      0093 fixes (PR #185: the near-miss match, the dataset-version warning, the skill's gaps and contradictions);
      pyproject.toml and uv.lock at 0.8.0 (uv version); README unchanged (PR #185 added the check to Validate). Checked:
      the publish, package, skill, checks and viewer tests; uv build gives a wheel and an sdist that pass twine check;
@@ -871,6 +871,12 @@ record or marked PROPOSED, NOT DECIDED.
      error or warning, suggests SHA256 for SHA-256, warns on a dataset-version of 2 with no Version update event,
      carries the revised skill (VASP's integrator by MDALGO) and installs it. Not checked: the viewer, unchanged since
      0.7.0. After the merge, the human tags the merge commit matcore-v0.8.0 by its hash and pushes the tag.
+     Released 2026-12-13: the human tagged the merge commit c01bc62 matcore-v0.8.0; run 49150622906 passed build,
+     publish and deploy-viewer. Checked: PyPI's JSON for 0.8.0 lists its wheel and sdist; gh-pages viewer/ holds the
+     0.8.0 wheel and site.json, its viewer.js and style.css identical to main's; once Pages published, the live
+     site.json names 0.8.0; the live latest (0.12.0) Viewer page loads 0.8.0 through Pyodide, shows Evaluate and Save,
+     lists the nine examples and validates the Raman example (its one note); the only failed request is the theme's
+     GitHub-release widget (404, harmless). Next: a reply to Matterstack on 0093 and matcore 0.8.0; then matcore-db.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
