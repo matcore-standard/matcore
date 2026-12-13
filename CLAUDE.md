@@ -877,6 +877,11 @@ record or marked PROPOSED, NOT DECIDED.
      site.json names 0.8.0; the live latest (0.12.0) Viewer page loads 0.8.0 through Pyodide, shows Evaluate and Save,
      lists the nine examples and validates the Raman example (its one note); the only failed request is the theme's
      GitHub-release widget (404, harmless). Next: a reply to Matterstack on 0093 and matcore 0.8.0; then matcore-db.
+     Reply to Matterstack drafted 2026-12-13 in the session scratchpad (REPLY_FROM_MATCORE_11.md; the human forwards
+     it): 0093's answers to the seven gaps and six contradictions (the second holding only in part: a generic
+     parameter's number always needs a unit), matcore 0.8.0 to install, no change to the standard or their records;
+     still open: Diffusivity, a diffusion example, Save and the cache fix untested by them. Next: matcore-db (0089
+     step 4).
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
