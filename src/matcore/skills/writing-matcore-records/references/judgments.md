@@ -15,10 +15,11 @@ Keep together as one computation:
 - calculations whose settings follow one rule, e.g. a k-point mesh set by a spacing. Give the rule, here
   `dft › settings › k-point-mesh › rule`, not each mesh;
 - runs that differ only in the output requested. Each output is an entry of
-  `minimal › computation › included-quantity`. The task is Single point when the computation gives energies, forces or stress only, and
-  Property calculation when it gives any other property of its configurations, e.g. a single point and a Born-charge
-  run of the same frames. The evaluations another computation requests of an interaction model stay Single point,
-  whatever the model returns, e.g. charges;
+  `minimal › computation › included-quantity`. The task is Single point when the computation gives
+  energies, forces or stress only, or a ground state another computation starts from, e.g. the DFT run before GW; it
+  is Property calculation when it gives any other property of its configurations, e.g. a single point and a
+  Born-charge run of the same frames. The evaluations another computation requests of an interaction model stay
+  Single point, whatever the model returns, e.g. charges;
 - runs that differ only in imposed values, e.g. one MD protocol at 300 K and at 600 K. Give one entry of
   `minimal › computation › conditions` for each distinct set of values: 100 structures at those two temperatures
   give two entries, not two hundred;

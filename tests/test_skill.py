@@ -214,7 +214,7 @@ def test_the_skill_states_the_task_and_date_rules_of_0092():
     vasp = (SKILL / 'references/vasp.md').read_text(encoding='utf-8')
     lammps = (SKILL / 'references/lammps.md').read_text(encoding='utf-8')
     _, body = frontmatter()
-    assert 'energies, forces or stress' in judgments and 'one computation' in vasp
+    assert 'energies, forces or stress' in judgments and 'a ground state another computation starts from' in judgments and 'one computation' in vasp
     assert 'first version' in body and '"Version update"' in body
     assert '`per` Structure' in lammps
 

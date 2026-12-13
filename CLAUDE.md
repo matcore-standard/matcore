@@ -860,6 +860,14 @@ record or marked PROPOSED, NOT DECIDED.
      quantity an interaction model returns when another computation requests its evaluations" ("moving" replaced by
      "modifying"). Amendment committed on main; the standard PR (branch single-point-0092) applies it, with the skill's
      sentence in judgments.md.
+     The standard PR (0092 items 4 and 5, amended) [in progress, branch single-point-0092, committed, not pushed]:
+     schema/minimal.yaml (Single point's amended definition; the Property calculation note gains "whether or not it
+     also gives energies and forces"; creation-date gains a note: the first version's date, later versions in a
+     provenance entry with event-type Version update); judgments.md (the skill's task sentence names the ground state);
+     tests/test_minimal_0092.py (new) and test_skill.py, failing before; 02-minimal regenerated, the JSON Schema
+     unchanged. Every example reviewed: the eight Single point computations fit the amended definition (five
+     interaction-model evaluations, the Si GAP DFT single points, the minimal example's, the GW example's ground state);
+     the Raman dielectric run was already Property calculation.
      The skill PR (0092 items 1-3, 6, 7 and the skill's statements of 4 and 5) [done, PR #182 merged 2026-12-13;
      its CI passed before the merge]: SKILL.md (pipeline mode: constants from a configuration file the emitter refuses to run without, asked
      for before writing it, never Unknown; validate --json failing on Unknown outside an upstream computation;
@@ -874,7 +882,12 @@ record or marked PROPOSED, NOT DECIDED.
      the manual's first page and its version page 2026-12-13); tests/test_skill.py (five new tests, all failing
      before; the table's paths computed from the current release's minimal). Reaches users with the next package
      release.
-  - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: none yet.
+  - Changes to the standard since 0.11.0, for the next release's entry in releases.yaml: minimal computation › task's
+     Single point is energies, forces or stress, or an electronic ground state another computation starts from, without
+     modifying the configurations, an interaction model's evaluations for another computation included, and a
+     computation giving any other property is a Property calculation, whether or not it also gives energies and forces;
+     minimal creation-date is the first version's date, later versions dated in provenance Version update events (0092
+     and its amendment; no record breaks; branch single-point-0092).
   - Changes to the standard from 0.10.0 to 0.11.0 (released in 0.11.0, its entry in releases.yaml summarizing them): minimal dataset-location gains
      an optional revision, the tag, snapshot or commit of this version in the repository (0090 item 1; no record breaks); Annex U gains the Kind Area with
      the units angstrom^2, nm^2 and m^2 (0091, amendment; no record breaks).
