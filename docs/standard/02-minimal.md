@@ -468,6 +468,8 @@ Pattern: `\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(T([01]\d|2[0-3]):[0-5]\d:[
 
 **Clarifications:** A date (YYYY-MM-DD), or a date and time in UTC (YYYY-MM-DDTHH:mm:ssZ), following the [ISO 8601 Date and Time Format Standard](https://www.iso.org/iso-8601-date-and-time-format.html).
 
+Note: Give the date the dataset's first version was created, the same in the record of every version. The date of each later version is given in a `provenance` entry whose `event-type` is "Version update".
+
 </details>
 
 <details class="note mc-property" id="minimal.description" markdown="1">
@@ -1167,7 +1169,7 @@ Recommended: `Structure generation`, `Single point`, `Optimization`, `Transition
 **Clarifications:**
 
 - "Structure generation" – The computational creation, modification, or systematic enumeration of initial atomic, molecular, or crystalline configurations before running physics-based energy or force evaluations
-- "Single point" – Energies, forces or other quantities evaluated for given configurations, without moving them, including the evaluations another computation requests of an interaction model
+- "Single point" – Energies, forces or stress, or an electronic ground state that another computation starts from, evaluated for given configurations, without modifying them, including every quantity an interaction model returns when another computation requests its evaluations
 - "Optimization" – Configurations or cells taken to a minimum of the energy, local or global, e.g. a relaxation or a search for the lowest-energy structure
 - "Transition path" – Transitions between stable states: saddle points of the energy, minimum energy paths, or ensembles of reactive trajectories and the rates they give, e.g. by the nudged elastic band, dimer method or transition path sampling
 - "Equilibration" – Configurations brought to the conditions of another computation, which takes them as its Initial configuration; its results are not meant for analysis
@@ -1179,7 +1181,7 @@ Recommended: `Structure generation`, `Single point`, `Optimization`, `Transition
 
 Note: Give the term for the results the computation is meant to provide; the procedure is given in the method's section, e.g. ps `algorithm`.
 
-Note: A computation of any method whose goal is a property, e.g. a DFT computation of a band gap or of Born effective charges, has the task Property calculation.
+Note: A computation of any method whose goal is a property, e.g. a DFT computation of a band gap or of Born effective charges, has the task Property calculation, whether or not it also gives energies and forces.
 
 </details>
 
