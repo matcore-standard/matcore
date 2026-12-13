@@ -18,6 +18,7 @@ The validator checks a record against the version of the standard the record nam
   - chemical formulas;
   - identifier check digits;
   - terms outside a vocabulary, as user-specified values or possible typos;
+  - a `dataset-version` that is not 1 plus the number of Version update events;
   - a chemical potential's qualifiers;
   - each `Unknown` value;
   - `x-gnu:` units, when GNU Units is installed.

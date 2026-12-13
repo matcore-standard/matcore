@@ -103,6 +103,32 @@ def test_an_unlisted_term_is_user_specified_and_a_near_miss_a_possible_typo():
     assert len(findings) == 3
 
 
+@pytest.mark.parametrize('written', ['SHA-256', 'sha_256', 'SHA 256'])
+def test_a_term_written_with_other_case_or_separators_suggests_that_term(written):
+    """SPDX writes SHA256; a reader's SHA-256 is the same algorithm, never SHA3-256, a different one (0093 item 1)."""
+    r = record()
+    r['minimal']['provenance'] = [{'event-type': 'Initial creation', 'date': '2026-12-01',
+                                   'agent': [{'name': 'Ellad B. Tadmor'}],
+                                   'file': [{'name': 'data.tar', 'checksum': [{'algorithm': written,
+                                                                               'value': 'ab12'}]}]}]
+    findings = [f for f in validate(r) if 'terms' in f.rule]
+    assert [(f.severity, f.message) for f in findings] == [
+        ('warning', f"{written!r} is not a listed term; perhaps 'SHA256'.")]
+
+
+@pytest.mark.parametrize('version, updates, warned', [(1, 0, False), (2, 1, False), (3, 2, False),
+                                                      (2, 0, True), (1, 1, True), (3, 1, True)])
+def test_the_dataset_version_counts_its_version_updates(version, updates, warned):
+    """The first version is 1 and each Version update event starts the next, so a missed event shows (0093 item 3)."""
+    r = record()
+    r['minimal']['matcore']['dataset-version'] = version
+    event = {'event-type': 'Version update', 'date': '2026-12-01', 'agent': [{'name': 'Ellad B. Tadmor'}]}
+    other = {'event-type': 'Metadata update', 'date': '2026-12-02', 'agent': [{'name': 'Ellad B. Tadmor'}]}
+    if updates:
+        r['minimal']['provenance'] = [dict(event) for _ in range(updates)] + [other]
+    assert found(r, 'dataset-version') == ({('/minimal/matcore/dataset-version', 'warning')} if warned else set())
+
+
 def test_terms_that_depend_on_a_sibling_use_its_case():
     """method's terms depend on method-class (0013 depends-on): PS is a term of Atomistic, not of Electronic."""
     r = record()
