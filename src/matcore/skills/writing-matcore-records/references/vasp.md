@@ -32,7 +32,7 @@ naming it with the role Interaction model; the MD tags fill that PS computation'
 |---|---|---|
 | POTCAR | `dft › settings › core-electron-treatment › type` | Frozen core. |
 | POTCAR, each block | `dft › settings › core-electron-treatment › pseudopotential-or-paw` | One entry per block, in POSCAR's species order. `species` the element; `number-of-valence-electrons` the block's ZVAL; `type` as the block states it. |
-| POTCAR file | `dft › settings › core-electron-treatment › pseudopotential-or-paw › file › checksum` | A checksum of each block's file, e.g. SHA-256. Give the name and checksum, never the contents. |
+| POTCAR file | `dft › settings › core-electron-treatment › pseudopotential-or-paw › file › checksum` | A checksum of each block's file, a list of `algorithm` and `value`, e.g. SHA256. Give the name and checksum, never the contents. |
 | ENCUT | `dft › settings › wavefunction-representation › kinetic-energy-cutoff` | Unit eV. Default: the largest ENMAX of the POTCAR. `dft › settings › wavefunction-representation › type` is Plane waves. |
 | PREC | `dft › settings › comment` | PREC sets defaults, e.g. for ENCUT and the FFT grids. Give the resulting values in their Properties, and PREC itself in a comment. |
 | GGA | `dft › settings › xc-functional › name` | PE is PBE, PS is PBEsol, RP is RPBE, RE is revPBE, 91 is PW91; `type` GGA. CA, PZ and PW92 are LDA. Default: the functional of the POTCAR. |
@@ -81,7 +81,7 @@ NCORE, how many MPI ranks work on one band, is left out: it sets how the work is
 | NSW | `ps › settings › computation-parameter` | The number of steps, unit dimensionless. |
 | TEBEG, TEEND | `minimal › computation › conditions › temperature` | Unit K. Equal: one entry. Different: entries with qualifiers Initial and Final. |
 | MDALGO, SMASS | `ps › settings › thermodynamic-constraint` | MDALGO 1 Andersen thermostat; 2 Nosé-Hoover; 3 Langevin; 4 Nosé-Hoover chain; 5 CSVR. With MDALGO 0, SMASS = -3 is NVE and SMASS ≥ 0 is Nosé-Hoover. |
-| (none) | `ps › settings › algorithm` | The integrator is not a VASP tag. Write the one its documentation names, or Unknown. |
+| MDALGO | `ps › settings › algorithm` | The integrator, as the wiki's page on time-propagation algorithms tabulates it: MDALGO 0, 3 and 4 Velocity Verlet; 1, 2 and 5 Leap frog. |
 | POSCAR velocities, or TEBEG | `ps › settings › initialization` | Without velocities in the POSCAR, VASP draws them from a Maxwell-Boltzmann distribution at TEBEG. |
 
 ## Software

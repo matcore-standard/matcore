@@ -279,3 +279,74 @@ def test_install_needs_a_directory():
 def test_the_readme_names_where_agents_read_skills(folder):
     """The README tells a user which DIR to give for Claude Code and for Codex."""
     assert folder in (ROOT / 'src/matcore/README.md').read_text()
+
+
+def judgments():
+    """Return the text of references/judgments.md."""
+    return (SKILL / 'references/judgments.md').read_text(encoding='utf-8')
+
+
+def test_checksum_algorithms_are_named_as_the_release_lists_them():
+    """SHA-256 draws a near-miss warning; the skill's examples write SPDX's names, and say a checksum is a list
+    (0093 item 1)."""
+    minimal = releases.load(CURRENT, 'minimal')['properties']
+    terms = next(s for s in next(p for p in minimal if p['name'] == 'provenance')['subproperties']
+                 if s['name'] == 'file')['subproperties'][1]['subproperties'][0]['values']['terms']
+    for name, text in skill_texts().items():
+        for algorithm in re.findall(r'\b(?:SHA3?-?\d+|MD\d|BLAKE\w+)\b', text):
+            assert algorithm in terms, (name, algorithm)
+    for name in ('vasp', 'quantum-espresso'):
+        row = next(l for l in (SKILL / f'references/{name}.md').read_text().splitlines() if '› checksum`' in l)
+        assert 'a list' in row, name
+
+
+def test_the_skill_states_the_rules_of_0093_on_unknown_drafts_and_versions():
+    """A Version update event has an agent; an upstream computation brings its section's required settings; in
+    interview mode every Unknown waits for the person, and errors in a draft are expected; a pipeline may write a
+    draft that is never published; the configuration holds only what no input file gives (0093 items 2, 4-6, 13)."""
+    _, body = frontmatter()
+    text = judgments()
+    assert '`agent`' in body.split('"Version update"', 1)[1][:300]
+    assert 'required Properties of its method section' in text and '`pim › settings`' in text
+    assert 'every `Unknown` waits for the person' in body and 'describes the finished record' in body
+    assert 'record.draft.json' in body and 'never ingested or published' in body
+    assert 'method choices' not in body and 'no input file gives' in body
+
+
+def test_no_code_table_prescribes_unknown():
+    """Pipeline mode fails a run on Unknown in the producer's own computations, so a table never prescribes it; VASP's
+    integrator follows MDALGO as the VASP Wiki tabulates it (0093 item 8)."""
+    for name in ('vasp', 'quantum-espresso', 'lammps', 'abinit'):
+        for row in (SKILL / f'references/{name}.md').read_text().splitlines():
+            if row.startswith('|'):
+                assert not re.search(r'\bor Unknown\b|[Ww]rite Unknown', row), (name, row)
+    vasp = (SKILL / 'references/vasp.md').read_text()
+    row = next(l for l in vasp.splitlines() if '`ps › settings › algorithm`' in l)
+    assert 'Leap frog' in row and 'Velocity Verlet' in row and 'MDALGO' in row
+
+
+def test_the_skill_says_how_to_write_numbers_units_and_defaults():
+    """A generic parameter's number always carries a unit; a setting is converted into Annex U, stored data keep their
+    unit; a default is written when the input leaves a variable unset (0093 items 9, 11, 12)."""
+    _, body = frontmatter()
+    new_code = (SKILL / 'references/new-code.md').read_text()
+    assert "a generic parameter's number always carries a unit" in body
+    assert 'unit it is stored in' in body and 'unit it is stored in' in new_code
+    assert 'leaves the variable unset' in judgments() and 'shows that the default was used' not in judgments()
+
+
+def test_the_skill_says_who_supplies_the_values_that_never_take_unknown():
+    """The agent writes the standard version, the record's date and the labels; it asks only for the dataset's date
+    and version (0093 item 10)."""
+    text = judgments()
+    assert 'Ask for all six' not in text
+    paragraph = next(p for p in text.split('\n\n') if 'You write' in p)
+    for path in ('minimal › matcore › standard-version', 'minimal › matcore › creation-date', 'minimal › creation-date',
+                 'minimal › matcore › dataset-version'):
+        assert path in paragraph, path
+
+
+def test_the_software_file_is_a_list():
+    """`software › file` is repeatable, a pseudopotential's `file` is not; the LAMMPS row says which (0093 item 7)."""
+    row = next(l for l in (SKILL / 'references/lammps.md').read_text().splitlines() if l.startswith('| pair_coeff'))
+    assert 'a list' in row

@@ -66,6 +66,11 @@ MD run whose frames a DFT computation labels:
   the required strings its producer cannot give, leave out its optional Properties, give how its frames were chosen
   in `selection`, and list the stored positions as its included quantities.
 
+Such an upstream computation is a full computation of the record, so the required Properties of its method section
+apply too: a potential named as its Interaction model needs a `pim › settings` block with `model-type`,
+`bonding-type` and `particle-style`, `Unknown` where its producer did not state them. In interview mode ask the person
+before writing each `Unknown`.
+
 A mention in the dataset's description is not enough: a reader needs to know how the configurations were sampled.
 
 ## Where a stored field belongs
@@ -111,7 +116,10 @@ These strings never accept `Unknown`, through their pattern or format: `minimal 
 `minimal › matcore › creation-date`, `minimal › creation-date`, `minimal › structure › label` and
 `minimal › computation › label`.
 
-Nor does `minimal › matcore › dataset-version`, a number. Ask for all six.
+Nor does `minimal › matcore › dataset-version`, a number. You write three of these yourself:
+`minimal › matcore › standard-version` (the release you follow), `minimal › matcore › creation-date` (the day you
+write the record) and the labels (names you choose). Ask the producer for the other two: `minimal › creation-date`
+and `minimal › matcore › dataset-version`.
 
 - A required string, including a required vocabulary Property such as `minimal › computation › task`, may be
   `Unknown`. So may `minimal › structure › material-component › formula`, when the composition is not available.
@@ -122,5 +130,5 @@ Nor does `minimal › matcore › dataset-version`, a number. Ask for all six.
 - A value known only in part is written in prose, e.g. in a description or comment. `Unknown` stands for the
   whole value.
 
-Never guess. Even a plausible default, e.g. a code's default cutoff, is written only when the input file shows that
-the default was used and the code's documentation states its value.
+Never guess. A default, e.g. a code's default cutoff, is written only when the input leaves the variable unset and
+the documentation of the version run states its value.

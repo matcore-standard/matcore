@@ -29,7 +29,7 @@ unit dimensionless.
 | Input | Property | How |
 |---|---|---|
 | pair_style | `pim › settings › model-type` | The functional form, e.g. EAM for eam/alloy, Lennard-Jones for lj/cut. |
-| pair_coeff, potential file | `minimal › computation › software` | An entry with `role` Interaction model, its `file` the potential file: `name`, `description` (required, e.g. "EAM potential for Al") and a checksum. |
+| pair_coeff, potential file | `minimal › computation › software` | An entry with `role` Interaction model, its `file` a list with one entry per file, here the potential file: `name`, `description` (required, e.g. "EAM potential for Al") and a checksum. |
 | pair_style, bonds | `pim › settings › bonding-type` | Required. Reactive when the input defines no bonds, e.g. eam, lj/cut, tersoff (no predetermined bonding topology); Bonded fixed with a bond_style and bonds that never change; Bonded mutable when fix bond/create, bond/break or bond/react changes them. |
 | kim init MODEL | `minimal › computation › software` | `name` the KIM ID, `role` Interaction model. |
 | kspace_style ewald | `pim › settings › charge-interaction › electrostatic-summation` | Ewald. |
