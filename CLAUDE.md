@@ -855,6 +855,11 @@ record or marked PROPOSED, NOT DECIDED.
      to install, their six records passing 0.13.0 once standard-version reads 0.13.0 (checked read only); agreement
      with their new way of testing; still open: Diffusivity, a diffusion example, Save and the cache fix untested by
      them. Next: matcore-db (0089 step 4).
+     matcore-db by 0089's fifth amendment (decided by the human 2026-12-15, after a question on splitting this
+     repository): the standard, the matcore package and the site stay together here; matcore-db lives in its own
+     repository, matcore-standard/matcore-db (Apache-2.0), depending on matcore from PyPI, so this repository does not
+     become a uv workspace; rulings on what the database does (0090) stay here, its implementation choices there. Next:
+     the human creates the repository; then matcore-db (0089 step 4) starts in it.
   - matcore 0.7.0 (decided by the human 2026-12-13) [done, PR #184 merged 2026-12-13; its CI passed before the merge;
      released]: the standard's
      0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
@@ -3105,7 +3110,7 @@ record or marked PROPOSED, NOT DECIDED.
    package; (c) the viewer is CodeMirror 6 (JSON, lint diagnostics) and Cytoscape.js with a dagre layout (nodes:
    dataset, structures, computations, method blocks, external datasets; edges: input roles, structure-label,
    computation-label), built by esbuild into package data; (d) the database is a separate distribution `matcore-db`
-   in this repository (uv workspace), SQLite (JSON1, FTS5) for local use and PostgreSQL (JSONB, full text) when a
+   in this repository (uv workspace) (Superseded: its own repository, by 0089's fifth amendment), SQLite (JSON1, FTS5) for local use and PostgreSQL (JSONB, full text) when a
    shared server is needed, the record stored whole plus index tables derived at ingest (elements from formulas,
    method, task, conditions in SI units from units.yaml, software, people, licenses, cross-record links);
    MongoDB not recommended (records are few and small, every useful query needs derived fields in any store, it needs
@@ -3120,7 +3125,7 @@ record or marked PROPOSED, NOT DECIDED.
    the shared code moved from scripts/ into the package, (3) publishing to PyPI (a CI workflow; the human registers
    the project on PyPI). [done, PR #161 merged 2026-11-29; CI's first test runs, the PR's (finished after the merge) and main's, passed 567] (1): pyproject.toml gains
    [build-system] (uv_build, as uv's own template), [project.scripts] matcore and version 0.1.0, the root project
-   being the package (matcore-db joins later as a workspace member); src/matcore/ (validate() returning Findings of
+   being the package (matcore-db joins later as a workspace member; Superseded: its own repository, by 0089's fifth amendment); src/matcore/ (validate() returning Findings of
    pointer, severity, rule, message; schemas/ holding 0.8.0, 0.9.0 and 0.10.0 copied unchanged from their tags;
    cli.py with `matcore validate [--json] FILE...`, exit 1 on an error, a file that is not JSON an error; __main__);
    tests/test_package.py (new); .github/workflows/ci.yml runs `uv run pytest -q` after validate_schema.py, with a

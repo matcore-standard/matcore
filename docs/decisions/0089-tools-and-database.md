@@ -174,3 +174,18 @@ Decided by the human after a proposal (amends the third amendment, item 3):
 Consequence: until the next package release, the dev site's Viewer page loads the 0.2.0 script, which does not build its interface; the page is blank until then.
 
 Changed in review 2026-11-30 (the human, on a local copy of the deployed site, before the 0.3.0 tag): keys are coloured, not bold (black for the standard's, purple for the record's own), bold hurting readability; the line "Click on graph elements to navigate JSON." stands above the graph; on the site's page the menu keeps the place it has on every other page, the viewer alone reaching right into the margin; a click on a node or a finding puts the cursor at its place without selecting text (a selection made the editor highlight every other `{`); the graph is drawn at 80–100% of full size, shrunk to fit the column's width but no further, in a column of 40% with the legend in two columns.
+
+## Fifth amendment (2026-12-15, before the first pull request of step 4)
+Decided by the human (amends item 7 and the Consequences' uv workspace):
+
+**`matcore-db` lives in its own repository, `matcore-standard/matcore-db`.**
+- 0090's second amendment made the database a server: authentication by static tokens or OAuth, SQLite and PostgreSQL, an ingest endpoint, deployment by each organization. That is application code with its own dependencies, security surface and release pace.
+- It reads the standard only through `matcore`, which carries every release whole (first amendment, item 1). Nothing in it needs to change in the same commit as the standard or the validator.
+- The standard, the `matcore` package and the site stay together in this repository, since each change to one is checked against the others in one pull request.
+
+Consequences:
+- This repository does not become a uv workspace; `pyproject.toml` keeps the one package `matcore`.
+- `matcore-db` depends on `matcore` from PyPI, with a lower bound on the version whose API it uses. A feature it needs from `matcore` is added here first and released.
+- Its code is licensed Apache-2.0, as this repository's code is.
+- Rulings on what the database does (0090 and its amendments) stay in this repository's `docs/decisions/`, as do any later ones that touch the standard or `matcore`. Its own implementation choices are recorded in its repository.
+- The human creates the repository.
