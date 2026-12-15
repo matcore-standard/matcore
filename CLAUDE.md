@@ -881,7 +881,19 @@ record or marked PROPOSED, NOT DECIDED.
      it): 0093's answers to the seven gaps and six contradictions (the second holding only in part: a generic
      parameter's number always needs a unit), matcore 0.8.0 to install, no change to the standard or their records;
      still open: Diffusivity, a diffusion example, Save and the cache fix untested by them. Next: matcore-db (0089
-     step 4).
+     step 4). (Superseded in order: 0094 first, below.)
+     Matterstack's fourth test (MESSAGE_TO_MATCORE_AGENT_10.md in the correspondence folder), received 2026-12-15:
+     0093's claims held; from now on a gap counts only if it lets an agent write a wrong record that the validator
+     passes; two such gaps and three small points, each checked against main and matcore 0.8.0. Found: two
+     computations of ml-wyformer-generation (dft-relax, diffcsp) are named by no block. Ruling 0094
+     (docs/decisions/0094-skill-fourth-test-answers.md; decided by the human 2026-12-15 after recommendations): a note
+     on minimal computation › method: a computation whose method has a section is named by a block of it, its
+     required Properties applying (Unknown where unavailable), a change to the standard in 0.13.0; the validator's
+     error from 0.13.0, warning for 0.8.0-0.12.0; the WyFormer example gains dft and ml blocks (atomate2's
+     MPGGADoubleRelaxStaticMaker input set, the DiffCSP++ paper, Unknown otherwise); the validator warns when x-gnu:
+     text equals an Annex U unit's symbol or gnu form, suggesting the symbol; the skill names where Annex U is read,
+     SHA256 in SKILL.md and lammps.md, software in step 6, MDALGO 13 Leap frog in vasp.md. One PR, then the standard's
+     0.13.0, then a matcore release. Next: commit 0094 on main, then the PR.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
