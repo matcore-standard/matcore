@@ -893,7 +893,23 @@ record or marked PROPOSED, NOT DECIDED.
      MPGGADoubleRelaxStaticMaker input set, the DiffCSP++ paper, Unknown otherwise); the validator warns when x-gnu:
      text equals an Annex U unit's symbol or gnu form, suggesting the symbol; the skill names where Annex U is read,
      SHA256 in SKILL.md and lammps.md, software in step 6, MDALGO 13 Leap frog in vasp.md. One PR, then the standard's
-     0.13.0, then a matcore release. Next: commit 0094 on main, then the PR.
+     0.13.0, then a matcore release. Ruling committed on main (b29b14d).
+     [in progress, branch block-per-computation-0094, committed, not pushed] The PR for 0094: schema/minimal.yaml (method's
+     second note), 02-minimal regenerated; src/matcore/checks.py (missing_block_findings(): an error where the
+     release's method note states the rule, else a warning; annex_findings(): a warning for an x-gnu: unit equal to an
+     Annex U symbol or gnu form, suggesting the symbol), validate.py (conformance() and check() take Annex U's units;
+     validate() passes the release's), scripts/validate_schema.py and tests/test_record_examples.py pass the working
+     tree's; README's Validate list; ml-wyformer-generation.json gains a dft block for dft-relax (pymatgen's
+     MPRelaxSet as used by atomate2 v0.1.8's MPGGARelaxMaker, read in pymatgen-core v2026.12.15, where pymatgen's
+     io.vasp now lives: PBE GGA, Frozen core with PAW, plane waves 520 eV, collinear spin, +U for O/F with eight
+     metals, the rest in comment; versions run not stated) and an ml block for diffcsp (DiffCSP++, arXiv 2402.03992);
+     the skill: SKILL.md (step 6: every computation of a method with a section, software, SHA256; where Annex U is
+     read), lammps.md (SHA256), vasp.md (MDALGO 13, from the wiki's MDALGO page); tests: test_minimal_0094.py (new),
+     test_checks.py (eleven new cases), test_skill.py (one), test_computations.py (method's first note only).
+     Judgment call: tests validating examples/minimal.json as a whole record use it merged with examples/dft.json, the
+     two describing one dataset (the minimal example alone has a DFT computation and no block, and a section example
+     holds only its section). Checked: 702 passed, 1 skipped; validate_schema, build_docs, mkdocs --strict; every
+     example has no error or warning; skill conformance 0 violations.
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
@@ -973,7 +989,9 @@ record or marked PROPOSED, NOT DECIDED.
      the manual's first page and its version page 2026-12-13); tests/test_skill.py (five new tests, all failing
      before; the table's paths computed from the current release's minimal). Reaches users with the next package
      release.
-  - Changes to the standard since 0.12.0, for the next release's entry in releases.yaml: none yet.
+  - Changes to the standard since 0.12.0, for the next release's entry in releases.yaml: minimal computation ›
+     method notes that a computation whose method has a section is named by a settings block of it, whose
+     required Properties then apply (0094; breaks a record with such a computation and no block).
   - Changes to the standard from 0.11.0 to 0.12.0 (released in 0.12.0, its entry in releases.yaml summarizing them):
      minimal computation › task's
      Single point is energies, forces or stress, or an electronic ground state another computation starts from, without
