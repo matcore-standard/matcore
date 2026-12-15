@@ -153,3 +153,26 @@ Consequences:
 - The validator rule of item 2 is a pull request to the `matcore` package, with a test of each section and of derived's exemption; it reaches users with the next package release.
 - The tools of item 1 are built with `matcore-db`'s MCP server.
 - The written form of a filter remains for the first search pull request (second amendment). That pull request must also give D6's first question, datasets with Hf and O, a test for chemical elements: "contains text" on a formula cannot serve, since H would match the H in Hf. It proposes either an operator for elements or a path into the elements the index derives from formulas (0089 item 8).
+
+## Sixth amendment (2026-12-15)
+Decided by the human, on points found while writing the starting brief of `matcore-db` (amends item 3, the second amendment's item 3, and 0089 item 11's steps 4 and 5).
+
+1. **An id that is not safe as one folder name is refused at ingest.** The second amendment puts the id in the path of the record's file, and `matcore › id` is a string with no pattern.
+   - Refused are at least an id that contains `/` or `\`, and the ids `.` and `..`. Such an id could place a file outside its folder. The full list is settled in the first pull request, with a test for each case.
+   - The refusal names the id and says why. `matcore-db` never rewrites or encodes an id.
+   - A DOI used as an id contains a slash, so a record with such an id cannot be stored. The standard still allows it: `matcore › id` is unchanged, and `matcore validate` reports nothing.
+2. **A rebuild keeps every stored record.** A later `matcore` may find an error in a record that had none when it was ingested.
+   - The rebuild indexes the record all the same and replaces its stored findings with the new ones.
+   - Refusal for an error applies to ingest only. A new revision of such a record is an ingest, so it must have no error.
+3. **Order of work**, one pull request per step:
+   1. the package and its CI; the record store; ingest and rebuild with SQLite; the commands `matcore-db ingest` and `matcore-db rebuild`;
+   2. search, in Python and on the command line;
+   3. the other queries: get, versions, compare, lineage, included quantities, facets;
+   4. the MCP server over stdio, with the nine tools;
+   5. HTTP: the caller record and permission checks, static tokens, the ingest endpoint;
+   6. OAuth;
+   7. PostgreSQL, running the tests SQLite passes.
+
+Consequences:
+- The index of published records still waits for the decision on how ids are assigned (0084).
+- PROPOSED, NOT DECIDED: whether the rule of item 4, which keeps restricted records out of the public index, is switched on by one configuration flag; when `matcore-db` 0.1.0 is published on PyPI (proposed: after step 4).

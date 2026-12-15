@@ -867,6 +867,10 @@ record or marked PROPOSED, NOT DECIDED.
      is refused at ingest; a rebuild keeps a stored record that a newer validator finds an error in; the public index's
      exclusion rule is one configuration flag; matcore-db 0.1.0 goes to PyPI once its stdio MCP server works. Work on
      matcore-db continues in a session opened in ../matcore-db.
+     0090's sixth amendment (decided by the human 2026-12-15): the first two of those points adopted (an id unsafe as
+     one folder name refused at ingest, never encoded, so a DOI cannot serve as a stored record's id; a rebuild keeps
+     every stored record and replaces its findings), and the order of work in seven pull requests. Still PROPOSED, NOT
+     DECIDED: the public index's flag; when 0.1.0 goes to PyPI. Next: pull request 1 in ../matcore-db.
   - matcore 0.7.0 (decided by the human 2026-12-13) [done, PR #184 merged 2026-12-13; its CI passed before the merge;
      released]: the standard's
      0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
