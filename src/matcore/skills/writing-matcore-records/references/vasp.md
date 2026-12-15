@@ -80,8 +80,8 @@ NCORE, how many MPI ranks work on one band, is left out: it sets how the work is
 | POTIM | `ps › settings › computation-parameter` | The time step, unit fs. |
 | NSW | `ps › settings › computation-parameter` | The number of steps, unit dimensionless. |
 | TEBEG, TEEND | `minimal › computation › conditions › temperature` | Unit K. Equal: one entry. Different: entries with qualifiers Initial and Final. |
-| MDALGO, SMASS | `ps › settings › thermodynamic-constraint` | MDALGO 1 Andersen thermostat; 2 Nosé-Hoover; 3 Langevin; 4 Nosé-Hoover chain; 5 CSVR. With MDALGO 0, SMASS = -3 is NVE and SMASS ≥ 0 is Nosé-Hoover. |
-| MDALGO | `ps › settings › algorithm` | The integrator, as the wiki's page on time-propagation algorithms tabulates it: MDALGO 0, 3 and 4 Velocity Verlet; 1, 2 and 5 Leap frog. |
+| MDALGO, SMASS | `ps › settings › thermodynamic-constraint` | MDALGO 1 Andersen thermostat; 2 Nosé-Hoover; 3 Langevin; 4 Nosé-Hoover chain; 5 CSVR; 13 Multiple Andersen thermostats. With MDALGO 0, SMASS = -3 is NVE and SMASS ≥ 0 is Nosé-Hoover. |
+| MDALGO | `ps › settings › algorithm` | The integrator, as the wiki's page on time-propagation algorithms tabulates it: MDALGO 0, 3 and 4 Velocity Verlet; 1, 2, 5 and 13 Leap frog. The table labels Multiple Andersen 5, which the MDALGO page numbers 13. |
 | POSCAR velocities, or TEBEG | `ps › settings › initialization` | Without velocities in the POSCAR, VASP draws them from a Maxwell-Boltzmann distribution at TEBEG. |
 
 ## Software

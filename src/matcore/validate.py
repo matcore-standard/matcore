@@ -54,11 +54,11 @@ def schema_findings(error):
     return [Finding(pointer(error.absolute_path), 'error', f'JSON Schema: {error.validator}', error.message)]
 
 
-def conformance(record, schema, sections, schemes):
+def conformance(record, schema, sections, schemes, units=None):
     """Return the findings of a record against one state of the standard: its JSON Schema, then the other checks.
 
     record: a parsed JSON value; schema (dict): the JSON Schema; sections (dict): each section's top-level properties,
-    by key; schemes (dict): the Annex I scheme table. validate() passes a bundled release; the repository's CI passes
+    by key; schemes (dict): the Annex I scheme table; units (dict | None): Annex U's units, by symbol. validate() passes a bundled release; the repository's CI passes
     the standard in the working tree.
     """
     validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
@@ -68,7 +68,7 @@ def conformance(record, schema, sections, schemes):
     if isinstance(record, dict):
         # An Unknown the schema refuses is reported once, as the error (0091 item 4).
         findings += sorted((Finding(pointer(path), severity, rule, message)
-                            for path, severity, rule, message in check(record, sections, schemes)
+                            for path, severity, rule, message in check(record, sections, schemes, units)
                             if not (rule == UNKNOWN and pointer(path) in refused)),
                            key=lambda f: f.pointer)
     return findings
@@ -89,7 +89,8 @@ def validate(record):
         return [Finding(VERSION, 'error', 'minimal › matcore › standard-version',
                         f'No JSON Schema is bundled for version {version!r}; this package checks versions '
                         f'{", ".join(supported)}.')]
-    findings = conformance(record, load_schema(version), sections(version), load(version, 'identifier-schemes')['schemes'])
+    findings = conformance(record, load_schema(version), sections(version), load(version, 'identifier-schemes')['schemes'],
+                           load(version, 'units')['units'])
     if version != supported[-1]:
         findings.append(Finding(VERSION, 'warning', 'minimal › matcore › standard-version',
                                 f'The record follows {version}; the current version is {supported[-1]}.'))

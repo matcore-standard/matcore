@@ -66,8 +66,10 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
 5. Decide the computations. Read [judgments.md](references/judgments.md) before this step; it is the step where
    records most often go wrong. Each computation gets a label, a method, a task, the labels of its structures and
    its inputs from other computations.
-6. For each computation, fill the settings block of its method section (e.g. `dft › settings`,
-   `ps › settings`), naming the computation in `computation-label`. Read the values from the code's input files
+6. Fill a settings block for every computation whose method has a section (e.g. `dft › settings`,
+   `ps › settings`), naming the computation in `computation-label`; the validator reports a computation no block
+   names. Give each computation its `software`, one entry per layer, a file's checksum named as SPDX writes it,
+   e.g. SHA256. Read the values from the code's input files
    with the code's table: [VASP](references/vasp.md), [Quantum ESPRESSO](references/quantum-espresso.md),
    [LAMMPS](references/lammps.md), [ABINIT](references/abinit.md). For any other code, follow
    [new-code.md](references/new-code.md): it says how to map a code's inputs, and has you write your mappings as
@@ -104,6 +106,10 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
   that unit; convert it only when Annex U does not, and say so in a comment. Stored data cannot be converted by the
   record: `minimal › computation › included-quantity › unit` is the unit it is stored in, through `x-gnu:` where
   Annex U lacks it, e.g. `x-gnu:rydberg/bohrradius`.
+- Read Annex U before writing `x-gnu:`: on the standard's site
+  (https://matcore-standard.github.io/matcore/latest/standard/annex-u-units/), or in the installed package's
+  `matcore/releases/X.Y.Z/schema/units.yaml`, where each unit's `gnu` field gives its GNU Units form. The
+  validator warns when an `x-gnu:` unit is one Annex U has.
 - When Annex U has no unit for a quantity, e.g. a diffusion coefficient, write the unit in GNU Units syntax with
   the prefix `x-gnu:`, e.g. `x-gnu:cm^2/s`, where the schema does not fix the Kind (Annex U
   Rule 4): the `unit` of a generic parameter, or `minimal › computation › included-quantity › unit`, but never

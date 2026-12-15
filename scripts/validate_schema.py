@@ -118,7 +118,8 @@ from matcore.validate import conformance
 now = {k: yaml.safe_load((ROOT/f'schema/{k}.yaml').read_text())['properties'] for k in SECTIONS}
 for f in sorted((ROOT/'src/matcore/examples').glob('*.json')):
     example_errors += [f'{f.relative_to(ROOT)}: {x.severity} {x.pointer or "/"}: {x.message} ({x.rule})'
-                       for x in conformance(json.loads(f.read_text(encoding='utf-8')), record, now, SCHEMES)
+                       for x in conformance(json.loads(f.read_text(encoding='utf-8')), record, now, SCHEMES,
+                                                 yaml.safe_load((ROOT/'schema/units.yaml').read_text())['units'])
                        if x.severity != 'info']
 for e in example_errors: print(f"ERROR {e}")
 errors += len(example_errors)

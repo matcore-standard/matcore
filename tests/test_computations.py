@@ -209,9 +209,9 @@ def test_method_names_the_section_that_describes_the_computation():
     assert sub(computation, 'method-class')['notes'][-1] == (
         'Note: For a PS computation, give the entity of its particles: Atomistic for atoms, Mesoscopic for '
         'coarse-grained particles such as beads.')
-    assert m['notes'] == ['Note: Give the method of the calculations in this computation. When they use energies '
-                          'and forces from another method, describe that method as a computation of its own and '
-                          'name it in `input` with the role Interaction model.']
+    assert m['notes'][0] == ('Note: Give the method of the calculations in this computation. When they use energies '
+                             'and forces from another method, describe that method as a computation of its own and '
+                             'name it in `input` with the role Interaction model.')  # the second note: 0094
     assert 'interaction-model' not in open(ROOT / 'schema/minimal.yaml').read()
 
 

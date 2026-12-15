@@ -1153,6 +1153,8 @@ Depends on `method-class`.
 
 Note: Give the method of the calculations in this computation. When they use energies and forces from another method, describe that method as a computation of its own and name it in `input` with the role Interaction model.
 
+Note: A computation whose method is DFT, MBPT, PIM, PS, GC, PF, ML or DP is named by a settings block of that method's section (dft, mbpt, pim, ps, gc, pf, ml or derived), whose required Properties then apply; a required string whose information is not available to the record's author is `Unknown` (§1.3).
+
 </details>
 
 <details class="note mc-property" id="minimal.computation.task" markdown="1">

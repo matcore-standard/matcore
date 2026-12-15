@@ -350,3 +350,18 @@ def test_the_software_file_is_a_list():
     """`software › file` is repeatable, a pseudopotential's `file` is not; the LAMMPS row says which (0093 item 7)."""
     row = next(l for l in (SKILL / 'references/lammps.md').read_text().splitlines() if l.startswith('| pair_coeff'))
     assert 'a list' in row
+
+
+def test_the_skill_closes_the_gaps_of_0094():
+    """Every computation of a method with a section gets a block, and with its software; an agent can read Annex U
+    before reaching for x-gnu:; checksums and MDALGO 13 are named (0094 items 1, 5, 6)."""
+    _, body = frontmatter()
+    step = body.split('\n6. ', 1)[1].split('\n7. ', 1)[0]
+    assert 'every computation whose method has a section' in step and '`software`' in step
+    assert 'annex-u-units' in body and 'units.yaml' in body
+    assert 'SHA256' in body
+    row = next(l for l in (SKILL / 'references/lammps.md').read_text().splitlines() if l.startswith('| pair_coeff'))
+    assert 'SHA256' in row
+    vasp = (SKILL / 'references/vasp.md').read_text()
+    row = next(l for l in vasp.splitlines() if '`ps › settings › algorithm`' in l)
+    assert '5 and 13 Leap frog' in row and 'MDALGO page' in row
