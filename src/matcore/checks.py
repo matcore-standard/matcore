@@ -2,11 +2,12 @@
 
 Each check reads the property definitions of the release a record names and pairs them with the record's values:
 labels refer to structures and computations of the record and are unique; a method section's settings block names
-computations of that method (0090, fifth amendment); formulas follow their grammar; identifiers
+computations of that method (0090, fifth amendment), and each computation of a method with a section is named by
+a block of it (0094); formulas follow their grammar; identifiers
 pass their scheme's check digit (Annex I); a value outside an open vocabulary is user-specified, or a possible typo
 when it is close to a listed term (0013); dataset-version counts the Version update events (0093); a chemical
 potential's qualified entries combine per species (0087 item 2); each Unknown is counted (§1.3); an x-gnu: unit is
-read by GNU Units where it is installed.
+read by GNU Units where it is installed, and one that Annex U has draws a warning (0094).
 """
 import difflib
 import re
@@ -94,6 +95,29 @@ def block_findings(found):
                      f'{s!r} has method {method[s]!r}.')
                     for s, where in scalars(v, at) if s in method and method[s] != METHOD[at[0]]]
     return out
+
+
+# The section of each method that has one (0094 item 1).
+SECTION = {**{m: s for s, m in METHOD.items()}, 'DP': 'derived'}
+# The words of minimal `method`'s note in a release that states the rule (0094 item 1).
+STATED = 'is named by a settings block'
+
+
+def missing_block_findings(found, stated):
+    """Return (path, severity, rule, message) for a computation whose method has a section but no block of it names.
+
+    found (list[tuple]): the nodes of the record; stated (bool): whether the release states the rule, which makes a
+    missing block an error; earlier releases only imply it, so a warning (0094 item 2).
+    """
+    named = {(at[0], s) for p, v, at, _ in found
+             if p['name'] == 'computation-label' and at[0] in SECTION.values() and at[1] == 'settings'
+             for s, _ in scalars(v, at)}
+    rule = 'every computation is named by a block of its method (0094)'
+    return [((*at[:3], 'method'), 'error' if stated else 'warning', rule,
+             f'No {SECTION[c["method"]]} settings block names the {c["method"]} computation {v!r}.')
+            for p, v, at, c in found
+            if p['name'] == 'label' and at[:2] == ('minimal', 'computation') and len(at) == 4
+            and c.get('method') in SECTION and (SECTION[c['method']], v) not in named]
 
 
 def formula_findings(found):
@@ -236,14 +260,30 @@ def gnu_findings(found):
     return out
 
 
-def check(record, sections, schemes):
+def annex_findings(found, units):
+    """Return a warning for each x-gnu: unit that Annex U has, by its symbol or its GNU Units form (0094 item 4).
+
+    found (list[tuple]): the nodes of the record; units (dict): Annex U's units, by symbol.
+    """
+    forms = {**{u['gnu']: s for s, u in units.items() if u.get('gnu')}, **{s: s for s in units}}
+    return [(at, 'warning', 'x-gnu: only for units Annex U lacks (Annex U Rule 4; 0094)',
+             f'Annex U has this unit; perhaps {forms[v.removeprefix("x-gnu:")]!r}.')
+            for p, v, at, _ in found if p['name'] == 'unit' and isinstance(v, str)
+            and v.startswith('x-gnu:') and v.removeprefix('x-gnu:') in forms]
+
+
+def check(record, sections, schemes, units=None):
     """Return the findings of the checks a JSON Schema cannot make, as (path, severity, rule, message).
 
     record (dict): the record; sections (dict): each section's top-level properties, by key; schemes (dict): the
-    Annex I scheme table.
+    Annex I scheme table; units (dict | None): Annex U's units, by symbol, or None to skip the check that needs them.
     """
+    method = next(s for c in sections['minimal'] if c['name'] == 'computation'
+                  for s in c['subproperties'] if s['name'] == 'method')
+    stated = any(STATED in n for n in method.get('notes') or [])
     found = [n for key, props in sections.items() if isinstance(record.get(key), dict)
              for n in nodes(props, record[key], (key,))]
-    return (label_findings(found) + block_findings(found) + formula_findings(found)
+    return (label_findings(found) + block_findings(found) + missing_block_findings(found, stated)
+            + annex_findings(found, units or {}) + formula_findings(found)
             + identifier_findings(found, schemes)
             + term_findings(found) + version_findings(found) + qualifier_findings(found) + unknown_findings(found) + gnu_findings(found))

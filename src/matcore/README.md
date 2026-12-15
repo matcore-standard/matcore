@@ -15,13 +15,14 @@ The validator checks a record against the version of the standard the record nam
   - labels that name no structure or computation of the record;
   - a method section's settings block naming a computation of another method, e.g. a `dft` block naming an ML
     computation;
+  - a computation whose method has a section but which no block of that section names;
   - chemical formulas;
   - identifier check digits;
   - terms outside a vocabulary, as user-specified values or possible typos;
   - a `dataset-version` that is not 1 plus the number of Version update events;
   - a chemical potential's qualifiers;
   - each `Unknown` value;
-  - `x-gnu:` units, when GNU Units is installed.
+  - `x-gnu:` units, when GNU Units is installed, and an `x-gnu:` unit that Annex U already has.
 
 ```bash
 pip install matcore

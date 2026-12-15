@@ -14,7 +14,9 @@ from matcore import validate
 from matcore import gnu_units
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8'))
+# The minimal and DFT examples describe one dataset; together they are a whole record (0094 item 1).
+RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8')) | json.loads(
+    (ROOT / 'examples/dft.json').read_text(encoding='utf-8'))
 
 
 def record():
@@ -53,6 +55,45 @@ def test_a_settings_block_names_computations_of_its_method(section, allowed):
     r[section] = {'settings': [{'computation-label': ['dft-single-points']}]}
     expected = set() if allowed else {(f'/{section}/settings/0/computation-label/0', 'error')}
     assert found(r, 'settings block') == expected
+
+
+SECTION_OF = {'DFT': 'dft', 'MBPT': 'mbpt', 'PIM': 'pim', 'PS': 'ps', 'GC': 'gc', 'PF': 'pf', 'ML': 'ml',
+              'DP': 'derived'}
+
+
+@pytest.mark.parametrize('method', SECTION_OF)
+def test_a_computation_whose_method_has_a_section_is_named_by_a_block_of_it(method):
+    """Without a block, a computation escapes the required Properties of its method's section, and the record passes
+    though wrong (0094 item 1). Releases before 0.13.0 imply the rule without stating it: a warning there."""
+    r = record()
+    r['minimal']['computation'][0]['method'] = method
+    r.pop('dft')
+    assert found(r, 'every computation') == {('/minimal/computation/0/method', 'warning')}
+    r[SECTION_OF[method]] = {'settings': [{'computation-label': ['dft-single-points']}]}
+    assert found(r, 'every computation') == set()
+
+
+def test_a_computation_of_a_method_without_a_section_needs_no_block():
+    """CC, QMC, TB and the other methods without a section have no settings to give (0094 item 1)."""
+    r = record()
+    r['minimal']['computation'][0]['method'] = 'QMC'
+    r.pop('dft')
+    assert found(r, 'every computation') == set()
+
+
+def test_a_missing_block_is_an_error_where_the_release_states_the_rule():
+    """From the release whose note on `method` states it, a missing block makes the record non-conforming (0094
+    item 2); here, the standard in the working tree."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from build_json_schema import SECTIONS, build
+    from check_identifiers import SCHEMES
+    import yaml
+    from matcore.validate import conformance
+    now = {k: yaml.safe_load((ROOT / f'schema/{k}.yaml').read_text())['properties'] for k in SECTIONS}
+    r = record()
+    r.pop('dft')
+    assert {(f.pointer, f.severity) for f in conformance(r, build(), now, SCHEMES) if 'every computation' in f.rule} \
+        == {('/minimal/computation/0/method', 'error')}
 
 
 def test_the_settings_block_rule_leaves_a_label_naming_nothing_to_the_label_check():
@@ -232,6 +273,21 @@ def test_gnu_units_accepts_or_rejects_an_x_gnu_unit(gnu):
     rejected = [f for f in validate(unit_record('x-gnu:furlongs/fortnite')) if 'GNU' in f.rule]
     assert [(f.pointer, f.severity) for f in rejected] == [(UNIT, 'error')]
     assert 'Unknown unit' in rejected[0].message
+
+
+@pytest.mark.parametrize('unit, symbol', [('x-gnu:eV/angstrom^3', 'eV/angstrom^3'), ('x-gnu:e*angstrom', 'e*angstrom'),
+                                          ('x-gnu:rydberg', 'Ry'), ('x-gnu:debye', 'D')])
+def test_an_x_gnu_unit_that_annex_u_has_draws_a_warning_naming_its_symbol(unit, symbol):
+    """x-gnu: is for units Annex U lacks (Annex U Rule 4); written for one it has, by its symbol or its GNU Units form,
+    the unit hides from the Kind check. A string comparison: GNU Units is not needed (0094 item 4)."""
+    hits = [f for f in validate(unit_record(unit)) if 'Annex U lacks' in f.rule]
+    assert [(f.pointer, f.severity) for f in hits] == [(UNIT, 'warning')]
+    assert f'perhaps {symbol!r}' in hits[0].message
+
+
+def test_an_x_gnu_unit_that_annex_u_lacks_draws_no_such_warning():
+    """x-gnu:cm^2/s, a diffusivity, has no Annex U unit (0091), so it stays."""
+    assert found(unit_record('x-gnu:cm^2/s'), 'Annex U lacks') == set()
 
 
 def test_a_gnu_units_version_other_than_annex_us_is_noted(gnu):

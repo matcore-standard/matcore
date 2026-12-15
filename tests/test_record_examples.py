@@ -19,7 +19,7 @@ from check_identifiers import SCHEMES  # noqa: E402
 
 CURRENT = yaml.safe_load((ROOT / 'schema/releases.yaml').read_text())['releases'][0]['version']
 STANDARD = (build(), {k: yaml.safe_load((ROOT / f'schema/{k}.yaml').read_text())['properties'] for k in SECTIONS},
-            SCHEMES)
+            SCHEMES, yaml.safe_load((ROOT / 'schema/units.yaml').read_text())['units'])
 
 
 def test_the_package_ships_examples():

@@ -14,7 +14,9 @@ from matcore import Finding, validate
 from matcore.releases import load_schema, sections, supported_versions
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8'))
+# The minimal and DFT examples describe one dataset; together they are a whole record (0094 item 1).
+RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8')) | json.loads(
+    (ROOT / 'examples/dft.json').read_text(encoding='utf-8'))
 RELEASES = [r['version'] for r in yaml.safe_load((ROOT / 'schema/releases.yaml').read_text())['releases']]
 
 
@@ -39,7 +41,7 @@ def test_every_release_with_a_json_schema_is_bundled():
 
 
 def test_a_conforming_record_has_no_findings():
-    """The standard's own minimal example follows the current release."""
+    """The standard's own minimal and DFT examples, one record, follow the current release."""
     assert validate(RECORD) == []
 
 
