@@ -860,6 +860,13 @@ record or marked PROPOSED, NOT DECIDED.
      repository, matcore-standard/matcore-db (Apache-2.0), depending on matcore from PyPI, so this repository does not
      become a uv workspace; rulings on what the database does (0090) stay here, its implementation choices there. Next:
      the human creates the repository; then matcore-db (0089 step 4) starts in it.
+     Done 2026-12-15: the ruling pushed (5fb20e2) and the repository created by the human (public, Apache-2.0), cloned
+     at ../matcore-db. Its starting brief is its CLAUDE.md: the rulings of 0089 and 0090, the seven questions a first
+     version must answer, what it reuses from matcore, the open points and a proposed order of seven pull requests.
+     PROPOSED, NOT DECIDED (found writing it; kept in that file from now on): an id unsafe as a folder name (a slash, ..)
+     is refused at ingest; a rebuild keeps a stored record that a newer validator finds an error in; the public index's
+     exclusion rule is one configuration flag; matcore-db 0.1.0 goes to PyPI once its stdio MCP server works. Work on
+     matcore-db continues in a session opened in ../matcore-db.
   - matcore 0.7.0 (decided by the human 2026-12-13) [done, PR #184 merged 2026-12-13; its CI passed before the merge;
      released]: the standard's
      0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
