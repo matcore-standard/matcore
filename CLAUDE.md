@@ -831,7 +831,8 @@ record or marked PROPOSED, NOT DECIDED.
      Checked after the deploy: gh-pages versions.json lists 0.13.0 with alias latest; the 0.13.0 pages, latest, the
      JSON Schema (title "MatCore record, standard version 0.13.0"), the Revision History and 02-minimal answer 200;
      02-minimal shows Version 0.13.0 and the note on method. Next: matcore 0.9.0.
-  - matcore 0.9.0 (decided by the human 2026-12-15) [in progress, branch release-0.9.0, committed, not pushed]: the standard's
+  - matcore 0.9.0 (decided by the human 2026-12-15) [done, PR #188 merged 2026-12-15 as b7cfd45; its CI passed;
+     released]: the standard's
      0.13.0 bundled, the 0094 checks (a computation no block names: an error under 0.13.0, a warning before; an x-gnu:
      unit Annex U has) and the skill naming 0.13.0 (PR #187 and the 0.13.0 release commit); pyproject.toml and uv.lock
      at 0.9.0 (uv version); README unchanged (PR #187 added both checks to Validate). Checked: the publish, package,
@@ -842,6 +843,18 @@ record or marked PROPOSED, NOT DECIDED.
      suggesting eV/angstrom^3, carries the skill naming 0.13.0 and where Annex U is read, installs it, and serves the
      viewer with the examples. After the merge, the human tags the merge commit matcore-v0.9.0 by its hash and pushes
      the tag.
+     Released 2026-12-15: the human tagged the merge commit b7cfd45 matcore-v0.9.0 (a first push did not reach origin;
+     the second did); run 49586567821 passed build, publish and deploy-viewer. Checked: PyPI's JSON for 0.9.0 lists its
+     wheel and sdist; gh-pages viewer/ holds the 0.9.0 wheel and site.json (commit 6d9fd75), its viewer.js and
+     style.css identical to main's; the live site.json names 0.9.0; the live latest (0.13.0) Viewer page loads 0.9.0
+     through Pyodide, shows Evaluate and Save, lists the nine examples and validates the Raman example (0 errors, 0
+     warnings, 1 note); the only failed request is the theme's GitHub-release widget (404, harmless).
+     Reply to Matterstack drafted 2026-12-15 in the session scratchpad (REPLY_FROM_MATCORE_12.md; the human forwards
+     it): 0094's answers (the block rule in 0.13.0 and its check, the WyFormer example that broke the convention, the
+     x-gnu: warning, where Annex U is read, SHA256, software, MDALGO 13 and the wiki's mislabelled row), matcore 0.9.0
+     to install, their six records passing 0.13.0 once standard-version reads 0.13.0 (checked read only); agreement
+     with their new way of testing; still open: Diffusivity, a diffusion example, Save and the cache fix untested by
+     them. Next: matcore-db (0089 step 4).
   - matcore 0.7.0 (decided by the human 2026-12-13) [done, PR #184 merged 2026-12-13; its CI passed before the merge;
      released]: the standard's
      0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
