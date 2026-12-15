@@ -816,7 +816,8 @@ record or marked PROPOSED, NOT DECIDED.
      Checked after the deploy: gh-pages versions.json lists 0.12.0 with alias latest; the 0.12.0 pages, latest, the
      JSON Schema (title "MatCore record, standard version 0.12.0"), the Viewer page and the Revision History answer 200;
      02-minimal shows Version 0.12.0, the amended Single point and the creation-date note. Next: matcore 0.7.0.
-   - 0.13.0 (decided by the human 2026-12-15; not yet tagged): its entry in releases.yaml (Minor (Breaking), the label
+   - 0.13.0 released 2026-12-15 (tag v0.13.0 on 4e46a23; the tag's run 49583009696 and main's run 49583011910 both succeeded; decided by the human
+     2026-12-15): its entry in releases.yaml (Minor (Breaking), the label
      0010 item 1 gives every MINOR release; section Minimal; a computation whose method has a section is named by a
      settings block of it, 0094); examples/minimal.json and the nine whole-record examples name 0.13.0 and the v0.13.0
      link; the skill's metadata, "MatCore 0.13.0" and step 2 name 0.13.0; the release bundled whole in
@@ -827,6 +828,20 @@ record or marked PROPOSED, NOT DECIDED.
      A record naming 0.12.0 gets the current-version warning from the next package release. After the commit, the
      human tags it v0.13.0 and pushes main and the tag; CI deploys 0.13.0 as latest. Then a matcore release bundles
      it, with the 0094 checks and skill.
+     Checked after the deploy: gh-pages versions.json lists 0.13.0 with alias latest; the 0.13.0 pages, latest, the
+     JSON Schema (title "MatCore record, standard version 0.13.0"), the Revision History and 02-minimal answer 200;
+     02-minimal shows Version 0.13.0 and the note on method. Next: matcore 0.9.0.
+  - matcore 0.9.0 (decided by the human 2026-12-15) [in progress, branch release-0.9.0, committed, not pushed]: the standard's
+     0.13.0 bundled, the 0094 checks (a computation no block names: an error under 0.13.0, a warning before; an x-gnu:
+     unit Annex U has) and the skill naming 0.13.0 (PR #187 and the 0.13.0 release commit); pyproject.toml and uv.lock
+     at 0.9.0 (uv version); README unchanged (PR #187 added both checks to Validate). Checked: the publish, package,
+     skill, checks, viewer and record-example tests (138 passed, 1 skipped); uv build gives a wheel and an sdist that
+     pass twine check, the wheel holding releases/0.13.0; installed in a fresh environment with uv.lock's versions, it
+     reports 0.9.0, supports 0.8.0 to 0.13.0, validates the nine examples with no error or warning, reports an AIMD
+     record without its ps block as two errors (a warning when it names 0.12.0), warns on x-gnu:eV/angstrom^3
+     suggesting eV/angstrom^3, carries the skill naming 0.13.0 and where Annex U is read, installs it, and serves the
+     viewer with the examples. After the merge, the human tags the merge commit matcore-v0.9.0 by its hash and pushes
+     the tag.
   - matcore 0.7.0 (decided by the human 2026-12-13) [done, PR #184 merged 2026-12-13; its CI passed before the merge;
      released]: the standard's
      0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
