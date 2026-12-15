@@ -816,6 +816,17 @@ record or marked PROPOSED, NOT DECIDED.
      Checked after the deploy: gh-pages versions.json lists 0.12.0 with alias latest; the 0.12.0 pages, latest, the
      JSON Schema (title "MatCore record, standard version 0.12.0"), the Viewer page and the Revision History answer 200;
      02-minimal shows Version 0.12.0, the amended Single point and the creation-date note. Next: matcore 0.7.0.
+   - 0.13.0 (decided by the human 2026-12-15; not yet tagged): its entry in releases.yaml (Minor (Breaking), the label
+     0010 item 1 gives every MINOR release; section Minimal; a computation whose method has a section is named by a
+     settings block of it, 0094); examples/minimal.json and the nine whole-record examples name 0.13.0 and the v0.13.0
+     link; the skill's metadata, "MatCore 0.13.0" and step 2 name 0.13.0; the release bundled whole in
+     src/matcore/releases/0.13.0/ (0089 item 3); pages, Revision History and the JSON Schema regenerated;
+     tests/test_checks.py checks both severities (error under 0.13.0, warning under 0.12.0). Checked: every
+     whole-record example validates against 0.13.0 with no error or warning; examples/minimal.json alone gives the
+     missing-block error under 0.13.0, merged with examples/dft.json nothing; 702 passed, 1 skipped; mkdocs --strict.
+     A record naming 0.12.0 gets the current-version warning from the next package release. After the commit, the
+     human tags it v0.13.0 and pushes main and the tag; CI deploys 0.13.0 as latest. Then a matcore release bundles
+     it, with the 0094 checks and skill.
   - matcore 0.7.0 (decided by the human 2026-12-13) [done, PR #184 merged 2026-12-13; its CI passed before the merge;
      released]: the standard's
      0.12.0 bundled, the skill revised by 0092 and naming 0.12.0, and the viewer's site.json fix (PR #181);
@@ -910,7 +921,7 @@ record or marked PROPOSED, NOT DECIDED.
      two describing one dataset (the minimal example alone has a DFT computation and no block, and a section example
      holds only its section). Checked: 702 passed, 1 skipped; validate_schema, build_docs, mkdocs --strict; every
      example has no error or warning; skill conformance 0 violations.
-     Next: the standard's 0.13.0 (the method note), then a matcore release bundling it.
+     Next: the standard's 0.13.0 (the method note), then a matcore release bundling it. (0.13.0 prepared, below.)
   - matcore 0.6.0 (decided by the human 2026-12-12) [done, PR #180 merged 2026-12-12; released]: the standard's
      0.11.0 bundled and the skill naming it (an area in angstrom^2, nm^2 or m^2); pyproject.toml and uv.lock at 0.6.0
      (uv version); README unchanged. Checked: the publish, package and skill tests; uv build gives a wheel and an sdist
@@ -990,9 +1001,10 @@ record or marked PROPOSED, NOT DECIDED.
      the manual's first page and its version page 2026-12-13); tests/test_skill.py (five new tests, all failing
      before; the table's paths computed from the current release's minimal). Reaches users with the next package
      release.
-  - Changes to the standard since 0.12.0, for the next release's entry in releases.yaml: minimal computation ›
-     method notes that a computation whose method has a section is named by a settings block of it, whose
-     required Properties then apply (0094; breaks a record with such a computation and no block).
+  - Changes to the standard since 0.13.0, for the next release's entry in releases.yaml: none yet.
+  - Changes to the standard from 0.12.0 to 0.13.0 (released in 0.13.0, its entry in releases.yaml summarizing them):
+     minimal computation › method notes that a computation whose method has a section is named by a settings block
+     of it, whose required Properties then apply (0094; breaks a record with such a computation and no block).
   - Changes to the standard from 0.11.0 to 0.12.0 (released in 0.12.0, its entry in releases.yaml summarizing them):
      minimal computation › task's
      Single point is energies, forces or stress, or an electronic ground state another computation starts from, without

@@ -1,0 +1,1135 @@
+section: dft
+title: 2.2 Density Functional Theory (DFT) Metadata
+source: >-
+  Migrated mechanically from MatCore_Dev.docx (Google Doc export). legacy_* fields hold the original prose
+  and are to be replaced by typed fields in subsequent PRs.
+introduction: |
+  The metadata for density functional theory (DFT) data (MatCore-DFT) is tabulated below. This includes the level of theory (exchange-correlation functional, core-electron treatment and wavefunction representation) and associated parameters. The properties are given in settings blocks, each naming the DFT computations it describes. (Note: This standard inherits the metadata in the minimal MatCore standard, adding the properties below.)
+examples:
+  - caption: DFT Method-Specific Metadata
+    file: dft.json
+    source: https://doi.org/10.60732/8e9bc5b0
+legacy_complete: true
+properties:
+- name: settings
+  required: true
+  description: Settings shared by the computations named in it.
+  type: null
+  extent: null
+  kind: null
+  recommended-unit: null
+  values: null
+  repeatable: true
+  subproperties:
+  - name: computation-label
+    required: true
+    description: The label of a computation these settings apply to.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values: null
+    repeatable: true
+  - name: xc-functional
+    required: true
+    description: >-
+      Approximation used to describe the electron exchange and electron correlation energies
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: true
+    subproperties:
+    - name: type
+      required: true
+      description: The mathematical form of the exchange-correlation functional.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [LDA, GGA, Meta GGA, Hybrid, ML]
+        note: |-
+          - "LDA" – Local Density Approximation
+          - "GGA" – Generalized Gradient Approximation
+          - "Meta GGA" – Extension to GGA including dependence on Laplacian of electron density
+          - "Hybrid" – An approximation for the exchange-correlation (XC) functional that includes a portion of the exact XC from Hartree–Fock theory or machine learning with the rest coming from other sources (ab initio or empirical)
+          - "ML" – Machine learning based functional
+      repeatable: false
+    - name: name
+      required: false
+      description: The exchange-correlation functional as the author names it.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        note: >-
+          Examples of possible content by type: LDA: Common parameterizations: VWN, PW92, etc. GGA: Typical
+          choices are PW91, PBE, rPBE, revPBE, BLYP, etc. Meta GGA: Specific named examples include TPSS,
+          SCAN, M06, etc. Hybrid: B3LYP, PBE0, HSE03, HSE06, NeuralXC, DeePKS, … ML: DM21, NNLDA, NNGGA,
+          CIDER, etc. Others: BEEF, etc. A decomposition into the components of a community library such
+          as LibXC is given in normalization. Give the functional alone, without a dispersion correction
+          (e.g. PBE, not PBE-D3); the correction is given in dispersion-correction. Likewise give it
+          without a Hubbard correction (e.g. PBE, not PBE+U), which is given as calculation-physics
+          "On-site correlation".
+      repeatable: false
+    - name: description
+      required: false
+      description: >-
+        Explanatory text providing more information about the type of the exchange-correlation method used
+        including any relevant identifying information.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        note: >-
+          Free text on what `type` and `name` do not say, e.g. a modification of the functional or the reason
+          for choosing it.
+      repeatable: false
+    - name: normalization
+      required: false
+      description: >-
+        The functional decomposed into the components of a community library, which names the components.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: false
+      subproperties:
+      - name: components
+        required: true
+        description: The components of the functional, in the identifiers of the source.
+        type: string
+        extent: [':']
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          examples: [[GGA_X_PBE, GGA_C_PBE]]
+        repeatable: false
+      - name: source
+        required: true
+        description: The library whose identifiers the components use.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          terms: [LibXC]
+          note: >-
+            "LibXC" – the [Libxc library of exchange-correlation
+            functionals](https://libxc.gitlab.io/functionals/).
+        repeatable: false
+        notes:
+        - >-
+          Note: Give the version of the library as a `dependency` of the simulation code in minimal
+          `software`.
+    - name: xc-parameter
+      required: false
+      description: >-
+        A fixed variable associated with the specified exchange-correlation functional method.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: true
+      notes:
+      - >-
+        Note: For example, the mixing parameter of a hybrid exchange-correlation functional, or another
+        method-specific parameter.
+      subproperties:
+      - name: name
+        required: true
+        description: The designation of the exchange-correlation parameter.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: value
+        required: true
+        description: The data associated with the exchange-correlation parameter.
+        type: any
+        extent: any
+        kind: any
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: unit
+        required: false
+        description: The unit in which the associated value is expressed.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          note: >-
+            A symbol from the MatCore Unit Table (Annex U), or the reserved symbol `dimensionless`. If and
+            only if no Annex U symbol applies, a string prefixed `x-gnu:` giving a GNU Units expression
+            (accepted with a validation warning).
+        repeatable: false
+        notes:
+        - 'Note: Give it when the type of the value is float or int; omit it when it is string or bool.'
+      - name: description
+        required: false
+        description: An explanation of the meaning, source, or purpose of the parameter.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+  - name: core-electron-treatment
+    required: true
+    description: The treatment of the core electrons in the calculation.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    subproperties:
+    - name: type
+      required: true
+      description: The method used to treat the core electrons.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [All-electron, Frozen core]
+        note: |-
+          - "All-electron" – All of the electrons are treated explicitly, the core electrons included, even where a code holds the deepest core states fixed at their atomic form
+          - "Frozen core" – The core electrons are not treated explicitly; their effect on the valence electrons enters through a pseudopotential or a PAW dataset, described in `pseudopotential-or-paw`
+      repeatable: false
+    - name: pseudopotential-or-paw
+      required: false
+      description: >-
+        For type "Frozen core", additional information about each pseudopotential or PAW dataset.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: true
+      subproperties:
+      - name: name
+        required: true
+        description: The name of the pseudopotential or PAW dataset.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: species
+        required: true
+        description: >-
+          The element or user-defined species this pseudopotential or PAW dataset is for, as written in a
+          material component's formula.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          examples: [Si, Ja]
+        repeatable: false
+      - name: type
+        required: true
+        description: The physical form of the pseudopotential or PAW dataset.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          terms: [Norm conserving, PAW, Ultrasoft]
+        repeatable: false
+      - name: description
+        required: false
+        description: >-
+          Explanatory text about the pseudopotential or PAW dataset including any relevant identifying
+          information.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: number-of-valence-electrons
+        required: true
+        description: The number of electrons treated explicitly.
+        type: int
+        extent: []
+        kind: dimensionless
+        recommended-unit: null
+        values:
+          minimum: 1
+        repeatable: false
+      - name: repository
+        required: false
+        description: The database from which the pseudopotential or PAW dataset was obtained.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: version
+        required: false
+        description: The version of the pseudopotential or PAW dataset.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          examples: ['6.3.1']
+        repeatable: false
+      - name: doi
+        required: false
+        description: The digital object identifier (DOI) for the pseudopotential or PAW dataset.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          pattern: 'https://doi\.org/10\.[^/]+/.+'
+        repeatable: false
+      - name: file
+        required: false
+        description: >-
+          The pseudopotential or PAW dataset file, with its checksums.
+        type: null
+        extent: null
+        kind: null
+        recommended-unit: null
+        values: null
+        repeatable: false
+        notes:
+        - >-
+          Note: Use file when the pseudopotential or PAW dataset is identified by a checksum of its file (e.g.
+          the SHA256 hash of a VASP POTCAR file). For any other designation, use unique-identifier.
+        subproperties:
+        - name: name
+          required: true
+          description: The name of the file.
+          type: string
+          extent: []
+          kind: inapplicable
+          recommended-unit: null
+          values: null
+          repeatable: false
+        - name: checksum
+          required: true
+          description: A digital fingerprint of the file, computed by a named algorithm.
+          type: null
+          extent: null
+          kind: null
+          recommended-unit: null
+          values: null
+          repeatable: true
+          subproperties:
+          - name: algorithm
+            required: true
+            description: The algorithm that computed the checksum.
+            type: string
+            extent: []
+            kind: inapplicable
+            recommended-unit: null
+            values:
+              terms: [SHA1, SHA224, SHA256, SHA384, SHA512, SHA3-256, SHA3-384, SHA3-512, BLAKE2b-256, BLAKE2b-384,
+                BLAKE2b-512, BLAKE3, MD2, MD4, MD5, MD6, ADLER32]
+              note: >-
+                The algorithm names of [SPDX 2.3.1 §8.4](https://spdx.github.io/spdx-spec/v2.3.1/file-information/)
+                (File checksum field).
+            repeatable: false
+          - name: value
+            required: true
+            description: The checksum of the file, in lowercase hexadecimal digits.
+            type: string
+            extent: []
+            kind: inapplicable
+            recommended-unit: null
+            values:
+              pattern: '[0-9a-f]+'
+            repeatable: false
+      - name: unique-identifier
+        required: false
+        description: >-
+          A token other than a checksum that identifies the pseudopotential or PAW dataset, such as a label
+          or code assigned by the library that distributes it.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+        notes:
+        - >-
+          Note: For a checksum of the pseudopotential or PAW dataset file, use file instead.
+  - name: wavefunction-representation
+    required: true
+    description: The representation used to expand the electronic wave functions.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    subproperties:
+    - name: type
+      required: true
+      description: The method used to represent the electronic wave functions.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [Gaussian basis sets, LAPW, Local atomic orbitals, Numerical atomic orbitals, Plane waves,
+          Real space grids]
+        note: |-
+          **Basis-function expansions**
+
+          - "Gaussian basis sets" – Atom-centered Gaussian-type orbitals
+          - "Local atomic orbitals" – Atom-centered orbitals of a form not covered by the previous or the next term, e.g. Slater-type orbitals
+          - "Numerical atomic orbitals" – Atom-centered orbitals tabulated numerically, zero beyond a cutoff radius
+          - "Plane waves" – Periodic plane waves up to a kinetic-energy cutoff
+
+          **Grid methods**
+
+          - "Real space grids" – Values on a mesh of points in real space (finite differences or finite elements)
+
+          **Augmented methods**
+
+          - "LAPW" – Linearized Augmented Plane Wave: atomic-like functions inside spheres around the atoms, plane waves between them
+      repeatable: true
+    - name: atom-centered-basis-set
+      required: false
+      description: >-
+        For type "Gaussian basis sets", "Local atomic orbitals" or "Numerical atomic orbitals",
+        additional information about the basis set.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: true
+      subproperties:
+      - name: type
+        required: true
+        description: >-
+          The designation of the set of orbital functions used for expanding electronic wave functions.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          examples: [6-31G, DZP]
+        repeatable: false
+      - name: species
+        required: false
+        description: >-
+          The element or user-defined species this basis set is for, as written in a material component's
+          formula.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: true
+        notes:
+        - 'Note: Give the species this basis set is used for. Omit it when one basis set is used for every species.'
+      - name: repository
+        required: false
+        description: The database from which the atom-centered basis set was obtained.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: version
+        required: false
+        description: The version of the atom-centered basis set.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: doi
+        required: false
+        description: The digital object identifier (DOI) for the atom-centered basis set.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          pattern: 'https://doi\.org/10\.[^/]+/.+'
+        repeatable: false
+      - name: file
+        required: false
+        description: >-
+          The atom-centered basis set file, with its checksums.
+        type: null
+        extent: null
+        kind: null
+        recommended-unit: null
+        values: null
+        repeatable: false
+        notes:
+        - >-
+          Note: Use file when the basis set is identified by a checksum of its file. For any other designation,
+          use unique-identifier.
+        subproperties:
+        - name: name
+          required: true
+          description: The name of the file.
+          type: string
+          extent: []
+          kind: inapplicable
+          recommended-unit: null
+          values: null
+          repeatable: false
+        - name: checksum
+          required: true
+          description: A digital fingerprint of the file, computed by a named algorithm.
+          type: null
+          extent: null
+          kind: null
+          recommended-unit: null
+          values: null
+          repeatable: true
+          subproperties:
+          - name: algorithm
+            required: true
+            description: The algorithm that computed the checksum.
+            type: string
+            extent: []
+            kind: inapplicable
+            recommended-unit: null
+            values:
+              terms: [SHA1, SHA224, SHA256, SHA384, SHA512, SHA3-256, SHA3-384, SHA3-512, BLAKE2b-256, BLAKE2b-384,
+                BLAKE2b-512, BLAKE3, MD2, MD4, MD5, MD6, ADLER32]
+              note: >-
+                The algorithm names of [SPDX 2.3.1 §8.4](https://spdx.github.io/spdx-spec/v2.3.1/file-information/)
+                (File checksum field).
+            repeatable: false
+          - name: value
+            required: true
+            description: The checksum of the file, in lowercase hexadecimal digits.
+            type: string
+            extent: []
+            kind: inapplicable
+            recommended-unit: null
+            values:
+              pattern: '[0-9a-f]+'
+            repeatable: false
+      - name: unique-identifier
+        required: false
+        description: >-
+          A token other than a checksum that identifies the atom-centered basis set, such as a label or
+          code assigned by the library that distributes it.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+        notes:
+        - >-
+          Note: For a checksum of the basis set file, use file instead.
+    - name: kinetic-energy-cutoff
+      required: false
+      description: >-
+        For type "Plane waves", or for "LAPW" when the code takes the cutoff as an energy, the maximum
+        kinetic energy of the plane waves included in the calculation of wave functions.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: false
+      subproperties:
+      - name: value
+        required: true
+        description: The value of the property, in the unit given by `unit`.
+        type: float
+        extent: []
+        kind: Energy
+        recommended-unit: eV
+        values:
+          minimum: 0
+        repeatable: false
+      - name: unit
+        required: true
+        description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+    - name: lapw-basis-cutoff
+      required: false
+      description: >-
+        For type "LAPW", the cutoff of the basis, given as the product of the smallest muffin-tin radius
+        and the largest plane-wave wavevector, R<sub>MT</sub>K<sub>max</sub> (RKmax).
+      type: float
+      extent: []
+      kind: dimensionless
+      recommended-unit: null
+      values:
+        minimum: 0
+      repeatable: false
+    - name: charge-density-cutoff
+      required: false
+      description: >-
+        For type "LAPW" or "Plane waves", the energy value used to truncate the plane wave expansion of
+        the electron charge density.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: false
+      subproperties:
+      - name: value
+        required: true
+        description: The value of the property, in the unit given by `unit`.
+        type: float
+        extent: []
+        kind: Energy
+        recommended-unit: eV
+        values:
+          minimum: 0
+        repeatable: false
+      - name: unit
+        required: true
+        description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+  - name: calculation-physics
+    required: false
+    description: Additional phenomena included beyond the standard DFT calculation.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values:
+      terms: [Collinear spin polarization, Noncollinear spin polarization, On-site correlation,
+        Orbital polarization, Spin-orbit coupling, Van der Waals]
+      note: |-
+        - "Collinear spin polarization" – Spin-polarized, with all magnetic moments parallel or antiparallel to one axis
+        - "Noncollinear spin polarization" – Spin-polarized, with magnetic moments free to point in any direction
+        - "On-site correlation" – e.g. DFT+U
+        - "Orbital polarization" – A correction that enhances the orbital magnetic moment, e.g. Brooks' orbital-polarization term
+        - "Spin-orbit coupling" – The coupling of the electron spin to its orbital motion
+        - "Van der Waals" – Dispersion interactions, by a correction or a nonlocal functional
+
+        Give at most one of the two spin-polarization terms. List each phenomenon as a separate entry, e.g. a noncollinear calculation with spin-orbit coupling has two entries, "Noncollinear spin polarization" and "Spin-orbit coupling".
+    repeatable: true
+  - name: initial-magnetic-moment
+    required: false
+    description: The magnetic moment per atom of a species at the start of the self-consistent cycle.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: true
+    subproperties:
+    - name: species
+      required: true
+      description: >-
+        The element or user-defined species whose atoms start with this moment, as written in a material
+        component's formula.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+    - name: value
+      required: true
+      description: The value of the property, in the unit given by `unit`.
+      type: float
+      extent: any
+      kind: MagneticMoment
+      recommended-unit: mu_B
+      values: null
+      repeatable: false
+      notes:
+      - >-
+        Note: A signed number for collinear spin polarization; a vector of three Cartesian components for
+        noncollinear spin polarization, as `calculation-physics` states.
+    - name: unit
+      required: true
+      description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+  - name: dispersion-correction
+    required: false
+    description: The additive correction for van der Waals dispersion applied to the functional.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values:
+      terms: [D2, D3, D3(BJ), D4, TS, MBD]
+      note: |-
+        - "D2", "D3", "D4" – Grimme's corrections of those generations
+        - "D3(BJ)" – D3 with Becke–Johnson damping
+        - "TS" – Tkatchenko–Scheffler
+        - "MBD" – Many-body dispersion
+    repeatable: false
+    notes:
+    - >-
+      Note: Give it when `calculation-physics` lists Van der Waals and the dispersion is added to the
+      functional. A functional that includes dispersion itself (e.g. vdW-DF, rVV10) is named in
+      `xc-functional › name`.
+  - name: k-point-mesh
+    required: false
+    description: >-
+      For periodic systems, a grid of points sampled within the Brillouin zone, used to approximate integrals
+      and calculate electronic properties by discretizing the wavefunction across reciprocal space.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    notes:
+    - >-
+      Note: The mesh samples the Brillouin zone of the simulation cell (minimal `conditions › cell`),
+      periodic in the directions given by `cell-periodicity`. When the mesh differs between the
+      configurations of a computation because it is chosen by a rule, e.g. a k-point spacing, omit
+      `number-of-points` and give the rule in `rule`; a mesh gives a count or a rule, never both.
+    subproperties:
+    - name: type
+      required: true
+      description: The choice of how k-points are distributed on the mesh.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [Regular gamma-centered, Regular shifted, Irregular]
+      repeatable: false
+    - name: number-of-points
+      required: false
+      description: The number of k-points included along each reciprocal lattice vector.
+      type: int
+      extent: [3]
+      kind: dimensionless
+      recommended-unit: null
+      values:
+        minimum: 1
+        note: >-
+          Ordered list of three integers, the number of k-points along the three reciprocal lattice
+          vector directions.
+      repeatable: false
+    - name: shift
+      required: false
+      description: Translation of the k-point mesh along the reciprocal lattice vector directions.
+      type: float
+      extent: [3]
+      kind: dimensionless
+      recommended-unit: null
+      values:
+        note: >-
+          Ordered list of three real numbers, the shifts along the three reciprocal lattice vector
+          directions. Shifts are given as fractions of the mesh spacing along each reciprocal lattice
+          vector.
+      repeatable: false
+    - name: rule
+      required: false
+      description: The rule by which the mesh was chosen for each configuration.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: false
+      notes:
+      - >-
+        Note: Give it instead of `number-of-points` when the number of k-points varies between configurations.
+      subproperties:
+      - name: type
+        required: true
+        description: What the rule fixes.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          terms: [Spacing, Density]
+          note: |-
+            - "Spacing" – The largest distance between neighboring k-points, a reciprocal length, e.g. in 1/angstrom
+            - "Density" – The number of k-points per reciprocal atom, i.e. the number of k-points times the number of atoms in the cell, a pure number
+        repeatable: false
+      - name: value
+        required: true
+        description: The value of the property, in the unit given by `unit`.
+        type: float
+        extent: []
+        kind: any
+        recommended-unit: null
+        values:
+          minimum: 0
+        repeatable: false
+      - name: unit
+        required: true
+        description: The unit in which the associated value is expressed.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          note: >-
+            A symbol from the MatCore Unit Table (Annex U), or the reserved symbol `dimensionless`. If and only
+            if no Annex U symbol applies, a string prefixed `x-gnu:` giving a GNU Units expression (accepted
+            with a validation warning).
+        repeatable: false
+      - name: convention
+        required: false
+        description: Whether the factor 2π is included in the reciprocal lengths the spacing is measured in.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          terms: [2pi included, 2pi excluded]
+          note: |-
+            - "2pi included" – Reciprocal lattice vectors of length 2π/a for a lattice parameter a
+            - "2pi excluded" – Reciprocal lattice vectors of length 1/a
+        repeatable: false
+        notes:
+        - 'Note: Give it for type Spacing, since a spacing means a different mesh in each convention.'
+  - name: smearing
+    required: false
+    description: >-
+      The method of assigning fractional occupations to electronic states near the Fermi level, and its
+      parameters.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    subproperties:
+    - name: type
+      required: false
+      description: >-
+        The choice of method for assigning fractional occupancies of electronic states and/or facilitating
+        reciprocal space integrations.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [None, None - tetrahedron, None - Blöchl-corrected tetrahedron, Gaussian, Fermi-Dirac,
+          Methfessel-Paxton, Marzari-Vanderbilt]
+      repeatable: false
+    - name: width
+      required: false
+      description: >-
+        A parameter that controls the broadening of the electron energy levels near the Fermi level.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: false
+      notes:
+      - >-
+        Note: Give the width as an energy; for Fermi-Dirac smearing it is k<sub>B</sub>T, where T is the
+        electronic temperature. It is not a temperature imposed on the simulated system, which is given in
+        `conditions`.
+      subproperties:
+      - name: value
+        required: true
+        description: The value of the property, in the unit given by `unit`.
+        type: float
+        extent: []
+        kind: Energy
+        recommended-unit: eV
+        values:
+          minimum: 0
+        repeatable: false
+      - name: unit
+        required: true
+        description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+    - name: parameter
+      required: false
+      description: >-
+        A fixed variable associated with the specified smearing method (e.g. the order of the
+        Methfessel-Paxton method).
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: true
+      subproperties:
+      - name: name
+        required: true
+        description: The designation of the smearing parameter.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: value
+        required: true
+        description: The data associated with the smearing parameter.
+        type: any
+        extent: any
+        kind: any
+        recommended-unit: null
+        values: null
+        repeatable: false
+      - name: unit
+        required: false
+        description: The unit in which the associated value is expressed.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          note: >-
+            A symbol from the MatCore Unit Table (Annex U), or the reserved symbol `dimensionless`. If and
+            only if no Annex U symbol applies, a string prefixed `x-gnu:` giving a GNU Units expression
+            (accepted with a validation warning).
+        repeatable: false
+        notes:
+        - 'Note: Give it when the type of the value is float or int; omit it when it is string or bool.'
+      - name: description
+        required: false
+        description: An explanation of the meaning, source, or purpose of the parameter.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values: null
+        repeatable: false
+  - name: self-consistent-field-convergence
+    required: false
+    description: >-
+      Method and termination criteria defining the precision of self-consistent solution of the Kohn-Sham
+      equations.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    subproperties:
+    - name: method-density
+      required: false
+      description: >-
+        The self-consistent field mixing and/or extrapolation scheme for the iterative solution of the Kohn-Sham
+        equations.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [Simple mixing, Pulay mixing, DIIS, Broyden mixing]
+        note: >-
+          "DIIS" – Direct Inversion in the Iterative Subspace.
+      repeatable: false
+    - name: method-diagonalization
+      required: false
+      description: The method used to obtain the Kohn-Sham orbitals at each step of the self-consistent loop.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values:
+        terms: [Car-Parrinello, Chebyshev filtering, Conjugate gradient, Davidson method, Direct diagonalization,
+          Lanczos, LOBPCG, RMM-DIIS]
+        note: |-
+          - "Car-Parrinello" – Fictitious dynamics of the electronic orbitals, which replaces diagonalization
+          - "Chebyshev filtering" – Subspace iteration with Chebyshev polynomial filters
+          - "Davidson method" – Including blocked variants
+          - "Direct diagonalization" – A dense eigensolver applied to the full Hamiltonian matrix (e.g. LAPACK, ScaLAPACK)
+          - "LOBPCG" – Locally Optimal Block Preconditioned Conjugate Gradient
+          - "RMM-DIIS" – Residual Minimization Method with Direct Inversion in the Iterative Subspace
+      repeatable: true
+    - name: tolerance
+      required: true
+      description: Convergence criterion for the self-consistent loop.
+      type: null
+      extent: null
+      kind: null
+      recommended-unit: null
+      values: null
+      repeatable: false
+      subproperties:
+      - name: criterion
+        required: true
+        description: The quantity whose convergence the tolerance measures.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          terms: [Energy, Charge density, Potential]
+          note: |-
+            - "Energy" – The change in the energy between successive iterations, defined as for `relaxation-tolerance-energy`
+            - "Charge density" – The change or residual of the electron density
+            - "Potential" – The change or residual of the Kohn-Sham potential
+        repeatable: false
+      - name: value
+        required: true
+        description: The value of the property, in the unit given by `unit`.
+        type: float
+        extent: []
+        kind: any
+        recommended-unit: null
+        values:
+          minimum: 0
+        repeatable: false
+      - name: unit
+        required: true
+        description: The unit in which the associated value is expressed.
+        type: string
+        extent: []
+        kind: inapplicable
+        recommended-unit: null
+        values:
+          note: >-
+            A symbol from the MatCore Unit Table (Annex U), or the reserved symbol `dimensionless`. If and only
+            if no Annex U symbol applies, a string prefixed `x-gnu:` giving a GNU Units expression (accepted
+            with a validation warning).
+        repeatable: false
+  - name: relaxation-tolerance-energy
+    required: false
+    description: Energy convergence criterion for atomic relaxation.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    notes:
+    - >-
+      Note: The energy is the Helmholtz free energy F = E − TS, including the entropy S of the smeared
+      electrons at the smearing temperature T, when occupations are smeared (e.g. a metal), and the total
+      energy E otherwise (e.g. an insulator). It is not the energy extrapolated to zero smearing.
+    - "Note: Give it when the computation's task is Optimization."
+    subproperties:
+    - name: value
+      required: true
+      description: The value of the property, in the unit given by `unit`.
+      type: float
+      extent: []
+      kind: Energy
+      recommended-unit: eV
+      values:
+        minimum: 0
+      repeatable: false
+    - name: unit
+      required: true
+      description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+  - name: relaxation-tolerance-forces
+    required: false
+    description: Maximum force convergence criterion for atomic relaxation.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    notes:
+    - "Note: Give it when the computation's task is Optimization."
+    subproperties:
+    - name: value
+      required: true
+      description: The value of the property, in the unit given by `unit`.
+      type: float
+      extent: []
+      kind: Force
+      recommended-unit: eV/angstrom
+      values:
+        minimum: 0
+      repeatable: false
+    - name: unit
+      required: true
+      description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+  - name: relaxation-tolerance-stress
+    required: false
+    description: >-
+      Maximum stress convergence criterion for cell relaxation, relative to the stress imposed in
+      `conditions`.
+    type: null
+    extent: null
+    kind: null
+    recommended-unit: null
+    values: null
+    repeatable: false
+    notes:
+    - "Note: Give it when the computation's task is Optimization."
+    subproperties:
+    - name: value
+      required: true
+      description: The value of the property, in the unit given by `unit`.
+      type: float
+      extent: []
+      kind: Pressure
+      recommended-unit: GPa
+      values:
+        minimum: 0
+      repeatable: false
+    - name: unit
+      required: true
+      description: The unit of the value, an Annex U symbol whose Kind is the Kind of `value`.
+      type: string
+      extent: []
+      kind: inapplicable
+      recommended-unit: null
+      values: null
+      repeatable: false
+  - name: comment
+    required: false
+    description: >-
+      Additional information on the DFT calculation. For example, non-self-consistent constraints, such
+      as details about imposed state occupation or moment freezing.
+    type: string
+    extent: []
+    kind: inapplicable
+    recommended-unit: null
+    values: null
+    repeatable: true

@@ -15,6 +15,7 @@ from matcore import gnu_units
 
 ROOT = Path(__file__).resolve().parents[1]
 # The minimal and DFT examples describe one dataset; together they are a whole record (0094 item 1).
+CURRENT = json.loads((ROOT / 'examples/minimal.json').read_text())['minimal']['matcore']['standard-version']
 RECORD = json.loads((ROOT / 'examples/minimal.json').read_text(encoding='utf-8')) | json.loads(
     (ROOT / 'examples/dft.json').read_text(encoding='utf-8'))
 
@@ -64,11 +65,15 @@ SECTION_OF = {'DFT': 'dft', 'MBPT': 'mbpt', 'PIM': 'pim', 'PS': 'ps', 'GC': 'gc'
 @pytest.mark.parametrize('method', SECTION_OF)
 def test_a_computation_whose_method_has_a_section_is_named_by_a_block_of_it(method):
     """Without a block, a computation escapes the required Properties of its method's section, and the record passes
-    though wrong (0094 item 1). Releases before 0.13.0 imply the rule without stating it: a warning there."""
+    though wrong (0094 item 1): an error from 0.13.0, which states the rule; a warning for earlier releases, which
+    imply it (0094 item 2)."""
     r = record()
     r['minimal']['computation'][0]['method'] = method
     r.pop('dft')
+    assert found(r, 'every computation') == {('/minimal/computation/0/method', 'error')}
+    r['minimal']['matcore']['standard-version'] = '0.12.0'
     assert found(r, 'every computation') == {('/minimal/computation/0/method', 'warning')}
+    r['minimal']['matcore']['standard-version'] = CURRENT
     r[SECTION_OF[method]] = {'settings': [{'computation-label': ['dft-single-points']}]}
     assert found(r, 'every computation') == set()
 
