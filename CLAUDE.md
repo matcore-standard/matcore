@@ -654,8 +654,10 @@ validates the examples in CI (status step 7).
 ## Website and tools (see docs/decisions/0000, 0004, 0007 and 0008)
 - Static site, MkDocs (Material), GitHub Pages, versioned with `mike`; built on every push to main
   by .github/workflows/ci.yml; no dynamic server (0000). The site is served at
-  matcore-standard.github.io/matcore for now. matcore.org will point to it as soon as the site is
-  clean and operational, replacing the current site there (0004).
+  matcore.org (0004): since 2026-12-20 its DNS (Namecheap) points to GitHub Pages, the domain verified for the
+  organization and set as the repository's custom domain (GitHub's commit of CNAME on gh-pages, kept by mike's and
+  deploy-viewer's deploys); matcore-standard.github.io/matcore redirects there; site_url, the package README and the
+  skill name it (tests/test_viewer.py). Namecheap's email forwarding (MX, SPF) is unchanged.
 - Standard section pages follow docs/decisions/0007 (decided): every property, at every depth, is
   the same collapsible block; title bar = bold name, red asterisk if required, `autorenew` /
   `autorenew-off` icon for repeatable / at most once; body = description, six-column attribute table

@@ -107,7 +107,7 @@ while a note (info) only reports a user-specified term or an `Unknown`, and eith
   record: `minimal › computation › included-quantity › unit` is the unit it is stored in, through `x-gnu:` where
   Annex U lacks it, e.g. `x-gnu:rydberg/bohrradius`.
 - Read Annex U before writing `x-gnu:`: on the standard's site
-  (https://matcore-standard.github.io/matcore/latest/standard/annex-u-units/), or in the installed package's
+  (https://matcore.org/latest/standard/annex-u-units/), or in the installed package's
   `matcore/releases/X.Y.Z/schema/units.yaml`, where each unit's `gnu` field gives its GNU Units form. The
   validator warns when an `x-gnu:` unit is one Annex U has.
 - When Annex U has no unit for a quantity, e.g. a diffusion coefficient, write the unit in GNU Units syntax with

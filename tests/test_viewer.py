@@ -235,3 +235,14 @@ def test_the_command_line_starts_the_viewer():
     shown = subprocess.run([sys.executable, '-m', 'matcore', 'view', '--help'], capture_output=True, text=True)
     assert shown.returncode == 0
     assert all(word in shown.stdout for word in ('FILE', '--port', '--no-browser'))
+
+
+def test_the_site_is_addressed_as_matcore_org():
+    """The site is served at matcore.org (0004), so the build and the package's texts name that address.
+
+    The github.io address only redirects there; a page or text naming it sends every reader through the redirect.
+    """
+    config = (ROOT / 'mkdocs.yml').read_text()
+    assert re.search(r'^site_url: https://matcore\.org/$', config, re.M)
+    for path in ('mkdocs.yml', 'src/matcore/README.md', 'src/matcore/skills/writing-matcore-records/SKILL.md'):
+        assert 'github.io' not in (ROOT / path).read_text(), path
