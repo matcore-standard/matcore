@@ -61,7 +61,7 @@ Chrome and Edge, which let a page write to a file you opened (the browser asks y
 for an example, Save downloads a copy under the file's name.
 
 The same viewer runs on the MatCore site, under Viewer in its menu, and on a page of its own at
-https://matcore-standard.github.io/matcore/viewer/. There it validates in your browser, and the record never leaves
+https://matcore.org/viewer/. There it validates in your browser, and the record never leaves
 your machine.
 
 ## Examples
